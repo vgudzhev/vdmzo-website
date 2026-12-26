@@ -22,6 +22,7 @@
   <meta property="og:image" content="https://vdmzo.com/assets/og-image-bg.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vdmzo: малки модели, твоите данни, твоята машина">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -69,6 +70,7 @@
         <p class="eyebrow">малки&nbsp;модели <span aria-hidden="true">|</span> твоите&nbsp;данни <span aria-hidden="true">|</span> твоята&nbsp;машина</p>
         <h1>Малък AI модел,<br><span class="accent">обучен</span> за една задача.</h1>
         <p class="lead">Кажи ни задачата, нужната точност и машината, на която ще работи. Ние създаваме модела, изпитваме го и ти го предаваме.</p>
+        <p class="lead-note">Не е нужно да разбираш от AI. Просто ни кажи какво трябва да върши.</p>
         <div class="hero-cta">
           <a href="#contact" class="btn btn-primary">Опиши задачата си</a>
           <a href="#how" class="btn btn-ghost">Как работи</a>
@@ -234,7 +236,7 @@
       <div class="container split">
         <div class="reveal">
           <h2>Опиши <span class="accent">задачата</span> си</h2>
-          <p class="section-lead">Какво влиза, какво трябва да излезе и колко точно.</p>
+          <p class="section-lead">Кажи ни какво влиза, какво трябва да излезе и колко точно. Избираме най-простия подход и ти казваме цената, преди да започнем.</p>
           <p class="contact-email">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a>
@@ -250,7 +252,7 @@
             </div>
             <div class="field">
               <label for="email">Имейл</label>
-              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+              <input type="email" id="email" name="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" required>
               <p class="field-error" id="email-error"></p>
             </div>
           </div>
@@ -271,27 +273,73 @@
             <textarea id="description" name="description" rows="5" aria-describedby="description-error form-warning" required></textarea>
             <p class="field-error" id="description-error"></p>
           </div>
-          <div class="field">
-            <label for="machine">На каква машина ще работи?</label>
-            <select id="machine" name="machine">
-              <option>Компютър без видеокарта</option>
-              <option>Компютър с видеокарта</option>
-              <option>Сървър</option>
-              <option selected>Не знам</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="data-location">Могат ли данните да се обработват извън фирмата?</label>
-            <select id="data-location" name="data_outside_company">
-              <option>Да</option>
-              <option>Само в ЕС</option>
-              <option>Не</option>
-              <option selected>Не знам</option>
-            </select>
+          <fieldset class="form-details" aria-describedby="details-hint">
+            <legend>Подробности за оценката</legend>
+            <p class="form-hint" id="details-hint">Пропусни каквото не знаеш.</p>
+            <div class="form-row form-row-selects">
+              <div class="field">
+                <label for="volume">Колко задачи обработваш?</label>
+                <select id="volume" name="volume">
+                  <option>До 100 дневно</option>
+                  <option>100–1 000 дневно</option>
+                  <option>1 000–10 000 дневно</option>
+                  <option>Над 10 000 дневно</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">Кое е най-важно за тази задача?</label>
+                <select id="priority" name="priority">
+                  <option>Точност</option>
+                  <option>Скорост</option>
+                  <option>Малко използвана памет</option>
+                  <option>Ниски разходи за работа</option>
+                  <option>Баланс между тях</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="machine">На каква машина ще работи?</label>
+                <select id="machine" name="machine">
+                  <option>Компютър без видеокарта</option>
+                  <option>Компютър с видеокарта</option>
+                  <option>Сървър</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="data-location">Могат ли данните да се обработват извън фирмата?</label>
+                <select id="data-location" name="data_outside_company">
+                  <option>Да</option>
+                  <option>Само в ЕС</option>
+                  <option>Не</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="example-input">Примерен вход (незадължително)</label>
+                <textarea id="example-input" name="example_input" rows="4" aria-describedby="example-input-error examples-hint"></textarea>
+                <p class="field-error" id="example-input-error"></p>
+              </div>
+              <div class="field">
+                <label for="expected-output">Очакван резултат (незадължително)</label>
+                <textarea id="expected-output" name="expected_output" rows="4" aria-describedby="expected-output-error examples-hint"></textarea>
+                <p class="field-error" id="expected-output-error"></p>
+              </div>
+            </div>
+            <p class="form-hint" id="examples-hint">Използвай измислени или анонимизирани примери, а не реални документи с лични данни.</p>
+          </fieldset>
+          <!-- Spam trap: people never see or reach this field, simple bots fill it in -->
+          <div class="form-trap" aria-hidden="true">
+            <label for="reference">Остави това поле празно</label>
+            <input type="text" id="reference" name="reference" tabindex="-1" autocomplete="off">
           </div>
           <button type="submit" class="btn btn-primary btn-block">Изпрати задачата</button>
-          <p class="form-note" role="status"></p>
-          <p class="form-warning" id="form-warning">Моля, не изпращай тук истински документи или лични данни.</p>
+          <p class="form-note" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost btn-sm form-copy" hidden>Копирай съобщението</button>
+          <p class="form-hint" id="form-warning">Моля, не изпращай тук истински документи или лични данни. <a href="privacy.html">Какво се случва с написаното тук</a></p>
         </form>
       </div>
     </section>

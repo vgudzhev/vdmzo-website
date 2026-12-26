@@ -49,9 +49,15 @@ python3 -m http.server 8000
 
 ## Contact form
 
-Fields: name, email, type of task, description, machine, and whether the data may be processed outside the company.
+Required: name, email, type of task, description. For the estimate, preset to "Not sure" or optional: volume, what matters most, machine, whether the data may be processed outside the company, example input, expected output.
 
-By default the form opens the visitor's email client with all the answers, addressed to `hello@vdmzo.com`. To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
+By default the form opens the visitor's email client with all the answers, addressed to `hello@vdmzo.com`. The page never says the message was sent, because only the visitor can send it. Some Windows programs refuse links over roughly 2,000 characters, and Cyrillic text gets there quickly, so a "Copy the message" button appears as a way out.
+
+To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent under these names: `name`, `email`, `task`, `description`, `volume`, `priority`, `machine`, `data_outside_company`, `example_input`, `expected_output`. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
+
+Validation rules live in the HTML (`required`, `type="email"`, `pattern`), length limits in `MAX_LENGTH` in `script.js`.
+
+Spam checks: a hidden field that only bots fill in, and a refusal of anything sent within 3 seconds of loading the page. They stop simple bots only and are not real protection. An endpoint needs its own checks on the server.
 
 ## Brand
 

@@ -7,11 +7,15 @@
       email: 'Enter a valid email, such as name@example.com.',
       task: 'Choose a type of task.',
       description: 'Describe the task in a sentence or two.',
-      invalid: 'Please check the marked fields.',
+      tooLong: (max, now) => `Shorten this to ${max} characters. It has ${now} now.`,
+      invalid: 'Please check the marked fields. Your answers are still here.',
+      tooFast: 'That was very quick. Please check your answers and press the button again.',
       sending: 'Sending…',
       sent: 'Thank you! We have received your task.',
-      failed: (email) => `Something went wrong. Please email us at ${email}.`,
-      opening: (email) => `Opening your email app. If nothing happens, write to ${email}.`,
+      failed: (email) => `Your task was not sent. Try again or write to ${email}. Your answers are still here.`,
+      opening: (email) => `Your message is not sent yet. Your email app should open with it: press Send there. If it does not open or the text is cut, copy the message and send it to ${email}.`,
+      copied: (email) => `Copied. Paste the message into an email to ${email}.`,
+      copyFailed: (email) => `The browser did not allow copying. Please write to ${email}.`,
       subject: (name) => `[vdmzo] Task from ${name}`,
     },
     bg: {
@@ -21,11 +25,15 @@
       email: 'Напиши валиден имейл, например name@example.com.',
       task: 'Избери вид задача.',
       description: 'Опиши задачата с едно-две изречения.',
-      invalid: 'Моля, провери отбелязаните полета.',
+      tooLong: (max, now) => `Съкрати текста до ${max} знака. Сега са ${now}.`,
+      invalid: 'Моля, провери отбелязаните полета. Отговорите ти са запазени.',
+      tooFast: 'Това стана много бързо. Провери отговорите си и натисни бутона отново.',
       sending: 'Изпращаме…',
       sent: 'Благодарим! Получихме задачата ти.',
-      failed: (email) => `Нещо се обърка. Моля, пиши ни на ${email}.`,
-      opening: (email) => `Отваряме програмата ти за имейл. Ако нищо не се случи, пиши на ${email}.`,
+      failed: (email) => `Задачата не е изпратена. Опитай пак или пиши на ${email}. Отговорите ти са запазени.`,
+      opening: (email) => `Съобщението още не е изпратено. Програмата ти за имейл трябва да се отвори с него: натисни „Изпрати“ там. Ако не се отвори или текстът е отрязан, копирай съобщението и го изпрати на ${email}.`,
+      copied: (email) => `Копирано. Постави съобщението в имейл до ${email}.`,
+      copyFailed: (email) => `Браузърът не позволи копиране. Моля, пиши на ${email}.`,
       subject: (name) => `[vdmzo] Задача от ${name}`,
     },
   };
@@ -87,37 +95,99 @@
   // and update "The form" in privacy.html and bg/privacy.html, which describe the email version.
   const FORM_ENDPOINT = '';
   const CONTACT_EMAIL = 'hello@vdmzo.com';
+  const MIN_SECONDS = 3; // faster than a person can fill in the form
+  const PAUSE_MS = 3000; // ignore repeated clicks while the email app opens
+  const TIMEOUT_MS = 15000;
+  const MAX_LENGTH = { name: 100, email: 254, description: 5000, example_input: 5000, expected_output: 5000 };
   const form = document.getElementById('contact-form');
   if (!form) return;
 
   const note = form.querySelector('.form-note');
-  const required = [...form.querySelectorAll('[required]')];
+  const button = form.querySelector('[type="submit"]');
+  const copyButton = form.querySelector('.form-copy');
+  const trap = form.elements.reference;
+  const checked = [...form.elements].filter((f) => f !== trap && (f.required || MAX_LENGTH[f.name]));
+  const openedAt = performance.now();
+  let busy = false;
+  let message = '';
   form.noValidate = true; // our own messages replace the browser's
 
   const setNote = (text, isError = false) => {
     note.textContent = text;
     note.classList.toggle('is-error', isError);
   };
-  const isValid = (field) => (field.type === 'email'
-    ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())
-    : field.value.trim() !== '');
-  const mark = (field, ok) => {
-    field.classList.toggle('invalid', !ok);
-    field.setAttribute('aria-invalid', String(!ok));
-    document.getElementById(`${field.id}-error`).textContent = ok ? '' : t[field.name];
+  const setBusy = (on) => {
+    busy = on;
+    // aria-disabled keeps keyboard focus on the button, unlike disabled
+    button.setAttribute('aria-disabled', String(on));
+  };
+
+  // The rules come from the HTML (required, type="email", pattern) plus a length limit
+  const problem = (field) => {
+    const max = MAX_LENGTH[field.name];
+    const { length } = field.value;
+    if (!field.validity.valid || (field.required && !field.value.trim())) return t[field.name];
+    return max && length > max ? t.tooLong(max, length) : '';
+  };
+  const mark = (field) => {
+    const text = problem(field);
+    field.classList.toggle('invalid', Boolean(text));
+    field.setAttribute('aria-invalid', String(Boolean(text)));
+    document.getElementById(`${field.id}-error`).textContent = text;
   };
 
   // Once a field is marked, clear the mark as soon as it is fixed
-  required.forEach((field) => field.addEventListener('input', () => {
-    if (field.classList.contains('invalid') && isValid(field)) {
-      mark(field, true);
-      if (!form.querySelector('.invalid')) setNote('');
-    }
+  checked.forEach((field) => field.addEventListener('input', () => {
+    if (!field.classList.contains('invalid') || problem(field)) return;
+    mark(field);
+    if (!form.querySelector('.invalid')) setNote('');
   }));
 
-  form.addEventListener('submit', async (e) => {
+  const send = async (data) => {
+    setBusy(true);
+    setNote(t.sending);
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+        signal: abort.signal,
+      });
+      if (!res.ok) throw new Error(res.statusText);
+      form.reset();
+      setNote(t.sent);
+    } catch {
+      setNote(t.failed(CONTACT_EMAIL), true);
+    } finally {
+      clearTimeout(timer);
+      setBusy(false);
+    }
+  };
+
+  const openEmail = (data) => {
+    // Every answered field goes into the email under its visible label
+    message = [...data].filter(([, value]) => value.trim()).map(([name, value]) => {
+      const field = form.elements[name];
+      const label = field.labels[0].textContent.trim();
+      const gap = field.tagName === 'TEXTAREA' ? '\r\n' : ' ';
+      return `${label}${label.endsWith('?') ? '' : ':'}${gap}${value.trim().replace(/\r?\n/g, '\r\n')}`;
+    }).join('\r\n\r\n');
+    const subject = t.subject(data.get('name').trim());
+    setBusy(true);
+    setTimeout(() => setBusy(false), PAUSE_MS);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    setNote(t.opening(CONTACT_EMAIL));
+    copyButton.hidden = false;
+  };
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    required.forEach((field) => mark(field, isValid(field)));
+    if (busy) return;
+    copyButton.hidden = true;
+
+    checked.forEach(mark);
     const firstInvalid = form.querySelector('.invalid');
     if (firstInvalid) {
       setNote(t.invalid, true);
@@ -125,36 +195,28 @@
       return;
     }
 
-    const data = new FormData(form);
-
-    if (FORM_ENDPOINT) {
-      const button = form.querySelector('[type="submit"]');
-      button.disabled = true;
-      setNote(t.sending);
-      try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: data,
-        });
-        if (!res.ok) throw new Error(res.statusText);
-        form.reset();
-        setNote(t.sent);
-      } catch {
-        setNote(t.failed(CONTACT_EMAIL), true);
-      } finally {
-        button.disabled = false;
-      }
+    // Basic spam checks. They stop simple bots only.
+    if (trap.value) {
+      setNote(t.failed(CONTACT_EMAIL), true);
+      return;
+    }
+    if (performance.now() - openedAt < MIN_SECONDS * 1000) {
+      setNote(t.tooFast, true);
       return;
     }
 
-    // Every field goes into the email under its visible label
-    const body = [...data].map(([name, value]) => {
-      const label = form.elements[name].labels[0].textContent.trim();
-      return `${label}${/[?!]$/.test(label) ? '' : ':'} ${value.trim().replace(/\r?\n/g, '\r\n')}`;
-    }).join('\r\n\r\n');
-    const subject = t.subject(data.get('name').trim());
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setNote(t.opening(CONTACT_EMAIL));
+    const data = new FormData(form);
+    data.delete(trap.name);
+    if (FORM_ENDPOINT) send(data);
+    else openEmail(data);
+  });
+
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setNote(t.copied(CONTACT_EMAIL));
+    } catch {
+      setNote(t.copyFailed(CONTACT_EMAIL), true);
+    }
   });
 })();

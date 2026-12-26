@@ -22,6 +22,7 @@
   <meta property="og:image" content="https://vdmzo.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vdmzo: small models, your data, your hardware">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,6 +68,7 @@
         <p class="eyebrow">small&nbsp;models <span aria-hidden="true">|</span> your&nbsp;data <span aria-hidden="true">|</span> your&nbsp;hardware</p>
         <h1>A small AI model,<br><span class="accent">built</span> for one job.</h1>
         <p class="lead">Tell us the task, the accuracy you need and the machine it will run on. We build the model, test it and hand it over.</p>
+        <p class="lead-note">You don’t need to know how AI works. Just tell us what you need it to do.</p>
         <div class="hero-cta">
           <a href="#contact" class="btn btn-primary">Describe your task</a>
           <a href="#how" class="btn btn-ghost">How it works</a>
@@ -232,7 +234,7 @@
       <div class="container split">
         <div class="reveal">
           <h2>Describe your <span class="accent">task</span></h2>
-          <p class="section-lead">What goes in, what should come out and how accurate it must be.</p>
+          <p class="section-lead">Tell us what goes in, what should come out and how accurate it must be. We pick the simplest approach and tell you the price before we start.</p>
           <p class="contact-email">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a>
@@ -248,7 +250,7 @@
             </div>
             <div class="field">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+              <input type="email" id="email" name="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" required>
               <p class="field-error" id="email-error"></p>
             </div>
           </div>
@@ -269,27 +271,73 @@
             <textarea id="description" name="description" rows="5" aria-describedby="description-error form-warning" required></textarea>
             <p class="field-error" id="description-error"></p>
           </div>
-          <div class="field">
-            <label for="machine">What machine will it run on?</label>
-            <select id="machine" name="machine">
-              <option>Computer without a graphics card</option>
-              <option>Computer with a graphics card</option>
-              <option>Server</option>
-              <option selected>I don't know</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="data-location">Can the data be processed outside your company?</label>
-            <select id="data-location" name="data_outside_company">
-              <option>Yes</option>
-              <option>Only in the EU</option>
-              <option>No</option>
-              <option selected>I don't know</option>
-            </select>
+          <fieldset class="form-details" aria-describedby="details-hint">
+            <legend>Details for the estimate</legend>
+            <p class="form-hint" id="details-hint">Skip whatever you don't know.</p>
+            <div class="form-row form-row-selects">
+              <div class="field">
+                <label for="volume">How many items do you process?</label>
+                <select id="volume" name="volume">
+                  <option>Up to 100 per day</option>
+                  <option>100–1,000 per day</option>
+                  <option>1,000–10,000 per day</option>
+                  <option>More than 10,000 per day</option>
+                  <option selected>Not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">What matters most for this task?</label>
+                <select id="priority" name="priority">
+                  <option>Accuracy</option>
+                  <option>Speed</option>
+                  <option>Low memory usage</option>
+                  <option>Low operating cost</option>
+                  <option>A balance of these</option>
+                  <option selected>Not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="machine">What machine will it run on?</label>
+                <select id="machine" name="machine">
+                  <option>Computer without a graphics card</option>
+                  <option>Computer with a graphics card</option>
+                  <option>Server</option>
+                  <option selected>I don't know</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="data-location">Can the data be processed outside your company?</label>
+                <select id="data-location" name="data_outside_company">
+                  <option>Yes</option>
+                  <option>Only in the EU</option>
+                  <option>No</option>
+                  <option selected>I don't know</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="example-input">Example input (optional)</label>
+                <textarea id="example-input" name="example_input" rows="4" aria-describedby="example-input-error examples-hint"></textarea>
+                <p class="field-error" id="example-input-error"></p>
+              </div>
+              <div class="field">
+                <label for="expected-output">Expected output (optional)</label>
+                <textarea id="expected-output" name="expected_output" rows="4" aria-describedby="expected-output-error examples-hint"></textarea>
+                <p class="field-error" id="expected-output-error"></p>
+              </div>
+            </div>
+            <p class="form-hint" id="examples-hint">Use invented or anonymised examples, not real documents with personal data.</p>
+          </fieldset>
+          <!-- Spam trap: people never see or reach this field, simple bots fill it in -->
+          <div class="form-trap" aria-hidden="true">
+            <label for="reference">Leave this field empty</label>
+            <input type="text" id="reference" name="reference" tabindex="-1" autocomplete="off">
           </div>
           <button type="submit" class="btn btn-primary btn-block">Send your task</button>
-          <p class="form-note" role="status"></p>
-          <p class="form-warning" id="form-warning">Please don't send real documents or personal data here.</p>
+          <p class="form-note" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost btn-sm form-copy" hidden>Copy the message</button>
+          <p class="form-hint" id="form-warning">Please don't send real documents or personal data here. <a href="privacy.html">What happens to what you write here</a></p>
         </form>
       </div>
     </section>
