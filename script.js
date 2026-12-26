@@ -184,6 +184,8 @@
     const firstInvalid = form.querySelector('.invalid');
     if (firstInvalid) {
       setNote(t.invalid, true);
+      const folded = firstInvalid.closest('details');
+      if (folded) folded.open = true;
       firstInvalid.focus();
       return;
     }
