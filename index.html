@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>vdmzo | Small AI models built for one job</title>
-  <meta name="description" content="Tell us the task, the accuracy you need and the machine it will run on. vdmzo builds a small AI model, tests it on real examples and hands it over.">
+  <title>vdmzo | Private AI systems built around your business</title>
+  <meta name="description" content="vdmzo builds private AI systems that work with your company’s documents and data, fit your processes and can run on your own infrastructure.">
   <meta name="theme-color" content="#0b0c0b">
   <link rel="canonical" href="https://vdmzo.com/">
   <link rel="alternate" hreflang="en" href="https://vdmzo.com/">
@@ -17,12 +17,12 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="bg_BG">
   <meta property="og:url" content="https://vdmzo.com/">
-  <meta property="og:title" content="vdmzo | Small AI models built for one job">
-  <meta property="og:description" content="Tell us the task, the accuracy you need and the machine it will run on. vdmzo builds a small AI model, tests it on real examples and hands it over.">
+  <meta property="og:title" content="vdmzo | Private AI systems built around your business">
+  <meta property="og:description" content="vdmzo builds private AI systems that work with your company’s documents and data, fit your processes and can run on your own infrastructure.">
   <meta property="og:image" content="https://vdmzo.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="vdmzo: small models, your data, your hardware">
+  <meta property="og:image:alt" content="vdmzo: private AI, your data, your infrastructure">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +36,7 @@
     "name": "vdmzo",
     "url": "https://vdmzo.com/",
     "email": "hello@vdmzo.com",
-    "description": "Tell us the task, the accuracy you need and the machine it will run on. vdmzo builds a small AI model, tests it on real examples and hands it over."
+    "description": "vdmzo builds private AI systems that work with your company’s documents and data, fit your processes and can run on your own infrastructure."
   }
   </script>
 </head>
@@ -45,16 +45,17 @@
 
   <header class="site-header" id="top">
     <div class="container nav">
-      <a href="#top" class="brand" aria-label="vdmzo small AI models, home">vdmzo<span class="brand-tag">small AI models</span></a>
+      <a href="#top" class="brand" aria-label="vdmzo Private AI built around your business, home">vdmzo<span class="brand-tag">Private AI built around your business</span></a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
       <nav id="nav-menu" class="nav-menu" aria-label="Primary">
-        <a href="#how">How it works</a>
-        <a href="#use-cases">Use cases</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#process">Process</a>
         <a href="#questions">Questions</a>
         <a href="bg/" lang="bg" hreflang="bg" aria-label="BG, Български">BG</a>
-        <a href="#contact" class="btn btn-sm btn-primary">Describe your task</a>
+        <a href="#contact" class="btn btn-sm btn-primary">Discuss your AI project</a>
       </nav>
     </div>
   </header>
@@ -64,138 +65,360 @@
     <section class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="eyebrow">small&nbsp;models <span aria-hidden="true">|</span> your&nbsp;data <span aria-hidden="true">|</span> your&nbsp;hardware</p>
-        <h1>A small AI model,<br><mark>built</mark> for one job.</h1>
-        <p class="lead">Tell us the task, the accuracy you need and the machine it will run on. We build the model, test it and hand it over.</p>
-        <p class="lead-note">You don’t need to know how AI works. Just tell us what you need it to do.</p>
+        <p class="eyebrow">private&nbsp;AI <span aria-hidden="true">|</span> your&nbsp;data <span aria-hidden="true">|</span> your&nbsp;infrastructure</p>
+        <h1>Your business data is valuable. Your AI should <mark>work around it</mark>.</h1>
+        <p class="lead">We build private AI systems tailored to your business, from specialized models and document intelligence to automated workflows. Deploy AI on your own infrastructure and keep control over how your data is processed.</p>
         <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Describe your task</a>
-          <a href="#how" class="btn btn-ghost">How it works</a>
+          <a href="#contact" class="btn btn-primary">Discuss your AI project</a>
+          <a href="#solutions" class="btn btn-ghost">Explore solutions</a>
         </div>
       </div>
       <div class="container">
-        <div class="demo" role="img" aria-label="Example with invented data. An invoice goes in with the supplier, date and total marked. vdmzo returns three fields: supplier Sample Supplier Ltd, date 14 March 2026, total €312.00.">
-          <div class="paper demo-doc">
-            <p class="demo-title">Invoice</p>
-            <p><span>Supplier</span><mark>Sample Supplier Ltd</mark></p>
-            <p><span>Date</span><mark>14&nbsp;March&nbsp;2026</mark></p>
-            <hr>
-            <p><span>Paper A4</span><span>€200.00</span></p>
-            <p><span>Toner</span><span>€60.00</span></p>
-            <p><span>VAT 20%</span><span>€52.00</span></p>
-            <hr>
-            <p class="demo-total"><span>Total</span><mark>€312.00</mark></p>
+        <div class="arch" role="img" aria-label="Company data (documents, databases and internal systems) goes into private AI infrastructure, where retrieval finds the relevant sources, a private model reads them and a workflow applies rules and approval. The results are answers with sources, reports and automated steps.">
+          <div class="arch-col">
+            <p class="arch-title">Company data</p>
+            <p class="node paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8M8 17h5"/></svg>Documents</p>
+            <p class="node paper"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>Databases</p>
+            <p class="node paper"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>Internal systems</p>
           </div>
-          <div class="demo-model"><span>vdmzo</span></div>
-          <div class="demo-out">
-            <p class="demo-title">Data found</p>
-            <p><span>Supplier</span>Sample Supplier Ltd</p>
-            <p><span>Date</span>14&nbsp;March&nbsp;2026</p>
-            <p><span>Total</span>€312.00</p>
+          <div class="arch-link"></div>
+          <div class="arch-core">
+            <p class="arch-title">Private AI infrastructure</p>
+            <p class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg><span>RAG and retrieval<small>finds the relevant sources</small></span></p>
+            <p class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4ZM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><span>Private AI model<small>reads, compares, drafts</small></span></p>
+            <p class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h6a3 3 0 0 1 3 3v4"/></svg><span>Business workflow<small>rules, tools, approval</small></span></p>
+            <p class="arch-guard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Access control</p>
+          </div>
+          <div class="arch-link"></div>
+          <div class="arch-col">
+            <p class="arch-title">Business applications</p>
+            <p class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM7.5 8.5h9M7.5 12.5h5"/></svg>Answers with sources</p>
+            <p class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>Reports</p>
+            <p class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>Automated steps</p>
           </div>
         </div>
-        <p class="demo-caption">Example with invented data</p>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section section-alt" id="how">
+    <!-- The business problem -->
+    <section class="section section-alt" id="problem">
       <div class="container">
-        <h2 class="section-head reveal">How it <mark>works</mark></h2>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Describe</h3>
-            <p>You tell us what goes in, what should come out and how accurate it must be.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Plan</h3>
-            <p>We pick the simplest approach that can work and tell you what it costs before we start.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Train and test</h3>
-            <p>We train only if it is needed, then test on examples the model has never seen.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">4</span>
-            <h3>Hand over</h3>
-            <p>You get the model, the test results and instructions for your machine.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Use cases -->
-    <section class="section section-light" id="use-cases">
-      <div class="container">
-        <h2 class="section-head reveal">Examples of <mark>tasks</mark> we can take on</h2>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="mini mini-find" aria-hidden="true">
-              <p class="paper">The contract ends on <mark>31 Dec 2026</mark>. The monthly fee is <mark>€450</mark>.</p>
-              <p class="mini-out"><span class="chip">Ends: <b>31&nbsp;Dec&nbsp;2026</b></span> <span class="chip">Fee: <b>€450</b></span></p>
-            </div>
-            <h3>Find data in documents</h3>
-            <p>Dates, amounts and parties from contracts or invoices.</p>
-          </article>
-          <article class="card reveal">
-            <div class="mini mini-hide" aria-hidden="true">
-              <p class="paper mini-words"><span>John Sample</span><span>ID 0000000000</span><span>1 Example St</span></p>
-              <p class="paper mini-words"><span><i style="width:5.5em"></i></span><span>ID <i style="width:5em"></i></span><span><i style="width:6em"></i></span></p>
-            </div>
-            <h3>Hide personal data</h3>
-            <p>Names, ID numbers and addresses, before a document is shared.</p>
-          </article>
-          <article class="card reveal">
-            <div class="mini mini-sort" aria-hidden="true">
-              <p class="mini-route"><span class="paper">Where is my parcel?</span><i></i><span class="chip"><b>Deliveries</b></span></p>
-              <p class="mini-route"><span class="paper">I need a quote</span><i></i><span class="chip"><b>Sales</b></span></p>
-              <p class="mini-route"><span class="paper">Wrong invoice</span><i></i><span class="chip"><b>Accounting</b></span></p>
-            </div>
-            <h3>Sort incoming messages</h3>
-            <p>Emails and requests sent to the right team.</p>
-          </article>
-          <article class="card reveal">
-            <div class="mini mini-answer" aria-hidden="true">
-              <p class="paper">How many days of leave do I get?</p>
-              <p class="mini-out"><b>20 days a year.</b> <span class="chip">Staff handbook, p. 4</span></p>
-            </div>
-            <h3>Answer from your documents</h3>
-            <p>Answers with a reference to the source.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why a small model -->
-    <section class="section section-alt" id="why">
-      <div class="container">
-        <h2 class="section-head reveal">Why a <mark>small</mark> model</h2>
+        <h2 class="section-head reveal">AI is powerful. But your business data <mark>needs control</mark>.</h2>
         <div class="features">
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+            </div>
+            <h3>Sensitive business information</h3>
+            <p>Contracts, financial records, customer data and internal know-how are not for every service. Sending them to an external AI can conflict with your security policy, your contracts or the rules of your industry.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM7.5 8.5h9M7.5 12.5h5"/></svg>
+            </div>
+            <h3>Generic AI does not know your business</h3>
+            <p>A general model does not know your terms, products, documents and rules. It has to be given that knowledge, or adapted to it.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3 12.5l9 5 9-5M3 17l9 5 9-5" transform="translate(0 -1)"/></svg>
+            </div>
+            <h3>Information in too many places</h3>
+            <p>The answer is split between PDFs, spreadsheets, databases, emails and internal software. People search, compare and copy it by hand.</p>
+          </div>
+        </div>
+        <p class="section-note reveal">Businesses don’t just need access to AI. They need AI that fits their environment.</p>
+      </div>
+    </section>
+
+    <!-- The vdmzo approach -->
+    <section class="section" id="approach">
+      <div class="container">
+        <h2 class="section-head reveal">Private AI, <mark>designed</mark> around your business.</h2>
+        <div class="features features-4">
           <div class="feature reveal">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
             </div>
-            <h3>Runs on your hardware</h3>
-            <p>We choose the model size for the machine you have.</p>
+            <h3>Private deployment</h3>
+            <p>AI runs in your own infrastructure or in a dedicated private environment, under the access policies you choose.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
+            </div>
+            <h3>Domain-specific intelligence</h3>
+            <p>Models and systems are adapted to your terminology, documents, workflows and requirements.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></svg>
+            </div>
+            <h3>Connected business knowledge</h3>
+            <p>AI reaches only the documents, databases and applications you approve, through controlled integrations.</p>
           </div>
           <div class="feature reveal">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>
             </div>
-            <h3>Measured, not promised</h3>
-            <p>You see the test results, including the mistakes.</p>
+            <h3>Measured performance</h3>
+            <p>We test with representative examples and measure accuracy, latency, resource use and failure cases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Example applications -->
+    <section class="section section-light" id="solutions">
+      <div class="container">
+        <h2 class="section-head reveal">What it can do in <mark>your business</mark></h2>
+        <p class="section-lead reveal">Example applications, not completed projects. All data shown is invented.</p>
+        <div class="cases">
+          <article class="card case reveal">
+            <div>
+              <h3>Your company’s knowledge, accessible through AI</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>Answers are spread across contracts, procedures, reports and databases. People lose time finding the right document and checking that it is the right one.</dd></div>
+                <div><dt>Example</dt><dd>A manager asks which supplier contracts expire within 90 days and which renew automatically.</dd></div>
+                <div><dt>How it works</dt><dd>The system searches only approved sources, retrieves the relevant passages and answers with a reference to each document.</dd></div>
+                <div><dt>Business value</dt><dd>Faster access to company knowledge and less manual searching.</dd></div>
+              </dl>
+            </div>
+            <div class="mini" aria-hidden="true">
+              <p class="paper">Which supplier contracts expire within 90 days, and which renew automatically?</p>
+              <p class="hit"><b>Packaging contract</b><span class="chip">p. 7</span><span>in 41 days, renews automatically</span></p>
+              <p class="hit"><b>Transport contract</b><span class="chip">p. 3</span><span>in 76 days, no renewal</span></p>
+            </div>
+          </article>
+          <article class="card case reveal">
+            <div>
+              <h3>Turn complex document workflows into structured information</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>Invoices, orders, contracts and delivery notes arrive in different formats. People copy the data out and compare it by hand.</dd></div>
+                <div><dt>Example</dt><dd>An invoice, a purchase order and a delivery note arrive for the same delivery.</dd></div>
+                <div><dt>How it works</dt><dd>The system classifies the documents, extracts the fields, compares quantities, prices and dates, and flags differences for an employee to review.</dd></div>
+                <div><dt>Business value</dt><dd>Less repetitive processing and discrepancies found sooner.</dd></div>
+              </dl>
+            </div>
+            <div class="mini" aria-hidden="true">
+              <div class="paper compare"><b></b><b>Order</b><b>Delivery</b><b>Invoice</b><span>Quantity</span><i>120</i><mark>118</mark><i>120</i><span>Unit price</span><i>€14.50</i><i>–</i><i>€14.50</i><span>Date</span><i>2 March</i><i>9 March</i><i>10 March</i></div>
+              <p><span class="chip chip-flag">Quantity differs: for review</span></p>
+            </div>
+          </article>
+          <article class="card case reveal">
+            <div>
+              <h3>Analyze financial information within your environment</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>Financial data is sensitive and split between spreadsheets, reports, invoices and databases.</dd></div>
+                <div><dt>Example</dt><dd>A finance manager asks how transport costs changed in six months and which suppliers drove the increase.</dd></div>
+                <div><dt>How it works</dt><dd>The system pulls the records from approved sources. Ordinary code does the calculations, and the model only explains the result and drafts the report.</dd></div>
+                <div><dt>Business value</dt><dd>Faster analysis, with the supporting data attached.</dd></div>
+              </dl>
+            </div>
+            <div class="mini" aria-hidden="true">
+              <p class="paper">How have transport costs changed over the last six months?</p>
+              <p class="chips"><span class="chip">Records retrieved</span><span class="chip">Calculated in code</span><span class="chip">Report drafted</span></p>
+              <div class="bars"><span style="--h:38%">Oct</span><span style="--h:42%">Nov</span><span style="--h:40%">Dec</span><span style="--h:55%">Jan</span><span style="--h:68%">Feb</span><span style="--h:84%">Mar</span></div>
+              <p class="visual-note">The numbers come from the calculation, not from the model.</p>
+            </div>
+          </article>
+          <article class="card case reveal">
+            <div>
+              <h3>AI that helps coordinate business processes</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>Orders, stock, suppliers, production and deliveries live in separate systems and are coordinated by phone and email.</dd></div>
+                <div><dt>Example</dt><dd>A manufacturer receives a new order.</dd></div>
+                <div><dt>How it works</dt><dd>The system reads the order, checks stock, capacity and delivery terms against your rules, and prepares a proposal. An employee approves it before anything is confirmed.</dd></div>
+                <div><dt>Business value</dt><dd>Less manual coordination and faster processing.</dd></div>
+              </dl>
+            </div>
+            <div class="mini" aria-hidden="true">
+              <div class="mini-flow">
+                <span class="chip"><b>Reads the order</b></span>
+                <span class="chip"><b>Checks stock</b></span>
+                <span class="chip"><b>Checks production capacity</b></span>
+                <span class="chip"><b>Checks delivery terms</b></span>
+                <span class="chip"><b>Prepares a proposal</b></span>
+                <mark>Employee approves</mark>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How the technology works -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <h2 class="section-head reveal">A complete AI system. <mark>Not just a model.</mark></h2>
+        <p class="section-lead reveal">A model on its own only writes text. To be useful at work it needs your information, your tools and clear limits.</p>
+        <div class="bands reveal">
+          <div class="band band-1">
+            <h3>Company data</h3>
+            <ul><li>Documents</li><li>Databases</li><li>Internal applications</li><li>Business software</li></ul>
+          </div>
+          <div class="band band-2">
+            <h3>Private AI infrastructure</h3>
+            <ul><li>Local or private LLM</li><li>RAG and retrieval</li><li>Embeddings</li><li>OCR and document processing</li><li>Business tools</li><li>Workflow orchestration</li><li>Access control</li></ul>
+          </div>
+          <div class="band band-3">
+            <h3>Business applications</h3>
+            <ul><li>Company intelligence</li><li>Document processing</li><li>Financial analysis</li><li>Business automation</li><li>Internal AI assistants</li></ul>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature reveal">
+            <h3>Model layer</h3>
+            <p>Language models chosen for the task, the performance you need and the hardware you have.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Knowledge layer</h3>
+            <p>Indexing and retrieval (RAG) find the right passages in approved documents and hand them to the model. This does not train the model.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Processing layer</h3>
+            <p>OCR, extraction, classification and validation, plus ordinary code wherever the result must be exact.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Integration layer</h3>
+            <p>Connections to databases, APIs and the internal applications you already use.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Orchestration layer</h3>
+            <p>Controlled workflows that decide which step comes next and where a person must approve.</p>
+          </div>
+          <div class="feature reveal">
+            <h3>Infrastructure layer</h3>
+            <p>Local servers, workstations, a private cloud or on-premise hardware.</p>
+          </div>
+        </div>
+        <p class="section-note reveal">Not every project needs all of this. We select the parts that your use case requires.</p>
+      </div>
+    </section>
+
+    <!-- Private and external AI -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <h2 class="section-head reveal">Not every AI task belongs in a <mark>public AI service</mark>.</h2>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="mini mini-flow" aria-hidden="true">
+              <span class="paper">Your document</span>
+              <span class="chip"><b>Leaves your network</b></span>
+              <span class="chip"><b>Provider’s model</b></span>
+              <mark>Answer comes back</mark>
+            </div>
+            <h3>External AI API</h3>
+            <p>Often the right choice for hard general tasks, when your policies allow the data to go there.</p>
+          </article>
+          <article class="card reveal">
+            <div class="mini mini-flow" aria-hidden="true">
+              <span class="paper">Your document</span>
+              <span class="chip"><b>Your server</b></span>
+              <span class="chip"><b>Private model</b></span>
+              <mark>Answer stays with you</mark>
+            </div>
+            <h3>Private deployment</h3>
+            <p>Fits sensitive data, steady volumes and systems that must stay on your network.</p>
+          </article>
+        </div>
+        <div class="features">
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+            </div>
+            <h3>Data control</h3>
+            <p>Sensitive data is processed on infrastructure that you select.</p>
           </div>
           <div class="feature reveal">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
             </div>
-            <h3>No training if you don't need it</h3>
-            <p>If a rule or an existing model does the job, we say so.</p>
+            <h3>Domain adaptation</h3>
+            <p>Models and retrieval use your terminology and your information.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <h3>Infrastructure independence</h3>
+            <p>Work that can run locally depends less on external AI APIs.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>
+            </div>
+            <h3>Predictable workloads</h3>
+            <p>For suitable tasks, a smaller specialized model can use fewer resources and make running costs easier to predict.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></svg>
+            </div>
+            <h3>Custom integration</h3>
+            <p>AI connects to the systems and workflows you already use.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7Z"/></svg>
+            </div>
+            <h3>Not always local</h3>
+            <p>Local AI is not automatically safer, cheaper, faster or more accurate. That depends on design, hardware and maintenance, so we recommend what fits, including a cloud model.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="section" id="process">
+      <div class="container">
+        <h2 class="section-head reveal">How we <mark>work</mark></h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Discovery</h3>
+            <p>We study the business problem, the data, the current workflow, the security requirements and the result you expect.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Architecture</h3>
+            <p>We choose the models, retrieval methods, integrations and the environment where it will run.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Development</h3>
+            <p>We build and connect the components. We fine-tune a model only when it brings measurable value.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Evaluation</h3>
+            <p>We test with representative data and measure against the requirements we agreed.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">05</span>
+            <h3>Deployment</h3>
+            <p>We install the system in the agreed environment and hand over technical documentation.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">06</span>
+            <h3>Improvement</h3>
+            <p>As your needs change, we can monitor, evaluate and improve the system.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Technologies -->
+    <section class="section section-alt" id="technologies">
+      <div class="container">
+        <h2 class="section-head reveal">What we <mark>build with</mark></h2>
+        <p class="section-lead reveal">We pick from these according to the project.</p>
+        <dl class="tech reveal">
+            <div><dt>Adapting models</dt><dd>PyTorch, Hugging Face Transformers, LoRA / QLoRA</dd></div>
+            <div><dt>Running models</dt><dd>llama.cpp, vLLM, ONNX Runtime</dd></div>
+            <div><dt>Finding information</dt><dd>RAG, embeddings, vector search, PostgreSQL</dd></div>
+            <div><dt>Documents and integration</dt><dd>OCR, Python, FastAPI, Docker</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -205,24 +428,32 @@
         <h2 class="section-head reveal">Questions</h2>
         <div class="faq reveal">
           <details>
-            <summary>Where is my data processed?</summary>
-            <p>The finished model can run on your own machine. Training uses rented servers, and for client data only in the EU and only under a written agreement.</p>
+            <summary>Do our documents leave our infrastructure?</summary>
+            <p>That depends on the architecture. For suitable projects the system runs on your own infrastructure and does not send document contents to an external AI API when it answers. Backups, telemetry, updates and external integrations are separate data flows, and each one has to be decided in the design.</p>
           </details>
           <details>
-            <summary>What if my data must not leave the building?</summary>
-            <p>We can't train on such data yet. Tell us anyway: sometimes a solution without training is enough.</p>
+            <summary>Do you train models on our private documents?</summary>
+            <p>Not necessarily. Many solutions use retrieval: the system looks up approved documents when a question comes in, and the model itself does not change. If fine-tuning on your data is needed, it runs on rented servers in the EU and only under a written agreement. We can’t yet train on data that must not leave your building.</p>
           </details>
           <details>
-            <summary>How many examples do I need?</summary>
-            <p>It depends on the task. We need at least some real, checked examples for the test, and we tell you how many in the plan.</p>
+            <summary>Can the system work without internet access?</summary>
+            <p>Some architectures can run fully offline once installed. External integrations and updates may need a connection.</p>
           </details>
           <details>
-            <summary>How accurate will it be?</summary>
-            <p>We agree on a target first and measure against it. No model is right every time.</p>
+            <summary>Do we need expensive GPU servers?</summary>
+            <p>Not always. It depends on the model size, the workload, the number of users, the response time and the length of the documents. We assess this before recommending an architecture.</p>
           </details>
           <details>
-            <summary>How much does it cost?</summary>
-            <p>We give you a price after we see the task, before any work starts.</p>
+            <summary>Can AI integrate with our existing software?</summary>
+            <p>Yes, where there is a supported interface and suitable access. This can include databases, APIs, ERP, CRM, document management and internal applications.</p>
+          </details>
+          <details>
+            <summary>How accurate is the system?</summary>
+            <p>We agree on criteria for your task and test against representative examples. No AI system is guaranteed to be right every time.</p>
+          </details>
+          <details>
+            <summary>What does a project cost?</summary>
+            <p>It depends on the complexity, data sources, integrations, model, infrastructure and testing. We define the scope and the price before development begins.</p>
           </details>
         </div>
       </div>
@@ -232,8 +463,8 @@
     <section class="section section-light" id="contact">
       <div class="container split">
         <div class="reveal">
-          <h2>Describe your <mark>task</mark></h2>
-          <p class="section-lead">Tell us what goes in, what should come out and how accurate it must be. We pick the simplest approach and tell you the price before we start.</p>
+          <h2>Let’s identify where AI can <mark>make a difference</mark> in your business.</h2>
+          <p class="section-lead">Describe your process, the information you work with and what you want to improve. We will assess whether a private model, a retrieval system, an automated workflow or another approach is right.</p>
           <p class="contact-email">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a>
@@ -248,95 +479,86 @@
               <p class="field-error" id="name-error"></p>
             </div>
             <div class="field">
-              <label for="email">Email</label>
+              <label for="email">Business email</label>
               <input type="email" id="email" name="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" required>
               <p class="field-error" id="email-error"></p>
             </div>
           </div>
           <div class="field">
-            <label for="task">Type of task</label>
-            <select id="task" name="task" aria-describedby="task-error" required>
-              <option value="">Choose one</option>
-              <option>Finding data</option>
-              <option>Sorting</option>
-              <option>Answers from documents</option>
-              <option>Writing text</option>
-              <option>Other</option>
-            </select>
-            <p class="field-error" id="task-error"></p>
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" autocomplete="organization" aria-describedby="company-error" required>
+            <p class="field-error" id="company-error"></p>
           </div>
           <div class="field">
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="5" aria-describedby="description-error form-warning" required></textarea>
-            <p class="field-error" id="description-error"></p>
+            <label for="business">What does your company do? (optional)</label>
+            <input type="text" id="business" name="business" aria-describedby="business-error">
+            <p class="field-error" id="business-error"></p>
+          </div>
+          <div class="field">
+            <label for="process-text">What business process do you want to improve?</label>
+            <textarea id="process-text" name="process" rows="5" aria-describedby="process-text-error form-warning" required></textarea>
+            <p class="field-error" id="process-text-error"></p>
           </div>
           <fieldset class="form-details" aria-describedby="details-hint">
-            <legend>Details for the estimate</legend>
+            <legend>Details for the assessment</legend>
             <p class="form-hint" id="details-hint">Skip whatever you don't know.</p>
-            <div class="form-row form-row-selects">
-              <div class="field">
-                <label for="volume">How many items do you process?</label>
-                <select id="volume" name="volume">
-                  <option>Up to 100 per day</option>
-                  <option>100–1,000 per day</option>
-                  <option>1,000–10,000 per day</option>
-                  <option>More than 10,000 per day</option>
-                  <option selected>Not sure</option>
-                </select>
+            <fieldset class="form-checks" aria-describedby="information-hint">
+              <legend>What type of information does the process use?</legend>
+              <p class="form-hint" id="information-hint">Select all that apply.</p>
+              <div>
+                <label><input type="checkbox" name="information" value="Documents"> Documents</label>
+                <label><input type="checkbox" name="information" value="Emails"> Emails</label>
+                <label><input type="checkbox" name="information" value="Databases"> Databases</label>
+                <label><input type="checkbox" name="information" value="Financial information"> Financial information</label>
+                <label><input type="checkbox" name="information" value="Customer information"> Customer information</label>
+                <label><input type="checkbox" name="information" value="Other"> Other</label>
               </div>
-              <div class="field">
-                <label for="priority">What matters most for this task?</label>
-                <select id="priority" name="priority">
-                  <option>Accuracy</option>
-                  <option>Speed</option>
-                  <option>Low memory usage</option>
-                  <option>Low operating cost</option>
-                  <option>A balance of these</option>
-                  <option selected>Not sure</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="machine">What machine will it run on?</label>
-                <select id="machine" name="machine">
-                  <option>Computer without a graphics card</option>
-                  <option>Computer with a graphics card</option>
-                  <option>Server</option>
-                  <option selected>I don't know</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="data-location">Can the data be processed outside your company?</label>
-                <select id="data-location" name="data_outside_company">
-                  <option>Yes</option>
-                  <option>Only in the EU</option>
-                  <option>No</option>
-                  <option selected>I don't know</option>
-                </select>
-              </div>
+            </fieldset>
+            <div class="field">
+              <label for="sensitivity">How sensitive is the information?</label>
+              <select id="sensitivity" name="sensitivity">
+                <option>Public</option>
+                <option>Internal</option>
+                <option>Confidential</option>
+                <option>Highly sensitive</option>
+                <option selected>Unsure</option>
+              </select>
             </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="example-input">Example input (optional)</label>
-                <textarea id="example-input" name="example_input" rows="4" aria-describedby="example-input-error examples-hint"></textarea>
-                <p class="field-error" id="example-input-error"></p>
-              </div>
-              <div class="field">
-                <label for="expected-output">Expected output (optional)</label>
-                <textarea id="expected-output" name="expected_output" rows="4" aria-describedby="expected-output-error examples-hint"></textarea>
-                <p class="field-error" id="expected-output-error"></p>
-              </div>
+            <div class="field">
+              <label for="environment">Where should the solution run?</label>
+              <select id="environment" name="environment">
+                <option>Company’s own server</option>
+                <option>Local workstation</option>
+                <option>Private cloud</option>
+                <option>No preference</option>
+                <option selected>Unsure</option>
+              </select>
             </div>
-            <p class="form-hint" id="examples-hint">Use invented or anonymised examples, not real documents with personal data.</p>
+            <div class="field">
+              <label for="workload">What is the approximate workload?</label>
+              <select id="workload" name="workload">
+                <option>Up to 100 items per day</option>
+                <option>100–1,000 per day</option>
+                <option>1,000–10,000 per day</option>
+                <option>More than 10,000 per day</option>
+                <option selected>Unsure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="details">Additional details (optional)</label>
+              <textarea id="details" name="details" rows="4" aria-describedby="details-error form-warning"></textarea>
+              <p class="field-error" id="details-error"></p>
+            </div>
           </fieldset>
           <!-- Spam trap: people never see or reach this field, simple bots fill it in -->
           <div class="form-trap" aria-hidden="true">
             <label for="reference">Leave this field empty</label>
             <input type="text" id="reference" name="reference" tabindex="-1" autocomplete="off">
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Send your task</button>
+          <button type="submit" class="btn btn-primary btn-block">Send your inquiry</button>
           <p class="form-note" role="status" aria-live="polite"></p>
           <button type="button" class="btn btn-ghost btn-sm form-copy" hidden>Copy the message</button>
-          <p class="form-hint" id="form-warning">Please don't send real documents or personal data here. <a href="privacy.html">What happens to what you write here</a></p>
+          <p class="form-hint" id="form-warning">Please do not submit confidential documents, personal information, credentials, or sensitive business data through this form. <a href="privacy.html">What happens to what you write here</a></p>
         </form>
       </div>
     </section>
@@ -344,12 +566,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="#top" class="brand" aria-label="vdmzo small AI models, home">vdmzo<span class="brand-tag">small AI models</span></a>
+      <a href="#top" class="brand" aria-label="vdmzo Private AI built around your business, home">vdmzo<span class="brand-tag">Private AI built around your business</span></a>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#how">How it works</a>
-        <a href="#use-cases">Use cases</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#process">Process</a>
         <a href="#questions">Questions</a>
-        <a href="#contact">Describe your task</a>
+        <a href="#contact">Discuss your AI project</a>
         <a href="privacy.html">Privacy</a>
       </nav>
       <p class="copyright"><span>© <span id="year">2026</span> vdmzo. All rights reserved.</span> <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a></p>
