@@ -26,6 +26,10 @@ Each page exists twice, once per language, with the same structure and the same 
 
 All links between files are relative, so the site works at both `vdmzo.com/` and `vgudzhev.github.io/vdmzo-website/`. Only the canonical, `hreflang`, Open Graph and sitemap addresses are absolute, and they point to `https://vdmzo.com`.
 
+## Changing styles.css or script.js
+
+Pages load them as `styles.css?v=2` and `script.js?v=2`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+
 ## Run locally
 
 ```sh
