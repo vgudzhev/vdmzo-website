@@ -1,18 +1,30 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): cloud integration, automation software and AI.
+Company website for [vdmzo.com](https://vdmzo.com): small AI models built for one job.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
 ## Structure
 
 ```
-index.html        single-page site (hero, services, AI, why, process, engagement, contact)
-styles.css        all styling; brand tokens are at the top in :root
-script.js         nav, scroll reveal, contact form
-404.html          not-found page
-assets/           favicon and social share image
+index.html          English home page, served at /
+bg/index.html       Bulgarian home page, served at /bg/
+privacy.html        privacy page, English
+bg/privacy.html     privacy page, Bulgarian
+404.html            not-found page, both languages
+styles.css          all styling, shared; brand tokens are at the top in :root
+script.js           nav, scroll reveal, form and its messages in both languages, shared
+sitemap.xml         the four pages with their language alternates
+robots.txt
+assets/             favicon and social share images (one per language)
+assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
+
+## Languages
+
+Each page exists twice, once per language, with the same structure and the same section ids. When you change one, change the other. The switch is a plain link in the menu; nothing redirects automatically. Form messages live in `MESSAGES` in `script.js` and are picked by `<html lang>`.
+
+All links between files are relative, so the site works at both `vdmzo.com/` and `vgudzhev.github.io/vdmzo-website/`. Only the canonical, `hreflang`, Open Graph and sitemap addresses are absolute, and they point to `https://vdmzo.com`.
 
 ## Run locally
 
@@ -37,7 +49,15 @@ python3 -m http.server 8000
 
 ## Contact form
 
-By default the form opens the visitor's email client, addressed to `hello@vdmzo.com`. To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`.
+Required: name, email, type of task, description. For the estimate, preset to "Not sure" or optional: volume, what matters most, machine, whether the data may be processed outside the company, example input, expected output.
+
+By default the form opens the visitor's email client with all the answers, addressed to `hello@vdmzo.com`. The page never says the message was sent, because only the visitor can send it. Some Windows programs refuse links over roughly 2,000 characters, and Cyrillic text gets there quickly, so a "Copy the message" button appears as a way out.
+
+To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent under these names: `name`, `email`, `task`, `description`, `volume`, `priority`, `machine`, `data_outside_company`, `example_input`, `expected_output`. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
+
+Validation rules live in the HTML (`required`, `type="email"`, `pattern`), length limits in `MAX_LENGTH` in `script.js`.
+
+Spam checks: a hidden field that only bots fill in, and a refusal of anything sent within 3 seconds of loading the page. They stop simple bots only and are not real protection. An endpoint needs its own checks on the server.
 
 ## Brand
 
@@ -45,7 +65,11 @@ By default the form opens the visitor's email client, addressed to `hello@vdmzo.
 |-------|-------|
 | Background | `#0b0c0b` |
 | Accent (lime) | `#a6e35b` |
+| Accent, hover | `#b9f06f` |
 | Text | `#e9ece8` |
-| Muted | `#9aa09a` |
+| Muted text | `#9aa09a` |
+| Dim (separators and field borders, never text) | `#6b716b` |
 | Display font | Montserrat |
 | Body font | Inter |
+
+Examples follow one rule: the client's documents are light paper (`.paper`) with a lime marker (`mark`), and what the model returns is dark, like the rest of the site. All data in the examples is invented.

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vdmzo | Малки AI модели, обучени за една задача</title>
+  <meta name="description" content="Кажи ни задачата, нужната точност и машината, на която ще работи. vdmzo създава малък AI модел, изпитва го с реални примери и ти го предава.">
+  <meta name="theme-color" content="#0b0c0b">
+  <link rel="canonical" href="https://vdmzo.com/bg/">
+  <link rel="alternate" hreflang="en" href="https://vdmzo.com/">
+  <link rel="alternate" hreflang="bg" href="https://vdmzo.com/bg/">
+  <link rel="alternate" hreflang="x-default" href="https://vdmzo.com/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vdmzo">
+  <meta property="og:locale" content="bg_BG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://vdmzo.com/bg/">
+  <meta property="og:title" content="vdmzo | Малки AI модели, обучени за една задача">
+  <meta property="og:description" content="Кажи ни задачата, нужната точност и машината, на която ще работи. vdmzo създава малък AI модел, изпитва го с реални примери и ти го предава.">
+  <meta property="og:image" content="https://vdmzo.com/assets/og-image-bg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vdmzo: малки модели, твоите данни, твоята машина">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://vdmzo.com/#organization",
+    "name": "vdmzo",
+    "url": "https://vdmzo.com/",
+    "email": "hello@vdmzo.com",
+    "description": "Кажи ни задачата, нужната точност и машината, на която ще работи. vdmzo създава малък AI модел, изпитва го с реални примери и ти го предава."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Към съдържанието</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="vdmzo, начало">vdmzo</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Отвори менюто">
+        <span></span><span></span>
+      </button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Основно меню">
+        <a href="#how">Как работи</a>
+        <a href="#use-cases">Примери</a>
+        <a href="#questions">Въпроси</a>
+        <a href="../" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+        <a href="#contact" class="btn btn-sm btn-primary">Опиши задачата си</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">малки&nbsp;модели <span aria-hidden="true">|</span> твоите&nbsp;данни <span aria-hidden="true">|</span> твоята&nbsp;машина</p>
+        <h1>Малък AI модел,<br><span class="accent">обучен</span> за една задача.</h1>
+        <p class="lead">Кажи ни задачата, нужната точност и машината, на която ще работи. Ние създаваме модела, изпитваме го и ти го предаваме.</p>
+        <p class="lead-note">Не е нужно да разбираш от AI. Просто ни кажи какво трябва да върши.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Опиши задачата си</a>
+          <a href="#how" class="btn btn-ghost">Как работи</a>
+        </div>
+      </div>
+      <div class="container">
+        <div class="demo" role="img" aria-label="Пример с измислени данни. Влиза фактура с отбелязани доставчик, дата и сума. vdmzo връща три полета: доставчик Примерна фирма ООД, дата 14.03.2026, сума 312,00 €.">
+          <div class="paper demo-doc">
+            <p class="demo-title">Фактура</p>
+            <p><span>Доставчик</span><mark>Примерна фирма ООД</mark></p>
+            <p><span>Дата</span><mark>14.03.2026</mark></p>
+            <hr>
+            <p><span>Хартия A4</span><span>200,00 €</span></p>
+            <p><span>Тонер</span><span>60,00 €</span></p>
+            <p><span>ДДС 20%</span><span>52,00 €</span></p>
+            <hr>
+            <p class="demo-total"><span>Общо</span><mark>312,00&nbsp;€</mark></p>
+          </div>
+          <div class="demo-model"><span>vdmzo</span></div>
+          <div class="demo-out">
+            <p class="demo-title">Намерени данни</p>
+            <p><span>Доставчик</span>Примерна фирма ООД</p>
+            <p><span>Дата</span>14.03.2026</p>
+            <p><span>Общо</span>312,00&nbsp;€</p>
+          </div>
+        </div>
+        <p class="demo-caption">Пример с измислени данни</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <h2 class="section-head reveal">Как <span class="accent">работи</span></h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Описваш</h3>
+            <p>Казваш какво влиза, какво трябва да излезе и колко точно.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Планираме</h3>
+            <p>Избираме най-простия подход, който може да свърши работа, и ти казваме цената предварително.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Обучаваме и изпитваме</h3>
+            <p>Обучаваме само ако е нужно и изпитваме с примери, които моделът не е виждал.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Предаваме</h3>
+            <p>Получаваш модела, резултатите от изпита и инструкции за твоята машина.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section class="section" id="use-cases">
+      <div class="container">
+        <h2 class="section-head reveal">Примери за <span class="accent">задачи</span>, които можем да поемем</h2>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="mini mini-find" aria-hidden="true">
+              <p class="paper">Договорът изтича на <mark>31.12.2026</mark>. Месечната такса е <mark>450 €</mark>.</p>
+              <p class="mini-out"><span class="chip">Срок: <b>31.12.2026</b></span> <span class="chip">Такса: <b>450&nbsp;€</b></span></p>
+            </div>
+            <h3>Намиране на данни в документи</h3>
+            <p>Срокове, суми и страни от договори или фактури.</p>
+          </article>
+          <article class="card reveal">
+            <div class="mini mini-hide" aria-hidden="true">
+              <p class="paper mini-words"><span>Иван Примеров</span><span>ЕГН 0000000000</span><span>ул. Примерна 1</span></p>
+              <p class="paper mini-words"><span><i style="width:6.5em"></i></span><span>ЕГН <i style="width:5em"></i></span><span><i style="width:7em"></i></span></p>
+            </div>
+            <h3>Скриване на лични данни</h3>
+            <p>Имена, ЕГН и адреси, преди документът да бъде споделен.</p>
+          </article>
+          <article class="card reveal">
+            <div class="mini mini-sort" aria-hidden="true">
+              <p class="mini-route"><span class="paper">Къде е пратката ми?</span><i></i><span class="chip"><b>Доставки</b></span></p>
+              <p class="mini-route"><span class="paper">Искам оферта</span><i></i><span class="chip"><b>Продажби</b></span></p>
+              <p class="mini-route"><span class="paper">Грешна фактура</span><i></i><span class="chip"><b>Счетоводство</b></span></p>
+            </div>
+            <h3>Сортиране на съобщения</h3>
+            <p>Имейли и заявки към правилния отдел.</p>
+          </article>
+          <article class="card reveal">
+            <div class="mini mini-answer" aria-hidden="true">
+              <p class="paper">Колко дни отпуск имам?</p>
+              <p class="mini-out"><b>20 дни годишно.</b> <span class="chip">Правилник, стр. 4</span></p>
+            </div>
+            <h3>Отговори от твоите документи</h3>
+            <p>Отговор с посочен източник.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why a small model -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <h2 class="section-head reveal">Защо <span class="accent">малък</span> модел</h2>
+        <div class="features">
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <h3>Работи на твоя машина</h3>
+            <p>Избираме размера на модела според машината, която имаш.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>
+            </div>
+            <h3>Измерено, не обещано</h3>
+            <p>Виждаш резултатите от изпита, включително грешките.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>
+            </div>
+            <h3>Без излишно обучение</h3>
+            <p>Ако стига правило или готов модел, ще ти го кажем.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="section" id="questions">
+      <div class="container">
+        <h2 class="section-head reveal">Въпроси</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>Къде се обработват данните ми?</summary>
+            <p>Готовият модел може да работи на твоя машина. Обучението става на наети сървъри, а за клиентски данни само в ЕС и само с писмен договор.</p>
+          </details>
+          <details>
+            <summary>Ами ако данните ми не бива да напускат сградата?</summary>
+            <p>Засега не можем да обучаваме с такива данни. Пиши ни все пак: понякога стига решение без обучение.</p>
+          </details>
+          <details>
+            <summary>Колко примера са нужни?</summary>
+            <p>Зависи от задачата. За изпита трябват поне малко реални, проверени примери. Броят го казваме в плана.</p>
+          </details>
+          <details>
+            <summary>Колко точен ще бъде?</summary>
+            <p>Първо се договаряме за цел и мерим спрямо нея. Никой модел не е верен всеки път.</p>
+          </details>
+          <details>
+            <summary>Колко струва?</summary>
+            <p>Казваме цена, след като видим задачата и преди да започнем работа.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container split">
+        <div class="reveal">
+          <h2>Опиши <span class="accent">задачата</span> си</h2>
+          <p class="section-lead">Кажи ни какво влиза, какво трябва да излезе и колко точно. Избираме най-простия подход и ти казваме цената, преди да започнем.</p>
+          <p class="contact-email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a>
+          </p>
+        </div>
+        <!-- Without JavaScript the browser opens the visitor's email app through this action -->
+        <form class="form reveal" id="contact-form" action="mailto:hello@vdmzo.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Име</label>
+              <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Имейл</label>
+              <input type="email" id="email" name="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" required>
+              <p class="field-error" id="email-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="task">Вид задача</label>
+            <select id="task" name="task" aria-describedby="task-error" required>
+              <option value="">Избери</option>
+              <option>Намиране на данни</option>
+              <option>Сортиране</option>
+              <option>Отговори от документи</option>
+              <option>Писане на текст</option>
+              <option>Друго</option>
+            </select>
+            <p class="field-error" id="task-error"></p>
+          </div>
+          <div class="field">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="5" aria-describedby="description-error form-warning" required></textarea>
+            <p class="field-error" id="description-error"></p>
+          </div>
+          <fieldset class="form-details" aria-describedby="details-hint">
+            <legend>Подробности за оценката</legend>
+            <p class="form-hint" id="details-hint">Пропусни каквото не знаеш.</p>
+            <div class="form-row form-row-selects">
+              <div class="field">
+                <label for="volume">Колко задачи обработваш?</label>
+                <select id="volume" name="volume">
+                  <option>До 100 дневно</option>
+                  <option>100–1 000 дневно</option>
+                  <option>1 000–10 000 дневно</option>
+                  <option>Над 10 000 дневно</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">Кое е най-важно за тази задача?</label>
+                <select id="priority" name="priority">
+                  <option>Точност</option>
+                  <option>Скорост</option>
+                  <option>Малко използвана памет</option>
+                  <option>Ниски разходи за работа</option>
+                  <option>Баланс между тях</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="machine">На каква машина ще работи?</label>
+                <select id="machine" name="machine">
+                  <option>Компютър без видеокарта</option>
+                  <option>Компютър с видеокарта</option>
+                  <option>Сървър</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="data-location">Могат ли данните да се обработват извън фирмата?</label>
+                <select id="data-location" name="data_outside_company">
+                  <option>Да</option>
+                  <option>Само в ЕС</option>
+                  <option>Не</option>
+                  <option selected>Не знам</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="example-input">Примерен вход (незадължително)</label>
+                <textarea id="example-input" name="example_input" rows="4" aria-describedby="example-input-error examples-hint"></textarea>
+                <p class="field-error" id="example-input-error"></p>
+              </div>
+              <div class="field">
+                <label for="expected-output">Очакван резултат (незадължително)</label>
+                <textarea id="expected-output" name="expected_output" rows="4" aria-describedby="expected-output-error examples-hint"></textarea>
+                <p class="field-error" id="expected-output-error"></p>
+              </div>
+            </div>
+            <p class="form-hint" id="examples-hint">Използвай измислени или анонимизирани примери, а не реални документи с лични данни.</p>
+          </fieldset>
+          <!-- Spam trap: people never see or reach this field, simple bots fill it in -->
+          <div class="form-trap" aria-hidden="true">
+            <label for="reference">Остави това поле празно</label>
+            <input type="text" id="reference" name="reference" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Изпрати задачата</button>
+          <p class="form-note" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost btn-sm form-copy" hidden>Копирай съобщението</button>
+          <p class="form-hint" id="form-warning">Моля, не изпращай тук истински документи или лични данни. <a href="privacy.html">Какво се случва с написаното тук</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand" aria-label="vdmzo, начало">vdmzo</a>
+      <nav class="footer-nav" aria-label="Долно меню">
+        <a href="#how">Как работи</a>
+        <a href="#use-cases">Примери</a>
+        <a href="#questions">Въпроси</a>
+        <a href="#contact">Опиши задачата си</a>
+        <a href="privacy.html">Поверителност</a>
+      </nav>
+      <p class="copyright"><span>© <span id="year">2026</span> vdmzo. Всички права запазени.</span> <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>
