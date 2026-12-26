@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>vdmzo | Small AI models and agents for your business</title>
-  <meta name="description" content="We train small AI models for your business. Specialized agents use them to handle documents, orders and reports, and they can run on your own infrastructure.">
+  <meta name="description" content="We train small AI models for your business. Specialized agents use them to handle documents, invoices and orders, and they can run on your own infrastructure.">
   <meta name="theme-color" content="#0b0c0b">
   <link rel="canonical" href="https://vdmzo.com/">
   <link rel="alternate" hreflang="en" href="https://vdmzo.com/">
@@ -18,7 +18,7 @@
   <meta property="og:locale:alternate" content="bg_BG">
   <meta property="og:url" content="https://vdmzo.com/">
   <meta property="og:title" content="vdmzo | Small AI models and agents for your business">
-  <meta property="og:description" content="We train small AI models for your business. Specialized agents use them to handle documents, orders and reports, and they can run on your own infrastructure.">
+  <meta property="og:description" content="We train small AI models for your business. Specialized agents use them to handle documents, invoices and orders, and they can run on your own infrastructure.">
   <meta property="og:image" content="https://vdmzo.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 
   <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +36,7 @@
     "name": "vdmzo",
     "url": "https://vdmzo.com/",
     "email": "hello@vdmzo.com",
-    "description": "We train small AI models for your business. Specialized agents use them to handle documents, orders and reports, and they can run on your own infrastructure."
+    "description": "We train small AI models for your business. Specialized agents use them to handle documents, invoices and orders, and they can run on your own infrastructure."
   }
   </script>
 </head>
@@ -74,7 +74,7 @@
         </div>
       </div>
       <div class="container">
-        <div class="arch" role="img" aria-label="Your data (documents, emails and records) is used to train a small AI model that knows your terms, documents and rules and can run on your infrastructure. Three agents use the model: a contract agent, an invoice agent and an order agent.">
+        <div class="arch" role="img" aria-label="Your data (documents, emails and records) is used to train a small AI model that knows your terms, documents and rules and can run on your infrastructure. Three agents use the model: one for personal data, one for invoices and one for contracts.">
           <div class="arch-col">
             <p class="arch-title">Your data</p>
             <p class="node paper"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8M8 17h5"/></svg>Documents</p>
@@ -90,9 +90,9 @@
           <div class="arch-link"></div>
           <div class="arch-col">
             <p class="arch-title">Agents that use it</p>
+            <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.7 1.6-2.5 3-2.5s2.5.8 3 2.5M14 10h4M14 14h4"/></svg><span>Personal data agent<small>finds and hides it</small></span></p>
+            <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8M8 17h5"/></svg><span>Invoice agent<small>extracts the data</small></span></p>
             <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg><span>Contract agent<small>finds dates and clauses</small></span></p>
-            <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg><span>Invoice agent<small>compares and flags</small></span></p>
-            <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h6a3 3 0 0 1 3 3v4"/></svg><span>Order agent<small>checks and prepares</small></span></p>
           </div>
         </div>
       </div>
@@ -138,30 +138,42 @@
         <div class="cards examples">
           <article class="card reveal">
             <div class="mini" aria-hidden="true">
+              <p class="paper"><mark>John Sample</mark> (ID <mark>0000000000</mark>), living at <mark>1 Example St</mark>, asks for a refund for order 1042.</p>
+              <span class="mini-arrow"></span>
+              <p class="paper"><s>John Sample</s> (ID <s>0000000000</s>), living at <s>1 Example St</s>, asks for a refund for order 1042.</p>
+            </div>
+            <h3>Personal data agent</h3>
+            <p>Finds names, ID numbers and addresses and blacks them out before the document is shared. An employee checks the result.</p>
+          </article>
+          <article class="card reveal">
+            <div class="mini mini-invoice" aria-hidden="true">
+              <div class="paper invoice">
+                <b>Invoice</b>
+                <mark>Sample Supplier Ltd</mark>
+                <mark>14 March 2026</mark>
+                <span>Paper A4<i>€200.00</i></span>
+                <span>Toner<i>€60.00</i></span>
+                <span>VAT 20%<i>€52.00</i></span>
+                <span class="invoice-total">Total<mark>€312.00</mark></span>
+              </div>
+              <span class="mini-arrow"></span>
+              <div class="fields">
+                <span>Supplier<b>Sample Supplier Ltd</b></span>
+                <span>Date<b>14 March 2026</b></span>
+                <span>Total<b>€312.00</b></span>
+              </div>
+            </div>
+            <h3>Invoice agent</h3>
+            <p>Takes the supplier, the date and the total from the invoice and puts them in order, ready for your system.</p>
+          </article>
+          <article class="card reveal">
+            <div class="mini" aria-hidden="true">
               <p class="paper">Which supplier contracts expire within 90 days, and which renew automatically?</p>
               <p class="hit"><b>Packaging contract</b><span class="chip">p. 7</span><span>in 41 days, renews automatically</span></p>
               <p class="hit"><b>Transport contract</b><span class="chip">p. 3</span><span>in 76 days, no renewal</span></p>
             </div>
             <h3>Contract agent</h3>
             <p>Finds which contracts expire or renew, and shows the page where it says so.</p>
-          </article>
-          <article class="card reveal">
-            <div class="mini" aria-hidden="true">
-              <div class="paper compare"><b></b><b>Order</b><b>Delivery</b><b>Invoice</b><span>Quantity</span><i>120</i><mark>118</mark><i>120</i><span>Unit price</span><i>€14.50</i><i>–</i><i>€14.50</i><span>Date</span><i>2 March</i><i>9 March</i><i>10 March</i></div>
-              <p><span class="chip chip-flag">Quantity differs: for review</span></p>
-            </div>
-            <h3>Invoice agent</h3>
-            <p>Compares the invoice with the order and the delivery note. Differences go to an employee.</p>
-          </article>
-          <article class="card reveal">
-            <div class="mini" aria-hidden="true">
-              <p class="paper">How have transport costs changed over the last six months?</p>
-              <p class="chips"><span class="chip">Records retrieved</span><span class="chip">Calculated in code</span><span class="chip">Report drafted</span></p>
-              <div class="bars"><span style="--h:38%">Oct</span><span style="--h:42%">Nov</span><span style="--h:40%">Dec</span><span style="--h:55%">Jan</span><span style="--h:68%">Feb</span><span style="--h:84%">Mar</span></div>
-              <p class="visual-note">The numbers come from the calculation, not from the model.</p>
-            </div>
-            <h3>Finance agent</h3>
-            <p>Pulls the records, calculates with ordinary code and drafts the report.</p>
           </article>
           <article class="card reveal">
             <div class="mini" aria-hidden="true">
@@ -364,6 +376,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=3` and `script.js?v=3`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=4` and `script.js?v=4`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
