@@ -1,18 +1,30 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): cloud integration, automation software and AI.
+Company website for [vdmzo.com](https://vdmzo.com): small AI models built for one job. Cloud integration and automation are offered as extra services.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
 ## Structure
 
 ```
-index.html        single-page site (hero, services, AI, why, process, engagement, contact)
-styles.css        all styling; brand tokens are at the top in :root
-script.js         nav, scroll reveal, contact form
-404.html          not-found page
-assets/           favicon and social share image
+index.html          English home page, served at /
+bg/index.html       Bulgarian home page, served at /bg/
+privacy.html        privacy page, English
+bg/privacy.html     privacy page, Bulgarian
+404.html            not-found page, both languages
+styles.css          all styling, shared; brand tokens are at the top in :root
+script.js           nav, scroll reveal, form and its messages in both languages, shared
+sitemap.xml         the four pages with their language alternates
+robots.txt
+assets/             favicon and social share images (one per language)
+assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
+
+## Languages
+
+Each page exists twice, once per language, with the same structure and the same section ids. When you change one, change the other. The switch is a plain link in the menu; nothing redirects automatically. Form messages live in `MESSAGES` in `script.js` and are picked by `<html lang>`.
+
+All links between files are relative, so the site works at both `vdmzo.com/` and `vgudzhev.github.io/vdmzo-website/`. Only the canonical, `hreflang`, Open Graph and sitemap addresses are absolute, and they point to `https://vdmzo.com`.
 
 ## Run locally
 
@@ -37,7 +49,9 @@ python3 -m http.server 8000
 
 ## Contact form
 
-By default the form opens the visitor's email client, addressed to `hello@vdmzo.com`. To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`.
+Fields: name, email, type of task, description, machine, and whether the data may be processed outside the company.
+
+By default the form opens the visitor's email client with all the answers, addressed to `hello@vdmzo.com`. To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
 
 ## Brand
 
@@ -45,7 +59,9 @@ By default the form opens the visitor's email client, addressed to `hello@vdmzo.
 |-------|-------|
 | Background | `#0b0c0b` |
 | Accent (lime) | `#a6e35b` |
+| Accent, hover | `#b9f06f` |
 | Text | `#e9ece8` |
-| Muted | `#9aa09a` |
+| Muted text | `#9aa09a` |
+| Dim (separators and field borders, never text) | `#6b716b` |
 | Display font | Montserrat |
 | Body font | Inter |

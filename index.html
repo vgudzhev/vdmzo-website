@@ -3,23 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>vdmzo — Cloud Integration, Automation & AI</title>
-  <meta name="description" content="vdmzo builds cloud integrations, automation software and practical AI solutions that connect your systems and remove manual work.">
+  <title>vdmzo | Small AI models built for one job</title>
+  <meta name="description" content="Tell us the task, the accuracy you need and the machine it will run on. vdmzo builds a small AI model, tests it on real examples and hands it over.">
   <meta name="theme-color" content="#0b0c0b">
   <link rel="canonical" href="https://vdmzo.com/">
+  <link rel="alternate" hreflang="en" href="https://vdmzo.com/">
+  <link rel="alternate" hreflang="bg" href="https://vdmzo.com/bg/">
+  <link rel="alternate" hreflang="x-default" href="https://vdmzo.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vdmzo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bg_BG">
   <meta property="og:url" content="https://vdmzo.com/">
-  <meta property="og:title" content="vdmzo — cloud | software | ai">
-  <meta property="og:description" content="Cloud integration, automation software and AI engineering.">
+  <meta property="og:title" content="vdmzo | Small AI models built for one job">
+  <meta property="og:description" content="Tell us the task, the accuracy you need and the machine it will run on. vdmzo builds a small AI model, tests it on real examples and hands it over.">
   <meta property="og:image" content="https://vdmzo.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://vdmzo.com/#organization",
+    "name": "vdmzo",
+    "url": "https://vdmzo.com/",
+    "email": "hello@vdmzo.com",
+    "description": "Tell us the task, the accuracy you need and the machine it will run on. vdmzo builds a small AI model, tests it on real examples and hands it over."
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,12 +45,15 @@
   <header class="site-header" id="top">
     <div class="container nav">
       <a href="#top" class="brand" aria-label="vdmzo home">vdmzo</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
       <nav id="nav-menu" class="nav-menu" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#contact" class="btn btn-sm btn-primary">Let's talk</a>
+        <a href="#how">How it works</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#questions">Questions</a>
+        <a href="bg/" lang="bg" hreflang="bg" aria-label="BG, Български">BG</a>
+        <a href="#contact" class="btn btn-sm btn-primary">Describe your task</a>
       </nav>
     </div>
   </header>
@@ -43,99 +64,251 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="eyebrow">cloud <span>|</span> software <span>|</span> ai</p>
-        <h1>Connect your systems.<br><span class="accent">Automate</span> the rest.</h1>
-        <p class="lead">Cloud integration, automation software and AI for your business.</p>
+        <p class="eyebrow">small&nbsp;models <span aria-hidden="true">|</span> your&nbsp;data <span aria-hidden="true">|</span> your&nbsp;hardware</p>
+        <h1>A small AI model,<br><span class="accent">built</span> for one job.</h1>
+        <p class="lead">Tell us the task, the accuracy you need and the machine it will run on. We build the model, test it and hand it over.</p>
         <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Start a project</a>
-          <a href="#services" class="btn btn-ghost">Our services</a>
+          <a href="#contact" class="btn btn-primary">Describe your task</a>
+          <a href="#how" class="btn btn-ghost">How it works</a>
         </div>
       </div>
-      <div class="hero-diagram container" aria-hidden="true">
-        <svg viewBox="0 0 900 180" class="flow">
+      <div class="hero-diagram container" role="img" aria-label="Your requirements and examples go into vdmzo, then through a test, then to your machine.">
+        <svg viewBox="0 0 900 180" class="flow flow-wide" aria-hidden="true">
           <g class="nodes">
-            <rect x="10" y="60" width="150" height="60" rx="10"/>
-            <rect x="250" y="20" width="150" height="60" rx="10"/>
-            <rect x="250" y="100" width="150" height="60" rx="10"/>
-            <rect x="500" y="60" width="150" height="60" rx="10" class="core"/>
-            <rect x="740" y="60" width="150" height="60" rx="10"/>
+            <rect x="10" y="20" width="160" height="60" rx="10"/>
+            <rect x="10" y="100" width="160" height="60" rx="10"/>
+            <rect x="265" y="60" width="150" height="60" rx="10" class="core"/>
+            <rect x="505" y="60" width="130" height="60" rx="10"/>
+            <rect x="725" y="60" width="165" height="60" rx="10"/>
           </g>
           <g class="labels">
-            <text x="85" y="95">ERP / CRM</text>
-            <text x="325" y="55">APIs</text>
-            <text x="325" y="135">Events</text>
-            <text x="575" y="95" class="core-label">vdmzo</text>
-            <text x="815" y="95">Insights · AI</text>
+            <text x="90" y="55">Requirements</text>
+            <text x="90" y="135">Examples</text>
+            <text x="340" y="97" class="core-label">vdmzo</text>
+            <text x="570" y="95">Test</text>
+            <text x="807" y="95">Your machine</text>
           </g>
           <g class="links">
-            <path d="M160 90 C 205 90, 205 50, 250 50"/>
-            <path d="M160 90 C 205 90, 205 130, 250 130"/>
-            <path d="M400 50 C 450 50, 450 90, 500 90"/>
-            <path d="M400 130 C 450 130, 450 90, 500 90"/>
-            <path d="M650 90 L 740 90"/>
+            <path d="M170 50 C 220 50, 215 90, 265 90"/>
+            <path d="M170 130 C 220 130, 215 90, 265 90"/>
+            <path d="M415 90 L 505 90"/>
+            <path d="M635 90 L 725 90"/>
+          </g>
+        </svg>
+        <svg viewBox="0 0 320 396" class="flow flow-tall" aria-hidden="true">
+          <g class="nodes">
+            <rect x="6" y="6" width="144" height="54" rx="10"/>
+            <rect x="170" y="6" width="144" height="54" rx="10"/>
+            <rect x="80" y="118" width="160" height="54" rx="10" class="core"/>
+            <rect x="80" y="226" width="160" height="54" rx="10"/>
+            <rect x="80" y="334" width="160" height="54" rx="10"/>
+          </g>
+          <g class="labels">
+            <text x="78" y="38">Requirements</text>
+            <text x="242" y="38">Examples</text>
+            <text x="160" y="152" class="core-label">vdmzo</text>
+            <text x="160" y="258">Test</text>
+            <text x="160" y="366">Your machine</text>
+          </g>
+          <g class="links">
+            <path d="M78 60 C 78 95, 160 83, 160 118"/>
+            <path d="M242 60 C 242 95, 160 83, 160 118"/>
+            <path d="M160 172 L 160 226"/>
+            <path d="M160 280 L 160 334"/>
           </g>
         </svg>
       </div>
     </section>
 
-    <!-- Services -->
-    <section class="section" id="services">
+    <!-- How it works -->
+    <section class="section section-alt" id="how">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">What we do</p>
-          <h2>Cloud. Automation. <span class="accent">AI.</span></h2>
-        </header>
+        <h2 class="section-head reveal">How it <span class="accent">works</span></h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Describe</h3>
+            <p>You tell us what goes in, what should come out and how accurate it must be.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Plan</h3>
+            <p>We pick the simplest approach that can work and tell you what it costs before we start.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Train and test</h3>
+            <p>We train only if it is needed, then test on examples the model has never seen.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Hand over</h3>
+            <p>You get the model, the test results and instructions for your machine.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
+    <!-- Use cases -->
+    <section class="section" id="use-cases">
+      <div class="container">
+        <h2 class="section-head reveal">Examples of <span class="accent">tasks</span> we can take on</h2>
         <div class="cards">
           <article class="card reveal">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7Z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l4 4v3M14 3v4h4M8 11h4M8 15h2"/><circle cx="16" cy="16" r="3"/><path d="m21 21-2.9-2.9"/></svg>
             </div>
-            <h3>Cloud Integration</h3>
-            <p>Connect your apps, data and platforms in the cloud.</p>
+            <h3>Find data in documents</h3>
+            <p>Dates, amounts and parties from contracts or invoices.</p>
           </article>
-
           <article class="card reveal">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M9.9 5.2A9.8 9.8 0 0 1 12 5c5 0 8.5 4 9.5 7a12 12 0 0 1-2.4 3.7M6.3 6.6A12.4 12.4 0 0 0 2.5 12c1 3 4.5 7 9.5 7a9.6 9.6 0 0 0 4.6-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
             </div>
-            <h3>Automation Software</h3>
-            <p>Custom software that takes repetitive work off your team.</p>
+            <h3>Hide personal data</h3>
+            <p>Names, ID numbers and addresses, before a document is shared.</p>
           </article>
-
           <article class="card reveal">
             <div class="card-icon">
-              <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3m4-3v3M6 8h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M7 12c5 0 3-7 9-7h4M7 12c5 0 3 7 9 7h4M18 3l2 2-2 2M18 10l2 2-2 2M18 17l2 2-2 2"/></svg>
             </div>
-            <h3>AI Solutions</h3>
-            <p>Practical AI built into the tools you already use.</p>
+            <h3>Sort incoming messages</h3>
+            <p>Emails and requests sent to the right team.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM7.5 8.5h9M7.5 12.5h5"/></svg>
+            </div>
+            <h3>Answer from your documents</h3>
+            <p>Answers with a reference to the source.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Why a small model -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <h2 class="section-head reveal">Why a <span class="accent">small</span> model</h2>
+        <div class="features">
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <h3>Runs on your hardware</h3>
+            <p>We choose the model size for the machine you have.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>
+            </div>
+            <h3>Measured, not promised</h3>
+            <p>You see the test results, including the mistakes.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>
+            </div>
+            <h3>No training if you don't need it</h3>
+            <p>If a rule or an existing model does the job, we say so.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other services and questions -->
+    <section class="section" id="questions">
+      <div class="container">
+        <p class="also reveal">We also do: <a href="#contact">Cloud integration</a> <span aria-hidden="true">|</span> <a href="#contact">Automation software</a></p>
+        <h2 class="section-head reveal">Questions</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>Where is my data processed?</summary>
+            <p>The finished model can run on your own machine. Training uses rented servers, and for client data only in the EU and only under a written agreement.</p>
+          </details>
+          <details>
+            <summary>What if my data must not leave the building?</summary>
+            <p>We can't train on such data yet. Tell us anyway: sometimes a solution without training is enough.</p>
+          </details>
+          <details>
+            <summary>How many examples do I need?</summary>
+            <p>It depends on the task. We need at least some real, checked examples for the test, and we tell you how many in the plan.</p>
+          </details>
+          <details>
+            <summary>How accurate will it be?</summary>
+            <p>We agree on a target first and measure against it. No model is right every time.</p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>We give you a price after we see the task, before any work starts.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
-    <section class="section section-alt contact" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="container split">
         <div class="reveal">
-          <p class="eyebrow">Contact</p>
-          <h2>Let's <span class="accent">talk</span></h2>
-          <p class="section-lead">Tell us what you'd like to build.</p>
-          <ul class="contact-list">
-            <li>
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a>
-            </li>
-          </ul>
+          <h2>Describe your <span class="accent">task</span></h2>
+          <p class="section-lead">What goes in, what should come out and how accurate it must be.</p>
+          <p class="contact-email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a>
+          </p>
         </div>
-        <form class="form reveal" id="contact-form" novalidate>
+        <!-- Without JavaScript the browser opens the visitor's email app through this action -->
+        <form class="form reveal" id="contact-form" action="mailto:hello@vdmzo.com" method="post" enctype="text/plain">
           <div class="form-row">
-            <label>Name<input type="text" name="name" autocomplete="name" required></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+              <p class="field-error" id="email-error"></p>
+            </div>
           </div>
-          <label>Message<textarea name="message" rows="4" required></textarea></label>
-          <button type="submit" class="btn btn-primary btn-block">Send message</button>
-          <p class="form-note" role="status" aria-live="polite"></p>
+          <div class="field">
+            <label for="task">Type of task</label>
+            <select id="task" name="task" aria-describedby="task-error" required>
+              <option value="">Choose one</option>
+              <option>Finding data</option>
+              <option>Sorting</option>
+              <option>Answers from documents</option>
+              <option>Writing text</option>
+              <option>Other</option>
+            </select>
+            <p class="field-error" id="task-error"></p>
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5" aria-describedby="description-error form-warning" required></textarea>
+            <p class="field-error" id="description-error"></p>
+          </div>
+          <div class="field">
+            <label for="machine">What machine will it run on?</label>
+            <select id="machine" name="machine">
+              <option>Computer without a graphics card</option>
+              <option>Computer with a graphics card</option>
+              <option>Server</option>
+              <option selected>I don't know</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="data-location">Can the data be processed outside your company?</label>
+            <select id="data-location" name="data_outside_company">
+              <option>Yes</option>
+              <option>Only in the EU</option>
+              <option>No</option>
+              <option selected>I don't know</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send your task</button>
+          <p class="form-note" role="status"></p>
+          <p class="form-warning" id="form-warning">Please don't send real documents or personal data here.</p>
         </form>
       </div>
     </section>
@@ -143,15 +316,15 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <a href="#top" class="brand">vdmzo</a>
-        <p class="footer-tag">cloud <span>|</span> software <span>|</span> ai</p>
-      </div>
+      <a href="#top" class="brand" aria-label="vdmzo home">vdmzo</a>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <a href="#how">How it works</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#questions">Questions</a>
+        <a href="#contact">Describe your task</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
-      <p class="copyright">© <span id="year">2026</span> vdmzo. All rights reserved.</p>
+      <p class="copyright"><span>© <span id="year">2026</span> vdmzo. All rights reserved.</span> <a href="mailto:hello@vdmzo.com">hello@vdmzo.com</a></p>
     </div>
   </footer>
 

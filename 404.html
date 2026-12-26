@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — vdmzo</title>
+  <title>Page not found | vdmzo</title>
+  <meta name="theme-color" content="#0b0c0b">
   <!-- Resolve assets from the site root, whether served at vdmzo.com/ or <user>.github.io/<repo>/ -->
   <script>document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">');</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,9 +16,12 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-inner">
       <p class="eyebrow">404</p>
-      <h1>This route isn't <span class="accent">integrated</span> yet.</h1>
-      <p class="lead">The page you're looking for doesn't exist or has moved.</p>
-      <div class="hero-cta"><a href="./" class="btn btn-primary">Back to home</a></div>
+      <h1>Page not <span class="accent">found</span></h1>
+      <p class="lead">The page you're looking for doesn't exist or has moved.<br><span lang="bg">Тази страница не съществува или е преместена.</span></p>
+      <div class="hero-cta">
+        <a href="./" class="btn btn-primary">Back to home</a>
+        <a href="bg/" class="btn btn-ghost" lang="bg" hreflang="bg">Към началото</a>
+      </div>
     </div>
   </main>
 </body>
