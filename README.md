@@ -1,6 +1,6 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): small AI models built for one job. Cloud integration and automation are offered as extra services.
+Company website for [vdmzo.com](https://vdmzo.com): small AI models built for one job.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
