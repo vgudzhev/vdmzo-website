@@ -63,13 +63,15 @@ Spam checks: a hidden field that only bots fill in, and a refusal of anything se
 
 | Token | Value |
 |-------|-------|
-| Background | `#0b0c0b` |
+| Background, ink on paper | `#0b0c0b` |
 | Accent (lime) | `#a6e35b` |
 | Accent, hover | `#b9f06f` |
-| Text | `#e9ece8` |
+| Text, paper sections | `#e9ece8` |
 | Muted text | `#9aa09a` |
 | Dim (separators and field borders, never text) | `#6b716b` |
 | Display font | Montserrat |
 | Body font | Inter |
 
 Examples follow one rule: the client's documents are light paper (`.paper`) with a lime marker (`mark`), and what the model returns is dark, like the rest of the site. All data in the examples is invented.
+
+The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: use cases and the form) are light; the rest is dark. There are no glows.

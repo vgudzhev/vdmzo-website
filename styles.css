@@ -28,24 +28,42 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+/* Fixed brand colours */
 :root {
-  --bg: #0b0c0b;
-  --bg-alt: #111311;
-  --surface: #161916;
-  --surface-2: #1c201c;
-  --border: #262b26;
-  --text: #e9ece8;
-  --muted: #9aa09a;
-  --dim: #6b716b; /* about 3.9:1 on --bg: separators and field borders only, never text */
+  --ink: #0b0c0b;
+  --paper: #e9ece8;
   --accent: #a6e35b;
   --accent-strong: #b9f06f;
-  --accent-ink: #0b0c0b;
-  --accent-glow: rgba(166, 227, 91, 0.35);
-  --error: #e36b5b;
   --radius: 14px;
   --container: 1180px;
   --font-display: "Montserrat", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Dark theme: the page, and the pictures inside light cards */
+:root, .mini {
+  --bg: var(--ink);
+  --bg-alt: #111311;
+  --surface: #161916;
+  --border: #262b26;
+  --text: var(--paper);
+  --muted: #9aa09a;
+  --dim: #6b716b; /* about 3.9:1 on --bg: separators and field borders only, never text */
+  --error: #e36b5b;
+  --highlight: var(--accent); /* focus, link hover, small lime text */
+}
+
+/* Light theme: sections that talk about the client's own documents and task */
+.section-light {
+  --bg: #fff;
+  --surface: #f7f9f6;
+  --border: #cbd0ca;
+  --text: var(--ink);
+  --muted: #4a4f4a;
+  --error: #b23a2a;
+  --highlight: var(--ink); /* lime is unreadable on paper */
+  background: var(--paper);
+  color: var(--text);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -90,8 +108,6 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
 h3 { font-size: 1.2rem; line-height: 1.3; }
 p { margin: 0 0 1em; }
 
-.accent { color: var(--accent); }
-
 .container {
   width: 100%;
   max-width: var(--container);
@@ -104,14 +120,14 @@ p { margin: 0 0 1em; }
   left: -999px;
   top: 8px;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--ink);
   padding: 8px 14px;
   border-radius: 8px;
   z-index: 200;
 }
 .skip-link:focus { left: 8px; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -130,20 +146,18 @@ p { margin: 0 0 1em; }
 }
 .btn-primary {
   background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 0 0 0 var(--accent-glow);
+  color: var(--ink);
 }
 .btn-primary:hover {
   background: var(--accent-strong);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px -8px var(--accent-glow);
 }
 .btn-ghost {
   border-color: var(--border);
   color: var(--text);
   background: transparent;
 }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost:hover { border-color: var(--highlight); color: var(--highlight); }
 .btn-sm { padding: 9px 18px; font-size: 0.88rem; }
 .btn-block { width: 100%; }
 
@@ -172,9 +186,10 @@ p { margin: 0 0 1em; }
   font-weight: 400;
   font-size: 1.75rem;
   letter-spacing: 0.01em;
+  line-height: 1;
   color: var(--accent);
-  text-shadow: 0 0 18px var(--accent-glow);
 }
+.brand-tag { display: block; margin-top: 5px; color: var(--muted); font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0; }
 .nav-menu { display: flex; align-items: center; gap: 32px; }
 .nav-menu a:not(.btn) {
   color: var(--muted);
@@ -226,17 +241,6 @@ p { margin: 0 0 1em; }
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
   opacity: 0.2;
 }
-.hero-glow {
-  position: absolute;
-  width: 720px;
-  height: 720px;
-  left: 50%;
-  top: 10%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(166, 227, 91, 0.09), transparent 65%);
-  filter: blur(20px);
-  pointer-events: none;
-}
 .hero-inner { position: relative; text-align: center; }
 .eyebrow {
   font-family: var(--font-display);
@@ -245,7 +249,6 @@ p { margin: 0 0 1em; }
   margin-bottom: 1.2em;
 }
 .eyebrow span { color: var(--dim); margin: 0 0.3em; }
-.hero h1 .accent { text-shadow: 0 0 40px var(--accent-glow); }
 .lead {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   color: var(--muted);
@@ -254,10 +257,13 @@ p { margin: 0 0 1em; }
 }
 .lead-note { max-width: 600px; margin: 0 auto 2.2em; color: var(--muted); font-size: 0.95rem; text-wrap: balance; }
 .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+/* The marker is the brand sign: one marked word in a heading, marked data in a document */
+h1 mark, h2 mark { padding: 0 0.14em 0.04em; margin: 0 -0.04em; border-radius: 0.09em; }
+
 /* ---------- Examples: the client's documents are light paper, the model's output is dark ---------- */
-.paper { background: var(--text); color: var(--accent-ink); border-radius: 6px; }
+.paper { background: var(--paper); color: var(--ink); border-radius: 6px; }
 mark {
-  color: inherit;
+  color: var(--ink);
   padding: 1px 5px;
   white-space: nowrap;
   border-radius: 3px;
@@ -302,7 +308,7 @@ mark {
   color: var(--accent);
   font-family: var(--font-display);
   font-size: 1.35rem;
-  box-shadow: 0 0 24px -6px var(--accent-glow), 0 0 0 12px var(--bg);
+  box-shadow: 0 0 0 12px var(--bg);
 }
 @keyframes flow-y { from { background-position-y: 0; } to { background-position-y: 28px; } }
 @keyframes flow-x { from { background-position-x: 0; } to { background-position-x: 28px; } }
@@ -327,19 +333,19 @@ mark {
   margin-bottom: 26px;
   padding: 18px;
   background: var(--bg);
-  border: 1px solid var(--border);
+  color: var(--text);
   border-radius: 10px;
   font-size: 0.88rem;
   line-height: 1.5;
 }
 .card .mini p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text); }
-.card .mini .paper { color: var(--accent-ink); padding: 10px 14px; }
+.card .mini .paper { color: var(--ink); padding: 10px 14px; }
 .card .mini-find .paper { display: block; line-height: 1.75; }
 .mini b { font-weight: 500; }
 .chip { padding: 4px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); }
 .chip b { color: var(--text); }
 .card .mini .mini-words { gap: 2px 18px; }
-.mini-words i { display: inline-block; height: 1em; border-radius: 2px; background: var(--accent-ink); vertical-align: -0.15em; }
+.mini-words i { display: inline-block; height: 1em; border-radius: 2px; background: var(--ink); vertical-align: -0.15em; }
 .card .mini .mini-route { flex-wrap: nowrap; gap: 0; }
 .mini-route i { flex: 1; min-width: 10px; margin: 0 8px; border-top: 1px dashed var(--dim); }
 .mini-route .chip { white-space: nowrap; }
@@ -364,20 +370,8 @@ mark {
   border-radius: var(--radius);
   padding: 32px 28px;
   transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-  position: relative;
-  overflow: hidden;
 }
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(166, 227, 91, 0.08), transparent 40%);
-  opacity: 0;
-  transition: opacity .3s;
-  pointer-events: none;
-}
-.card:hover { transform: translateY(-4px); border-color: rgba(166, 227, 91, 0.45); }
-.card:hover::after { opacity: 1; }
+.card:hover { transform: translateY(-4px); border-color: var(--dim); }
 .card p { color: var(--muted); margin: 0; }
 .card-icon {
   width: 48px;
@@ -393,7 +387,7 @@ mark {
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--highlight);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -453,7 +447,6 @@ mark {
   color: var(--accent);
   font-family: var(--font-display);
   margin-bottom: 24px;
-  box-shadow: 0 0 18px -4px var(--accent-glow);
 }
 
 /* Contact */
@@ -463,7 +456,7 @@ mark {
   border-bottom: 1px solid var(--dim);
   transition: color .2s, border-color .2s;
 }
-.contact-email a:hover, .prose p a:not(.btn):hover, .copyright a:hover, .form-hint a:hover { color: var(--accent); border-color: var(--accent); }
+.contact-email a:hover, .prose p a:not(.btn):hover, .copyright a:hover, .form-hint a:hover { color: var(--highlight); border-color: var(--highlight); }
 
 .form {
   background: var(--surface);
@@ -492,17 +485,17 @@ mark {
   appearance: none;
   padding-right: 40px;
   text-overflow: ellipsis;
-  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa09a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b716b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;
 }
 .form input:focus, .form select:focus, .form textarea:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--highlight);
   outline-offset: 1px;
-  border-color: var(--accent);
+  border-color: var(--highlight);
 }
 .form .invalid { border-color: var(--error); }
 .field-error { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--error); }
 .field-error:empty, .form-note:empty { display: none; }
-.form-note { margin: 0; font-size: 0.9rem; color: var(--accent); }
+.form-note { margin: 0; font-size: 0.9rem; font-weight: 500; color: var(--highlight); }
 .form-note.is-error { color: var(--error); }
 .form-hint { margin: 0; font-size: 0.88rem; color: var(--muted); }
 .form-details { display: grid; gap: 18px; min-width: 0; margin: 6px 0; padding: 22px 0 0; border: 0; border-top: 1px solid var(--border); }
@@ -598,7 +591,7 @@ mark {
     background: repeating-linear-gradient(var(--accent) 0 6px, transparent 6px 14px);
     animation-name: flow-y;
   }
-  .demo-model span { box-shadow: 0 0 24px -6px var(--accent-glow), 0 0 0 6px var(--bg); }
+  .demo-model span { box-shadow: 0 0 0 6px var(--bg); }
 }
 
 @media (max-width: 760px) {

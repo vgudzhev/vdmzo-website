@@ -79,15 +79,6 @@
     items.forEach((el) => el.classList.add('visible'));
   }
 
-  // Cursor-following glow on cards
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Contact form: validates, then opens the visitor's email client.
