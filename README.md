@@ -1,6 +1,6 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): private AI systems built around a company’s own data, processes and infrastructure.
+Company website for [vdmzo.com](https://vdmzo.com): small AI models trained for one business, and specialized agents that use them.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
@@ -28,7 +28,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=2` and `script.js?v=2`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=3` and `script.js?v=3`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -78,11 +78,12 @@ Spam checks: a hidden field that only bots fill in, and a refusal of anything se
 
 Pictures follow one rule: the client’s own data is light paper (`.paper`), what the system does with it is dark, and lime marks the result or the point to check. All data in the examples is invented and labelled so on the page.
 
-The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: example applications and the form) are light; the rest is dark. There are no glows.
+The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: examples and the form) are light; the rest is dark. There are no glows.
 
 ## Content rules
 
-- Sell business outcomes first, technology second. Private AI is the offer; small models are one of the tools.
+- One story: your data trains a small model, agents use the model, and it can run on your infrastructure. If a new text does not support that, leave it out.
+- Keep it short. Technical depth goes into the questions.
 - No invented customers, projects, partnerships, benchmarks, prices or years of experience. Examples are labelled as examples.
 - No claims of absolute security, full privacy, GDPR compliance or perfect accuracy, and no claim that local AI is always better than a cloud model.
 - Keep these apart: training, fine-tuning, retrieval (RAG), inference. RAG does not train a model. Calculations are done by ordinary code, not by the model.
