@@ -65,3 +65,5 @@ By default the form opens the visitor's email client with all the answers, addre
 | Dim (separators and field borders, never text) | `#6b716b` |
 | Display font | Montserrat |
 | Body font | Inter |
+
+Examples follow one rule: the client's documents are light paper (`.paper`) with a lime marker (`mark`), and what the model returns is dark, like the rest of the site. All data in the examples is invented.

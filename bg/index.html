@@ -74,51 +74,28 @@
           <a href="#how" class="btn btn-ghost">Как работи</a>
         </div>
       </div>
-      <div class="hero-diagram container" role="img" aria-label="Твоите изисквания и примери влизат във vdmzo, минават през изпит и стигат до твоята машина.">
-        <svg viewBox="0 0 900 180" class="flow flow-wide" aria-hidden="true">
-          <g class="nodes">
-            <rect x="10" y="20" width="160" height="60" rx="10"/>
-            <rect x="10" y="100" width="160" height="60" rx="10"/>
-            <rect x="265" y="60" width="150" height="60" rx="10" class="core"/>
-            <rect x="505" y="60" width="130" height="60" rx="10"/>
-            <rect x="725" y="60" width="165" height="60" rx="10"/>
-          </g>
-          <g class="labels">
-            <text x="90" y="55">Изисквания</text>
-            <text x="90" y="135">Примери</text>
-            <text x="340" y="97" class="core-label">vdmzo</text>
-            <text x="570" y="95">Изпит</text>
-            <text x="807" y="95">Твоята машина</text>
-          </g>
-          <g class="links">
-            <path d="M170 50 C 220 50, 215 90, 265 90"/>
-            <path d="M170 130 C 220 130, 215 90, 265 90"/>
-            <path d="M415 90 L 505 90"/>
-            <path d="M635 90 L 725 90"/>
-          </g>
-        </svg>
-        <svg viewBox="0 0 320 396" class="flow flow-tall" aria-hidden="true">
-          <g class="nodes">
-            <rect x="6" y="6" width="144" height="54" rx="10"/>
-            <rect x="170" y="6" width="144" height="54" rx="10"/>
-            <rect x="80" y="118" width="160" height="54" rx="10" class="core"/>
-            <rect x="80" y="226" width="160" height="54" rx="10"/>
-            <rect x="80" y="334" width="160" height="54" rx="10"/>
-          </g>
-          <g class="labels">
-            <text x="78" y="38">Изисквания</text>
-            <text x="242" y="38">Примери</text>
-            <text x="160" y="152" class="core-label">vdmzo</text>
-            <text x="160" y="258">Изпит</text>
-            <text x="160" y="366">Твоята машина</text>
-          </g>
-          <g class="links">
-            <path d="M78 60 C 78 95, 160 83, 160 118"/>
-            <path d="M242 60 C 242 95, 160 83, 160 118"/>
-            <path d="M160 172 L 160 226"/>
-            <path d="M160 280 L 160 334"/>
-          </g>
-        </svg>
+      <div class="container">
+        <div class="demo" role="img" aria-label="Пример с измислени данни. Влиза фактура с отбелязани доставчик, дата и сума. vdmzo връща три полета: доставчик Примерна фирма ООД, дата 14.03.2026, сума 312,00 €.">
+          <div class="paper demo-doc">
+            <p class="demo-title">Фактура</p>
+            <p><span>Доставчик</span><mark>Примерна фирма ООД</mark></p>
+            <p><span>Дата</span><mark>14.03.2026</mark></p>
+            <hr>
+            <p><span>Хартия A4</span><span>200,00 €</span></p>
+            <p><span>Тонер</span><span>60,00 €</span></p>
+            <p><span>ДДС 20%</span><span>52,00 €</span></p>
+            <hr>
+            <p class="demo-total"><span>Общо</span><mark>312,00&nbsp;€</mark></p>
+          </div>
+          <div class="demo-model"><span>vdmzo</span></div>
+          <div class="demo-out">
+            <p class="demo-title">Намерени данни</p>
+            <p><span>Доставчик</span>Примерна фирма ООД</p>
+            <p><span>Дата</span>14.03.2026</p>
+            <p><span>Общо</span>312,00&nbsp;€</p>
+          </div>
+        </div>
+        <p class="demo-caption">Пример с измислени данни</p>
       </div>
     </section>
 
@@ -157,29 +134,34 @@
         <h2 class="section-head reveal">Примери за <span class="accent">задачи</span>, които можем да поемем</h2>
         <div class="cards">
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l4 4v3M14 3v4h4M8 11h4M8 15h2"/><circle cx="16" cy="16" r="3"/><path d="m21 21-2.9-2.9"/></svg>
+            <div class="mini mini-find" aria-hidden="true">
+              <p class="paper">Договорът изтича на <mark>31.12.2026</mark>. Месечната такса е <mark>450 €</mark>.</p>
+              <p class="mini-out"><span class="chip">Срок: <b>31.12.2026</b></span> <span class="chip">Такса: <b>450&nbsp;€</b></span></p>
             </div>
             <h3>Намиране на данни в документи</h3>
             <p>Срокове, суми и страни от договори или фактури.</p>
           </article>
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M9.9 5.2A9.8 9.8 0 0 1 12 5c5 0 8.5 4 9.5 7a12 12 0 0 1-2.4 3.7M6.3 6.6A12.4 12.4 0 0 0 2.5 12c1 3 4.5 7 9.5 7a9.6 9.6 0 0 0 4.6-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            <div class="mini mini-hide" aria-hidden="true">
+              <p class="paper mini-words"><span>Иван Примеров</span><span>ЕГН 0000000000</span><span>ул. Примерна 1</span></p>
+              <p class="paper mini-words"><span><i style="width:6.5em"></i></span><span>ЕГН <i style="width:5em"></i></span><span><i style="width:7em"></i></span></p>
             </div>
             <h3>Скриване на лични данни</h3>
             <p>Имена, ЕГН и адреси, преди документът да бъде споделен.</p>
           </article>
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M7 12c5 0 3-7 9-7h4M7 12c5 0 3 7 9 7h4M18 3l2 2-2 2M18 10l2 2-2 2M18 17l2 2-2 2"/></svg>
+            <div class="mini mini-sort" aria-hidden="true">
+              <p class="mini-route"><span class="paper">Къде е пратката ми?</span><i></i><span class="chip"><b>Доставки</b></span></p>
+              <p class="mini-route"><span class="paper">Искам оферта</span><i></i><span class="chip"><b>Продажби</b></span></p>
+              <p class="mini-route"><span class="paper">Грешна фактура</span><i></i><span class="chip"><b>Счетоводство</b></span></p>
             </div>
             <h3>Сортиране на съобщения</h3>
             <p>Имейли и заявки към правилния отдел.</p>
           </article>
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM7.5 8.5h9M7.5 12.5h5"/></svg>
+            <div class="mini mini-answer" aria-hidden="true">
+              <p class="paper">Колко дни отпуск имам?</p>
+              <p class="mini-out"><b>20 дни годишно.</b> <span class="chip">Правилник, стр. 4</span></p>
             </div>
             <h3>Отговори от твоите документи</h3>
             <p>Отговор с посочен източник.</p>

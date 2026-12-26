@@ -72,51 +72,28 @@
           <a href="#how" class="btn btn-ghost">How it works</a>
         </div>
       </div>
-      <div class="hero-diagram container" role="img" aria-label="Your requirements and examples go into vdmzo, then through a test, then to your machine.">
-        <svg viewBox="0 0 900 180" class="flow flow-wide" aria-hidden="true">
-          <g class="nodes">
-            <rect x="10" y="20" width="160" height="60" rx="10"/>
-            <rect x="10" y="100" width="160" height="60" rx="10"/>
-            <rect x="265" y="60" width="150" height="60" rx="10" class="core"/>
-            <rect x="505" y="60" width="130" height="60" rx="10"/>
-            <rect x="725" y="60" width="165" height="60" rx="10"/>
-          </g>
-          <g class="labels">
-            <text x="90" y="55">Requirements</text>
-            <text x="90" y="135">Examples</text>
-            <text x="340" y="97" class="core-label">vdmzo</text>
-            <text x="570" y="95">Test</text>
-            <text x="807" y="95">Your machine</text>
-          </g>
-          <g class="links">
-            <path d="M170 50 C 220 50, 215 90, 265 90"/>
-            <path d="M170 130 C 220 130, 215 90, 265 90"/>
-            <path d="M415 90 L 505 90"/>
-            <path d="M635 90 L 725 90"/>
-          </g>
-        </svg>
-        <svg viewBox="0 0 320 396" class="flow flow-tall" aria-hidden="true">
-          <g class="nodes">
-            <rect x="6" y="6" width="144" height="54" rx="10"/>
-            <rect x="170" y="6" width="144" height="54" rx="10"/>
-            <rect x="80" y="118" width="160" height="54" rx="10" class="core"/>
-            <rect x="80" y="226" width="160" height="54" rx="10"/>
-            <rect x="80" y="334" width="160" height="54" rx="10"/>
-          </g>
-          <g class="labels">
-            <text x="78" y="38">Requirements</text>
-            <text x="242" y="38">Examples</text>
-            <text x="160" y="152" class="core-label">vdmzo</text>
-            <text x="160" y="258">Test</text>
-            <text x="160" y="366">Your machine</text>
-          </g>
-          <g class="links">
-            <path d="M78 60 C 78 95, 160 83, 160 118"/>
-            <path d="M242 60 C 242 95, 160 83, 160 118"/>
-            <path d="M160 172 L 160 226"/>
-            <path d="M160 280 L 160 334"/>
-          </g>
-        </svg>
+      <div class="container">
+        <div class="demo" role="img" aria-label="Example with invented data. An invoice goes in with the supplier, date and total marked. vdmzo returns three fields: supplier Sample Supplier Ltd, date 14 March 2026, total €312.00.">
+          <div class="paper demo-doc">
+            <p class="demo-title">Invoice</p>
+            <p><span>Supplier</span><mark>Sample Supplier Ltd</mark></p>
+            <p><span>Date</span><mark>14&nbsp;March&nbsp;2026</mark></p>
+            <hr>
+            <p><span>Paper A4</span><span>€200.00</span></p>
+            <p><span>Toner</span><span>€60.00</span></p>
+            <p><span>VAT 20%</span><span>€52.00</span></p>
+            <hr>
+            <p class="demo-total"><span>Total</span><mark>€312.00</mark></p>
+          </div>
+          <div class="demo-model"><span>vdmzo</span></div>
+          <div class="demo-out">
+            <p class="demo-title">Data found</p>
+            <p><span>Supplier</span>Sample Supplier Ltd</p>
+            <p><span>Date</span>14&nbsp;March&nbsp;2026</p>
+            <p><span>Total</span>€312.00</p>
+          </div>
+        </div>
+        <p class="demo-caption">Example with invented data</p>
       </div>
     </section>
 
@@ -155,29 +132,34 @@
         <h2 class="section-head reveal">Examples of <span class="accent">tasks</span> we can take on</h2>
         <div class="cards">
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l4 4v3M14 3v4h4M8 11h4M8 15h2"/><circle cx="16" cy="16" r="3"/><path d="m21 21-2.9-2.9"/></svg>
+            <div class="mini mini-find" aria-hidden="true">
+              <p class="paper">The contract ends on <mark>31 Dec 2026</mark>. The monthly fee is <mark>€450</mark>.</p>
+              <p class="mini-out"><span class="chip">Ends: <b>31&nbsp;Dec&nbsp;2026</b></span> <span class="chip">Fee: <b>€450</b></span></p>
             </div>
             <h3>Find data in documents</h3>
             <p>Dates, amounts and parties from contracts or invoices.</p>
           </article>
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M9.9 5.2A9.8 9.8 0 0 1 12 5c5 0 8.5 4 9.5 7a12 12 0 0 1-2.4 3.7M6.3 6.6A12.4 12.4 0 0 0 2.5 12c1 3 4.5 7 9.5 7a9.6 9.6 0 0 0 4.6-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            <div class="mini mini-hide" aria-hidden="true">
+              <p class="paper mini-words"><span>John Sample</span><span>ID 0000000000</span><span>1 Example St</span></p>
+              <p class="paper mini-words"><span><i style="width:5.5em"></i></span><span>ID <i style="width:5em"></i></span><span><i style="width:6em"></i></span></p>
             </div>
             <h3>Hide personal data</h3>
             <p>Names, ID numbers and addresses, before a document is shared.</p>
           </article>
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M7 12c5 0 3-7 9-7h4M7 12c5 0 3 7 9 7h4M18 3l2 2-2 2M18 10l2 2-2 2M18 17l2 2-2 2"/></svg>
+            <div class="mini mini-sort" aria-hidden="true">
+              <p class="mini-route"><span class="paper">Where is my parcel?</span><i></i><span class="chip"><b>Deliveries</b></span></p>
+              <p class="mini-route"><span class="paper">I need a quote</span><i></i><span class="chip"><b>Sales</b></span></p>
+              <p class="mini-route"><span class="paper">Wrong invoice</span><i></i><span class="chip"><b>Accounting</b></span></p>
             </div>
             <h3>Sort incoming messages</h3>
             <p>Emails and requests sent to the right team.</p>
           </article>
           <article class="card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM7.5 8.5h9M7.5 12.5h5"/></svg>
+            <div class="mini mini-answer" aria-hidden="true">
+              <p class="paper">How many days of leave do I get?</p>
+              <p class="mini-out"><b>20 days a year.</b> <span class="chip">Staff handbook, p. 4</span></p>
             </div>
             <h3>Answer from your documents</h3>
             <p>Answers with a reference to the source.</p>
