@@ -5,36 +5,36 @@
       closeMenu: 'Close menu',
       name: 'Enter your name.',
       email: 'Enter a valid email, such as name@example.com.',
-      task: 'Choose a type of task.',
-      description: 'Describe the task in a sentence or two.',
+      company: 'Enter the name of your company.',
+      process: 'Describe the process in a sentence or two.',
       tooLong: (max, now) => `Shorten this to ${max} characters. It has ${now} now.`,
       invalid: 'Please check the marked fields. Your answers are still here.',
       tooFast: 'That was very quick. Please check your answers and press the button again.',
       sending: 'Sending…',
-      sent: 'Thank you! We have received your task.',
-      failed: (email) => `Your task was not sent. Try again or write to ${email}. Your answers are still here.`,
+      sent: 'Thank you! We have received your inquiry.',
+      failed: (email) => `Your inquiry was not sent. Try again or write to ${email}. Your answers are still here.`,
       opening: (email) => `Your message is not sent yet. Your email app should open with it: press Send there. If it does not open or the text is cut, copy the message and send it to ${email}.`,
       copied: (email) => `Copied. Paste the message into an email to ${email}.`,
       copyFailed: (email) => `The browser did not allow copying. Please write to ${email}.`,
-      subject: (name) => `[vdmzo] Task from ${name}`,
+      subject: (name) => `[vdmzo] Inquiry from ${name}`,
     },
     bg: {
       openMenu: 'Отвори менюто',
       closeMenu: 'Затвори менюто',
       name: 'Напиши името си.',
       email: 'Напиши валиден имейл, например name@example.com.',
-      task: 'Избери вид задача.',
-      description: 'Опиши задачата с едно-две изречения.',
+      company: 'Напиши името на фирмата.',
+      process: 'Опиши процеса с едно-две изречения.',
       tooLong: (max, now) => `Съкрати текста до ${max} знака. Сега са ${now}.`,
       invalid: 'Моля, провери отбелязаните полета. Отговорите ти са запазени.',
       tooFast: 'Това стана много бързо. Провери отговорите си и натисни бутона отново.',
       sending: 'Изпращаме…',
-      sent: 'Благодарим! Получихме задачата ти.',
-      failed: (email) => `Задачата не е изпратена. Опитай пак или пиши на ${email}. Отговорите ти са запазени.`,
+      sent: 'Благодарим! Получихме запитването ти.',
+      failed: (email) => `Запитването не е изпратено. Опитай пак или пиши на ${email}. Отговорите ти са запазени.`,
       opening: (email) => `Съобщението още не е изпратено. Програмата ти за имейл трябва да се отвори с него: натисни „Изпрати“ там. Ако не се отвори или текстът е отрязан, копирай съобщението и го изпрати на ${email}.`,
       copied: (email) => `Копирано. Постави съобщението в имейл до ${email}.`,
       copyFailed: (email) => `Браузърът не позволи копиране. Моля, пиши на ${email}.`,
-      subject: (name) => `[vdmzo] Задача от ${name}`,
+      subject: (name) => `[vdmzo] Запитване от ${name}`,
     },
   };
   const t = MESSAGES[document.documentElement.lang] || MESSAGES.en;
@@ -89,7 +89,7 @@
   const MIN_SECONDS = 3; // faster than a person can fill in the form
   const PAUSE_MS = 3000; // ignore repeated clicks while the email app opens
   const TIMEOUT_MS = 15000;
-  const MAX_LENGTH = { name: 100, email: 254, description: 5000, example_input: 5000, expected_output: 5000 };
+  const MAX_LENGTH = { name: 100, email: 254, company: 200, business: 500, process: 5000, details: 5000 };
   const form = document.getElementById('contact-form');
   if (!form) return;
 
@@ -159,12 +159,14 @@
 
   const openEmail = (data) => {
     // Every answered field goes into the email under its visible label
-    message = [...data].filter(([, value]) => value.trim()).map(([name, value]) => {
-      const field = form.elements[name];
-      const label = field.labels[0].textContent.trim();
+    message = [...new Set(data.keys())].map((name) => {
+      const field = form.querySelector(`[name="${name}"]`);
+      const group = field.type === 'checkbox' ? field.closest('fieldset').querySelector('legend') : field.labels[0];
+      const label = group.textContent.trim();
+      const value = data.getAll(name).join(', ').trim().replace(/\r?\n/g, '\r\n');
       const gap = field.tagName === 'TEXTAREA' ? '\r\n' : ' ';
-      return `${label}${label.endsWith('?') ? '' : ':'}${gap}${value.trim().replace(/\r?\n/g, '\r\n')}`;
-    }).join('\r\n\r\n');
+      return value && `${label}${label.endsWith('?') ? '' : ':'}${gap}${value}`;
+    }).filter(Boolean).join('\r\n\r\n');
     const subject = t.subject(data.get('name').trim());
     setBusy(true);
     setTimeout(() => setBusy(false), PAUSE_MS);

@@ -1,6 +1,6 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): small AI models built for one job.
+Company website for [vdmzo.com](https://vdmzo.com): private AI systems built around a company’s own data, processes and infrastructure.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
@@ -49,11 +49,11 @@ python3 -m http.server 8000
 
 ## Contact form
 
-Required: name, email, type of task, description. For the estimate, preset to "Not sure" or optional: volume, what matters most, machine, whether the data may be processed outside the company, example input, expected output.
+Required: name, business email, company, process to improve. Optional or preset to "Unsure": what the company does, type of information (several choices), sensitivity, where it should run, workload, details.
 
 By default the form opens the visitor's email client with all the answers, addressed to `hello@vdmzo.com`. The page never says the message was sent, because only the visitor can send it. Some Windows programs refuse links over roughly 2,000 characters, and Cyrillic text gets there quickly, so a "Copy the message" button appears as a way out.
 
-To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent under these names: `name`, `email`, `task`, `description`, `volume`, `priority`, `machine`, `data_outside_company`, `example_input`, `expected_output`. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
+To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent under these names: `name`, `email`, `company`, `business`, `process`, `information` (once per ticked box), `sensitivity`, `environment`, `workload`, `details`. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
 
 Validation rules live in the HTML (`required`, `type="email"`, `pattern`), length limits in `MAX_LENGTH` in `script.js`.
 
@@ -72,6 +72,14 @@ Spam checks: a hidden field that only bots fill in, and a refusal of anything se
 | Display font | Montserrat |
 | Body font | Inter |
 
-Examples follow one rule: the client's documents are light paper (`.paper`) with a lime marker (`mark`), and what the model returns is dark, like the rest of the site. All data in the examples is invented.
+Pictures follow one rule: the client’s own data is light paper (`.paper`), what the system does with it is dark, and lime marks the result or the point to check. All data in the examples is invented and labelled so on the page.
 
-The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: use cases and the form) are light; the rest is dark. There are no glows.
+The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: example applications and the form) are light; the rest is dark. There are no glows.
+
+## Content rules
+
+- Sell business outcomes first, technology second. Private AI is the offer; small models are one of the tools.
+- No invented customers, projects, partnerships, benchmarks, prices or years of experience. Examples are labelled as examples.
+- No claims of absolute security, full privacy, GDPR compliance or perfect accuracy, and no claim that local AI is always better than a cloud model.
+- Keep these apart: training, fine-tuning, retrieval (RAG), inference. RAG does not train a model. Calculations are done by ordinary code, not by the model.
+- Fine-tuning on client data runs on rented servers in the EU, only under a written agreement. Update the FAQ if this changes.
