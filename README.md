@@ -82,4 +82,4 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 - No invented customers, projects, partnerships, benchmarks, prices or years of experience. Examples are labelled as examples.
 - No claims of absolute security, full privacy, GDPR compliance or perfect accuracy, and no claim that local AI is always better than a cloud model.
 - Keep these apart: training, fine-tuning, retrieval (RAG), inference. RAG does not train a model. Calculations are done by ordinary code, not by the model.
-- Fine-tuning on client data runs on rented servers in the EU, only under a written agreement. Update the FAQ if this changes.
+- Where fine-tuning on client data runs is agreed in writing for each project. Name specific hardware on the site only once it is in use.
