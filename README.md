@@ -1,6 +1,6 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): small AI models trained for one business, and specialized agents that use them.
+Company website for [vdmzo.com](https://vdmzo.com): AI agents that handle a company’s documents, using a small model trained for that company.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
