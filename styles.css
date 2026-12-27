@@ -250,7 +250,7 @@ p { margin: 0 0 1em; }
 .hero-split .lead { margin: 0 0 2.4em; max-width: 520px; }
 .hero-split .hero-cta { justify-content: flex-start; }
 .hero-image { display: block; width: 100%; height: auto; }
-@media (min-width: 1300px) { .hero-image { width: calc(100% + 56px); } }
+@media (min-width: 1300px) { .hero-split .hero-image { width: calc(100% + 56px); } }
 .eyebrow {
   font-family: var(--font-display);
   color: var(--muted);
@@ -398,6 +398,27 @@ mark {
 /* Examples: picture, title and text line up across a row */
 .examples .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 
+/* Start page: two ways to work with us */
+.choices { margin-top: 64px; text-align: left; }
+.choice { display: flex; flex-direction: column; padding: 28px 36px 36px; }
+.choice h2 { font-size: 1.6rem; }
+.choice .hero-image { width: 100%; max-width: 440px; margin: 0 auto 20px; aspect-ratio: 10 / 9; object-fit: contain; }
+.card .choice-who { margin: 14px 0 28px; color: var(--text); }
+.choice .btn { margin-top: auto; align-self: flex-start; }
+
+/* Rent page */
+figure { margin: 0; }
+figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-align: center; }
+.hero-note { max-width: 460px; margin: 26px 0 0; color: var(--muted); font-size: 0.92rem; }
+.features.specs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.spec-value { display: block; margin-bottom: 4px; color: var(--accent); font-size: 2rem; }
+.specs h3 { font-size: 1rem; }
+.fits { margin-top: 24px; }
+.fit { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.fit li { position: relative; padding-left: 28px; }
+.fit li::before { content: ""; position: absolute; left: 2px; top: 0.35em; width: 12px; height: 7px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.fit-no li::before { top: 0.75em; width: 13px; height: 0; border-color: var(--dim); border-width: 0 0 2px; transform: none; }
+
 /* Split */
 .split {
   display: grid;
@@ -437,12 +458,12 @@ mark {
 
 /* Contact */
 .contact-email { display: flex; align-items: center; gap: 14px; margin: 28px 0 0; }
-.contact-email a, .prose p a:not(.btn), .copyright a, .form-hint a {
+.contact-email a, .section-lead a, .section-note a, .prose p a:not(.btn), .copyright a, .form-hint a {
   color: var(--text);
   border-bottom: 1px solid var(--dim);
   transition: color .2s, border-color .2s;
 }
-.contact-email a:hover, .prose p a:not(.btn):hover, .copyright a:hover, .form-hint a:hover { color: var(--highlight); border-color: var(--highlight); }
+.contact-email a:hover, .section-lead a:hover, .section-note a:hover, .prose p a:not(.btn):hover, .copyright a:hover, .form-hint a:hover { color: var(--highlight); border-color: var(--highlight); }
 
 .form {
   background: var(--surface);
@@ -575,7 +596,7 @@ mark {
 
 @media (max-width: 1024px) {
   .nav-menu { gap: 20px; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps, .features.specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-split { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .hero-split .lead { max-width: 620px; }
   .hero-image { max-width: 640px; margin: 0 auto; }
@@ -605,7 +626,8 @@ mark {
   .nav-menu a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; }
   .nav-menu .btn { margin-top: 18px; padding: 14px; }
 
-  .features { grid-template-columns: minmax(0, 1fr); }
+  .features:not(.specs) { grid-template-columns: minmax(0, 1fr); }
+  .choices { grid-template-columns: minmax(0, 1fr); }
   .arch { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
   .arch-link { width: 2px; height: 40px; margin: 10px auto; background: repeating-linear-gradient(var(--accent) 0 6px, transparent 6px 14px); animation-name: flow-y; }
 }
@@ -628,7 +650,10 @@ mark {
   .feature, .step { padding: 22px 20px; }
   .feature h3, .feature p, .step h3, .step p { grid-column: 2; }
   .card-icon, .step-num { grid-row: 1 / span 2; margin: 0; }
-  .cards, .steps { grid-template-columns: minmax(0, 1fr); }
+  .cards, .steps, .features.specs { grid-template-columns: minmax(0, 1fr); }
+  .specs .feature { display: block; }
+  .choices { margin-top: 40px; }
+  .choice { padding: 20px 20px 26px; }
   .cards, .features, .steps { gap: 16px; }
   .form { padding: 22px; }
   .form-row { grid-template-columns: 1fr; }

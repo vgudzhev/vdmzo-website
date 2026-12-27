@@ -1,20 +1,21 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): AI agents that handle a company’s documents, using a small model trained for that company.
+Company website for [vdmzo.com](https://vdmzo.com): private AI in two ways. vdmzo trains a small model and agents for a company, or the visitor requests a DGX Spark to rent.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
 ## Structure
 
 ```
-index.html          English home page, served at /
-bg/index.html       Bulgarian home page, served at /bg/
-privacy.html        privacy page, English
-bg/privacy.html     privacy page, Bulgarian
-404.html            not-found page, both languages
+index.html                 start page: choose between the two services
+train-own-llm/index.html   small models and agents for a business
+rent-dgx/index.html        DGX Spark rental, by request
+privacy.html               privacy page
+bg/                        the same four pages in Bulgarian
+404.html                   not-found page, both languages
 styles.css          all styling, shared; brand tokens are at the top in :root
 script.js           nav, scroll reveal, form and its messages in both languages, shared
-sitemap.xml         the four pages with their language alternates
+sitemap.xml         all pages with their language alternates
 robots.txt
 assets/             favicon, hero picture and social share images (one per language)
 assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
@@ -28,7 +29,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=5` and `script.js?v=5`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=5` and `script.js?v=5`. When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -88,3 +89,7 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 - No claims of absolute security, full privacy, GDPR compliance or perfect accuracy, and no claim that local AI is always better than a cloud model.
 - Keep these apart: training, fine-tuning, retrieval (RAG), inference. RAG does not train a model. Calculations are done by ordinary code, not by the model.
 - Where fine-tuning on client data runs is agreed in writing for each project. Name specific hardware on the site only once it is in use.
+
+## Rental page
+
+`/rent-dgx/` only takes requests. It says that availability, price, dates and location are confirmed in writing before payment. Do not write "in stock", a price or a location there until it is true. The figures come from NVIDIA's documentation; check them if NVIDIA changes the product. The picture is our own illustration of a generic machine and is labelled as one. Do not use NVIDIA photos or logos, or suggest a partnership.
