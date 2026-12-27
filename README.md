@@ -16,7 +16,7 @@ styles.css          all styling, shared; brand tokens are at the top in :root
 script.js           nav, scroll reveal, form and its messages in both languages, shared
 sitemap.xml         the four pages with their language alternates
 robots.txt
-assets/             favicon and social share images (one per language)
+assets/             favicon, hero picture and social share images (one per language)
 assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
 
@@ -28,7 +28,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=4` and `script.js?v=4`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=5` and `script.js?v=5`. When you change either file, raise the number in all five HTML files (`index.html`, `privacy.html`, both files in `bg/`, `404.html`). Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -78,7 +78,7 @@ Spam checks: a hidden field that only bots fill in, and a refusal of anything se
 
 Pictures follow one rule: the client’s own data is light paper (`.paper`), what the system does with it is dark, and lime marks the result or the point to check. All data in the examples is invented and labelled so on the page.
 
-The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: examples and the form) are light; the rest is dark. There are no glows.
+The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: examples and the form) are light; the rest is dark. The only glow is the soft light inside the hero picture.
 
 ## Content rules
 
