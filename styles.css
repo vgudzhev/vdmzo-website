@@ -325,17 +325,24 @@ mark {
 .mini b { font-weight: 500; }
 .chip { padding: 4px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); }
 .chip b { color: var(--text); }
-.chip-flag { border-color: var(--accent); color: var(--text); }
 .card .mini .hit { justify-content: space-between; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .hit span:last-child { flex-basis: 100%; color: var(--muted); }
-.compare { min-width: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 10px 8px; align-items: center; padding: 16px 14px; }
-.compare i { font-style: normal; }
-.compare mark { justify-self: start; margin-left: -5px; }
-.bars { display: flex; align-items: flex-end; gap: 10px; height: 120px; padding-top: 8px; }
-.bars span { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; height: 100%; color: var(--muted); font-size: 0.8rem; text-align: center; }
-.bars span::before { content: ""; height: var(--h); margin-bottom: 4px; border-radius: 4px 4px 0 0; background: var(--dim); }
-.bars span:nth-last-child(-n + 3)::before { background: var(--accent); }
-.card .mini .visual-note { color: var(--muted); }
+/* Found data is marked, hidden data is blacked out */
+.card .mini > .paper { display: block; line-height: 1.8; }
+.mini s { white-space: nowrap; padding: 1px 5px; border-radius: 3px; background: var(--ink); color: var(--ink); text-decoration: none; }
+.mini-arrow { justify-self: center; height: 18px; border-left: 2px dashed var(--accent); }
+.mini-invoice { grid-template-columns: minmax(0, 1.1fr) 32px minmax(0, 0.9fr); align-items: center; }
+.mini-invoice .mini-arrow { justify-self: stretch; height: 0; border: 0; border-top: 2px dashed var(--accent); }
+.card .mini > .invoice { display: grid; gap: 7px; padding: 16px; line-height: 1.5; }
+.invoice > mark { justify-self: start; margin-left: -5px; }
+.invoice span, .fields span { display: flex; justify-content: space-between; gap: 10px; }
+.invoice i { font-style: normal; }
+.invoice .invoice-total { padding-top: 7px; border-top: 1px solid var(--muted); }
+.invoice-total mark { margin-right: -5px; }
+.fields { display: grid; }
+.fields span { flex-direction: column; gap: 0; padding: 9px 0; border-top: 1px solid var(--border); color: var(--muted); }
+.fields span:first-child { border-top: 0; }
+.fields b { color: var(--text); }
 .mini-flow { display: grid; justify-items: center; align-content: center; gap: 0; }
 .mini-flow > * + * { position: relative; margin-top: 20px; }
 .mini-flow > * + *::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 3px); height: 14px; border-left: 1px dashed var(--accent); }
@@ -555,8 +562,13 @@ mark {
 @media (scripting: none) { .reveal { opacity: 1; transform: none; } }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .mini-invoice { grid-template-columns: minmax(0, 1fr); }
+  .mini-invoice .mini-arrow { justify-self: center; height: 18px; border: 0; border-left: 2px dashed var(--accent); }
+  .fields span { flex-direction: row; }
+}
+
 @media (max-width: 1024px) {
-  .compare { gap: 8px 6px; font-size: 0.8rem; }
   .nav-menu { gap: 20px; }
   .features, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: minmax(0, 1fr); }
@@ -600,7 +612,6 @@ mark {
   .section { padding: 68px 0; }
   .section-head { margin-bottom: 36px; }
   .section-head + .section-lead { margin: -18px 0 32px; }
-  .card .mini .compare { padding: 12px 10px; }
   /* Icon or number beside the text keeps the long page shorter */
   .feature, .step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; }
   .feature { padding-top: 24px; }
