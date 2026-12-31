@@ -29,7 +29,7 @@
   <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=7">
+  <link rel="stylesheet" href="../../styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Към съдържанието</a>
@@ -41,9 +41,9 @@
         <span></span><span></span>
       </button>
       <nav id="nav-menu" class="nav-menu" aria-label="Основно меню">
-        <a href="#what">Какво прави</a>
-        <a href="#process">Как работи</a>
         <a href="#data">Твоите данни</a>
+        <a href="#process">Как работи</a>
+        <a href="#what">Какво прави</a>
         <a href="../train-own-llm/">Обучи модел</a>
         <a href="../rent-dgx/">Наеми DGX</a>
         <a href="../../ai-security/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
@@ -53,8 +53,12 @@
   </header>
 
   <main id="main">
+    <!-- The first four parts share one picture that moves with the scroll: see story.js.
+         data-frames says which frames of assets/story each part runs through, evenly spaced.
+         Without the script they are ordinary sections. -->
+    <div class="story" id="story" data-path="../../assets/story/" data-hint="Превърти">
     <!-- Hero -->
-    <section class="hero hero-scene">
+    <section class="hero hero-scene" data-frames="0">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-text">
@@ -75,7 +79,7 @@
     </section>
 
     <!-- The problem -->
-    <section class="section section-alt" id="problem">
+    <section class="section section-alt" id="problem" data-frames="5 24">
       <div class="container split">
         <h2 class="reveal">Инструментите ти за сигурност намират проблеми. <mark>Кой се грижи</mark> за тях?</h2>
         <div class="split-text reveal">
@@ -85,6 +89,57 @@
         </div>
       </div>
     </section>
+
+    <!-- Where the data stays -->
+    <section class="section" id="data" data-frames="28 83">
+      <div class="container split split-picture">
+        <div class="split-text reveal">
+          <h2>Твоята инфраструктура. Твоите данни. <mark>Твоят AI</mark>.</h2>
+          <p>Инженерът по сигурността работи на хардуер, който е собственост на фирмата ти или е под неин контрол.</p>
+          <p>Информацията за инфраструктурата ти по подразбиране остава в твоята среда. Ти решаваш кои данни могат да я напуснат и кога.</p>
+          <p class="split-close">Частен AI. Под твой контрол.</p>
+        </div>
+        <figure class="reveal">
+          <img class="photo" src="../../assets/local-ai.webp" srcset="../../assets/local-ai-small.webp 720w, ../../assets/local-ai.webp 1440w" sizes="(max-width: 1024px) 94vw, 620px" width="1440" height="1152" loading="lazy" alt="Илюстрация на малък компютър с лаймова светлина върху рафт в сървърен шкаф, под мрежови комутатори със сини кабели.">
+          <figcaption>Илюстрация</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="process" data-frames="85 90 95 100 105 116">
+      <div class="container">
+        <h2 class="section-head reveal">От находката до <mark>решението</mark>.</h2>
+        <ol class="steps steps-line">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Свързване</h3>
+            <p>Свързваш инфраструктурата и инструментите за сигурност, които вече имаш.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Проучване</h3>
+            <p>Находките се анализират в контекста на твоята среда.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Приоритети</h3>
+            <p>Вниманието отива към най-важните рискове.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Одобрение и поправка</h3>
+            <p>Преглеждаш предложените действия и одобряваш отстраняването.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">5</span>
+            <h3>Проверка</h3>
+            <p>Потвърждава се, че проблемът е решен.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    </div>
 
     <!-- What it does -->
     <section class="section" id="what">
@@ -144,56 +199,6 @@
           </div>
         </noscript>
         <p class="section-note reveal">Работи с инструментите за сигурност, които вече имаш. Не ги заменя.</p>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section section-alt" id="process">
-      <div class="container">
-        <h2 class="section-head reveal">От находката до <mark>решението</mark>.</h2>
-        <ol class="steps steps-line">
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Свързване</h3>
-            <p>Свързваш инфраструктурата и инструментите за сигурност, които вече имаш.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Проучване</h3>
-            <p>Находките се анализират в контекста на твоята среда.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Приоритети</h3>
-            <p>Вниманието отива към най-важните рискове.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">4</span>
-            <h3>Одобрение и поправка</h3>
-            <p>Преглеждаш предложените действия и одобряваш отстраняването.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">5</span>
-            <h3>Проверка</h3>
-            <p>Потвърждава се, че проблемът е решен.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Where the data stays -->
-    <section class="section" id="data">
-      <div class="container split split-picture">
-        <div class="split-text reveal">
-          <h2>Твоята инфраструктура. Твоите данни. <mark>Твоят AI</mark>.</h2>
-          <p>Инженерът по сигурността работи на хардуер, който е собственост на фирмата ти или е под неин контрол.</p>
-          <p>Информацията за инфраструктурата ти по подразбиране остава в твоята среда. Ти решаваш кои данни могат да я напуснат и кога.</p>
-          <p class="split-close">Частен AI. Под твой контрол.</p>
-        </div>
-        <figure class="reveal">
-          <img class="photo" src="../../assets/local-ai.webp" srcset="../../assets/local-ai-small.webp 720w, ../../assets/local-ai.webp 1440w" sizes="(max-width: 1024px) 94vw, 620px" width="1440" height="1152" loading="lazy" alt="Илюстрация на малък компютър с лаймова светлина върху рафт в сървърен шкаф, под мрежови комутатори със сини кабели.">
-          <figcaption>Илюстрация</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -269,9 +274,9 @@
     <div class="container footer-inner">
       <a href="../" class="brand" aria-label="vdmzo Частен AI за твоя бизнес, начало">vdmzo<span class="brand-tag">Частен AI за твоя бизнес</span></a>
       <nav class="footer-nav" aria-label="Долно меню">
-        <a href="#what">Какво прави</a>
-        <a href="#process">Как работи</a>
         <a href="#data">Твоите данни</a>
+        <a href="#process">Как работи</a>
+        <a href="#what">Какво прави</a>
         <a href="../train-own-llm/">Обучи модел</a>
         <a href="../rent-dgx/">Наеми DGX</a>
         <a href="#contact">Кажи ни какво ти трябва</a>
@@ -281,6 +286,7 @@
     </div>
   </footer>
 
-  <script src="../../script.js?v=7" defer></script>
+  <script src="../../script.js?v=8" defer></script>
+  <script src="../../story.js?v=8" defer></script>
 </body>
 </html>

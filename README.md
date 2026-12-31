@@ -15,10 +15,12 @@ privacy.html               privacy page
 bg/                        the same five pages in Bulgarian
 404.html                   not-found page, both languages
 styles.css          all styling, shared; brand tokens are at the top in :root
+story.js            the picture that follows the scroll, security page only
 script.js           nav, scroll reveal, form and its messages in both languages, shared
 sitemap.xml         all pages with their language alternates
 robots.txt
 assets/             favicon, pictures and social share images (one per language)
+assets/story/       frames for story.js: l full picture, s narrower crop for phones
 assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
 
@@ -30,7 +32,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=7` and `script.js?v=7`. When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=8` and `script.js?v=8` (and `story.js?v=8` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -102,3 +104,5 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 `/ai-security/` describes a product in development and says so in the hero. Keep that until it changes. Do not claim guaranteed detection, complete protection, automatic compliance, certifications or customer results. Fixes always need a person's approval, and the product works with existing security tools instead of replacing them. "Private by design" means it runs on the customer's hardware and keeps infrastructure information there by default, not that nothing can ever leave. The two server pictures (`server-room`, `local-ai`) are our own 3D renders and are labelled as illustrations.
 
 "Connect the dots" on this page is a demonstration with an invented company, and the page says so. It moves only when the visitor clicks, and nothing is "fixed" until they approve. The names and options are in the HTML, the step messages in `MESSAGES` in `script.js`. Without JavaScript the page shows four short capability blocks instead.
+
+The first four sections share one picture that follows the scroll: 117 frames of one camera shot, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through; the five steps have one stop each, so the lights turn green on "Approve and fix". The order is: a calm server room, findings light up, the machine comes together and goes into its shelf, it connects to the findings, most turn out harmless, three are fixed, the room is calm again. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. The texts are ordinary HTML. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
