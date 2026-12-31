@@ -13,7 +13,7 @@
     if (!story.dataset.play) return;
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'btn btn-primary story-play';
+    button.className = 'btn btn-ghost story-play';
     button.textContent = story.dataset.play;
     button.addEventListener('click', () => {
       button.remove();
@@ -23,7 +23,7 @@
       const next = story.querySelectorAll(':scope > section')[1];
       window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY + window.innerHeight * 0.4, behavior: 'smooth' });
     });
-    story.querySelector('.hero-text').append(button);
+    story.querySelector('.hero-cta').append(button);
   } else if (flat.matches) {
     // Too low for the picture and the text: start when the phone is turned upright
     flat.addEventListener('change', start, { once: true });
@@ -36,7 +36,7 @@
     const CUT = { from: 0.2402, width: 0.6396 };
     const clamp = (x) => Math.max(0, Math.min(1, x));
 
-    // "0 about/1-24 25-84" is frame 0, then 24 frames from the folder about, then 25 to 84
+    // "0 alarm/1-24 25-84" is frame 0, then 24 frames from the folder alarm, then 25 to 84
     const files = (story.dataset.shots || '0-116').split(' ').flatMap((part) => {
       const [, folder = '', from, to = from] = part.match(/^(?:(\w+)\/)?(\d+)(?:-(\d+))?$/);
       return Array.from({ length: to - from + 1 }, (_, n) => [folder && `${folder}/`, String(Number(from) + n).padStart(3, '0')]);

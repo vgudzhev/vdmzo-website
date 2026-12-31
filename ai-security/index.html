@@ -27,7 +27,7 @@
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../styles.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,32 +51,15 @@
   </header>
 
   <main id="main">
-    <!-- The company, the product and the use case share one picture that moves with the scroll: see story.js.
-         data-shots lists the frames in order: the first one, the calm shot from assets/story/about, the alarm,
+    <!-- The product and the use case share one picture that moves with the scroll: see story.js.
+         data-shots lists the frames in order: the first one, the alarm,
          the machine that is put together, the work, the call, and the rest of the work.
          data-frames says which of them each part runs through, evenly spaced or with a place (@) from 0 to 1.
          Without the script they are ordinary sections. -->
-    <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 alarm/1-24 25-84 work/1-28 call/1-40 work/33-72" data-hint="Scroll" data-play="Play the animation">
-    <!-- The company: the first screen -->
-    <section class="hero hero-scene" id="about" data-frames="0" aria-label="vdmzo">
+    <div class="story" id="story" data-path="../assets/story/" data-shots="0 alarm/1-24 25-84 work/1-28 call/1-40 work/33-72" data-hint="Scroll" data-play="Play the animation">
+    <!-- The product: the first screen -->
+    <section class="hero hero-scene" id="product" data-frames="0">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-text">
-          <p class="company">vdmzo</p>
-          <p class="hero-sub">Private AI for your business</p>
-          <!-- COMPANY TEXT: add one or two short paragraphs here, for example
-          <p class="lead">...</p>
-          Until then only the name and the line from the logo are shown. -->
-        </div>
-      </div>
-      <figure class="scene">
-        <img src="../assets/server-room.webp" srcset="../assets/server-room-small.webp 800w, ../assets/server-room.webp 1600w" sizes="(max-width: 1024px) 94vw, 66vw" width="1600" height="1280" alt="Illustration of a dark server room: two rows of server racks with small green and blue lights and blue network cables." fetchpriority="high">
-        <figcaption>Illustration</figcaption>
-      </figure>
-    </section>
-
-    <!-- The product -->
-    <section class="section product" id="product" data-frames="1 11 15 24">
       <div class="container">
         <div class="hero-text">
           <h1>Private AI <mark>Security Engineer</mark></h1>
@@ -89,10 +72,14 @@
           <p class="hero-note">The product is in development. We will tell you what is ready and what is still planned.</p>
         </div>
       </div>
+      <figure class="scene">
+        <img src="../assets/server-room.webp" srcset="../assets/server-room-small.webp 800w, ../assets/server-room.webp 1600w" sizes="(max-width: 1024px) 94vw, 66vw" width="1600" height="1280" alt="Illustration of a dark server room: two rows of server racks with small green and blue lights and blue network cables." fetchpriority="high">
+        <figcaption>Illustration</figcaption>
+      </figure>
     </section>
 
     <!-- The problem -->
-    <section class="section section-alt" id="problem" data-frames="25 52">
+    <section class="section section-alt" id="problem" data-frames="1 28">
       <div class="container split">
         <h2 class="reveal">Your security tools find problems. <mark>Who takes care</mark> of them?</h2>
         <div class="split-text reveal">
@@ -104,7 +91,7 @@
     </section>
 
     <!-- Where the data stays -->
-    <section class="section" id="data" data-frames="54 107">
+    <section class="section" id="data" data-frames="30 83">
       <div class="container split split-picture">
         <div class="split-text reveal">
           <h2>Your infrastructure. Your data. <mark>Your AI</mark>.</h2>
@@ -120,7 +107,7 @@
     </section>
 
     <!-- From finding to fixed: one caption for each part of the shot -->
-    <section class="section section-alt" id="fixed" data-frames="109@0 115@.055 120@.11 126@.17 132@.23 136@.3125 150@.425 169@.6 176@.655 177@.66 185@.735 192@.81 204@.895 216@1">
+    <section class="section section-alt" id="fixed" data-frames="85@0 91@.055 96@.11 102@.17 108@.23 112@.3125 126@.425 145@.6 152@.655 153@.66 161@.735 168@.81 180@.895 192@1">
       <div class="container">
         <h2 class="section-head reveal">From finding to <mark>fixed</mark>.</h2>
         <ol class="beats">
@@ -138,7 +125,7 @@
          story.js shows them. data-in and data-out say when, from 0 (the part starts) to 1 (it ends);
          data-lamp and data-server say where the machine and the marked server are in the frames after data-first.
          The captions above say the same, so without the script nothing is missing. All of it is invented -->
-    <div class="film" data-first="108" data-lamp="1 .635 .485 3 .666 .481 5 .699 .479 8 .72 .481 26 .711 .476 28 .708 .436 29 .71 .43" data-server="29 .601 .797 33 .624 .747 37 .66 .69 41 .672 .674 46 .653 .687 52 .658 .734 55 .656 .756 58 .668 .761 62 .661 .744 63 .627 .747 64 .576 .747 65 .54 .731 66 .521 .706 68 .502 .671 70 .48 .64 72 .471 .628 83 .465 .625 84 .486 .634 85 .538 .658 86 .607 .696 88 .731 .787" hidden>
+    <div class="film" data-first="84" data-lamp="1 .635 .485 3 .666 .481 5 .699 .479 8 .72 .481 26 .711 .476 28 .708 .436 29 .71 .43" data-server="29 .601 .797 33 .624 .747 37 .66 .69 41 .672 .674 46 .653 .687 52 .658 .734 55 .656 .756 58 .668 .761 62 .661 .744 63 .627 .747 64 .576 .747 65 .54 .731 66 .521 .706 68 .502 .671 70 .48 .64 72 .471 .628 83 .465 .625 84 .486 .634 85 .538 .658 86 .607 .696 88 .731 .787" hidden>
       <svg class="film-link" data-in=".02" data-out=".625" aria-hidden="true"><path/><circle r="4"/></svg>
       <i class="film-pulse" data-in=".33" data-out=".64" aria-hidden="true"></i>
       <div class="film-term" data-in=".012" data-out=".97" aria-hidden="true">
@@ -412,8 +399,8 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=13" defer></script>
-  <script src="../story.js?v=13" defer></script>
-  <script src="../security.js?v=13" defer></script>
+  <script src="../script.js?v=14" defer></script>
+  <script src="../story.js?v=14" defer></script>
+  <script src="../security.js?v=14" defer></script>
 </body>
 </html>
