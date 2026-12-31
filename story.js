@@ -290,9 +290,10 @@
       const mine = moving;
       const start = window.scrollY;
       const end = start + ending.start + part * (ending.end - ending.start) - scrolled();
-      const began = performance.now();
+      let began = 0;
       const move = (time) => {
         if (mine !== moving) return;
+        began = began || time;
         const k = clamp((time - began) / ms);
         window.scrollTo({ top: start + (end - start) * k * (1 + (1 - k) * 0.4), behavior: 'instant' });
         if (k < 1) window.requestAnimationFrame(move);
@@ -337,7 +338,8 @@
     const y = scrolled();
     // Rest on whole frames: they are sharp, a mix of two is not
     const target = Math.min(LAST, Math.round(frameAt(y) / step) * step);
-    const dt = Math.min(60, time - last);
+    // The time of a frame can be older than the scroll that asked for it: never step backwards
+    const dt = last ? Math.max(0, Math.min(60, time - last)) : 16;
     last = time;
     current += (target - current) * (1 - Math.exp(-dt / EASE_MS));
     if (Math.abs(target - current) < 0.02) current = target;
@@ -350,7 +352,7 @@
   function wake() {
     if (running) return;
     running = true;
-    last = performance.now();
+    last = 0;
     window.requestAnimationFrame(tick);
   }
 
