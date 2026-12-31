@@ -27,7 +27,7 @@
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=11">
+  <link rel="stylesheet" href="../styles.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,25 +51,22 @@
   </header>
 
   <main id="main">
-    <!-- The first five parts share one picture that moves with the scroll: see story.js.
+    <!-- The company, the product and the use case share one picture that moves with the scroll: see story.js.
          data-shots lists the frames in order: the first one, the calm shot from assets/story/about, the alarm,
          the machine that is put together, and the work from assets/story/work.
          data-frames says which of them each part runs through, evenly spaced.
          Without the script they are ordinary sections. -->
     <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 alarm/1-24 25-84 work/1-72" data-hint="Scroll">
-    <!-- Hero -->
-    <section class="hero hero-scene" data-frames="0">
+    <!-- The company: the first screen -->
+    <section class="hero hero-scene" id="about" data-frames="0" aria-label="vdmzo">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-text">
-          <h1>Private AI <mark>Security Engineer</mark></h1>
-          <p class="hero-sub">Investigate. Remediate. Verify.</p>
-          <p class="lead">Your private AI security engineer works with your existing security tools to investigate findings, prioritize risks, and guide remediation — with human approval and verifiable results.</p>
-          <p class="hero-line">Local-first. Evidence-driven. Under your control.</p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Tell us about your security needs <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <p class="hero-note">The product is in development. We will tell you what is ready and what is still planned.</p>
+          <p class="company">vdmzo</p>
+          <p class="hero-sub">Private AI for your business</p>
+          <!-- COMPANY TEXT: add one or two short paragraphs here, for example
+          <p class="lead">...</p>
+          Until then only the name and the line from the logo are shown. -->
         </div>
       </div>
       <figure class="scene">
@@ -78,14 +75,18 @@
       </figure>
     </section>
 
-    <!-- About us -->
-    <section class="section" id="about" data-frames="1 11 15 24">
-      <div class="container split">
-        <h2 class="reveal">We are vdmzo. <span class="keep">We build <mark>private AI</mark>.</span></h2>
-        <div class="split-text reveal">
-          <p>We train small AI models for companies, build the agents that use them, and offer machines to run them on.</p>
-          <p>Now we are building a security engineer in the same way: an AI that works with your IT team, on hardware you own or control.</p>
-          <p class="split-close">First, the problem it solves.</p>
+    <!-- The product -->
+    <section class="section product" id="product" data-frames="1 11 15 24">
+      <div class="container">
+        <div class="hero-text">
+          <h1>Private AI <mark>Security Engineer</mark></h1>
+          <p class="hero-sub">Investigate. Remediate. Verify.</p>
+          <p class="lead">Your private AI security engineer works with your existing security tools to investigate findings, prioritize risks, and guide remediation — with human approval and verifiable results.</p>
+          <p class="hero-line">Local-first. <span class="keep">Evidence-driven.</span> Under your control.</p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Tell us about your security needs <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="hero-note">The product is in development. We will tell you what is ready and what is still planned.</p>
         </div>
       </div>
     </section>
@@ -406,8 +407,8 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=11" defer></script>
-  <script src="../story.js?v=11" defer></script>
-  <script src="../security.js?v=11" defer></script>
+  <script src="../script.js?v=12" defer></script>
+  <script src="../story.js?v=12" defer></script>
+  <script src="../security.js?v=12" defer></script>
 </body>
 </html>

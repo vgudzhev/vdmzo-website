@@ -34,7 +34,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=11` and `script.js?v=11` (and `story.js?v=11`, `security.js?v=11` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=12` and `script.js?v=12` (and `story.js?v=12`, `security.js?v=12` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -111,9 +111,9 @@ The first sections share one picture that follows the scroll, drawn on a canvas 
 
 The Bulgarian page runs through the 117 frames of the first version. Its five steps have one stop each, so the lights turn green on the approval.
 
-The English page is the film, the simulation (`#demo`) and the form, nothing else. Keep it that way: the picture is the point of the page. `data-shots` lists its 181 frames in order, so a shot can be put between others without renaming files:
+The English page opens with the company (`#about`), then the product (`#product`), then the use case: the problem, the data, from finding to fixed, the simulation (`#demo`) and the form. Nothing else: the picture is the point of the page. The company text is still to be written by vdmzo. Until then `#about` shows only the name and the line from the logo; the place for the text is marked `COMPANY TEXT` in the HTML. Do not fill it with invented facts. `data-shots` lists its 181 frames in order, so a shot can be put between others without renaming files:
 
-- `0 about/1-24`: the first frame and a calm shot for "about us".
+- `0 about/1-24`: the first frame and a calm shot for the product.
 - `alarm/1-24`: a warm light runs along the racks and the findings light up behind it.
 - `25-84`: the machine comes together and goes into its shelf (shared with the Bulgarian page).
 - `work/1-72`: lines join the findings, a sheet of light checks the racks and most findings go out, one server comes out and its marked part is replaced, a green light runs through the room, the machine rests in its shelf.
