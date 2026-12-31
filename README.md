@@ -108,7 +108,8 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 
 The first four sections share one picture that follows the scroll: 117 frames of one camera shot, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through; the five captions at the end have one stop each, so the lights turn green on "You approve the fix". The order is: a calm server room, findings light up, the machine comes together and goes into its shelf, it connects to the findings, most turn out harmless, three are fixed, the room is calm again. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. The texts are ordinary HTML. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
 
-After the story come the interactive parts, all run by `security.js`:
+After the story come the interactive parts, all run by `security.js`. They are on the English page only for now: the Bulgarian page keeps its five numbered steps and the "connect the dots" demonstration. A finished Bulgarian translation of the new parts is in the git history, in the commit before this note was added.
+
 
 - **Nine stages** (`#process`): one stage open at a time, in a row on wide screens and from top to bottom on narrow ones. "Approve" is marked as the visitor's decision.
 - **Simulation** (`#demo`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer. Do not add real vulnerabilities, addresses, companies or commands that look ready to copy.

@@ -16,7 +16,7 @@
     stops: el.dataset.frames.split(' ').map(Number),
   }));
   const poster = story.querySelector('.scene img'); // frame 0, in high resolution
-  const beats = [...story.querySelectorAll('.beats li')];
+  const beats = [...story.querySelectorAll('.beats li, .steps-line .step')];
   const ending = chapters[chapters.length - 1];
 
   const stage = document.createElement('div');

@@ -426,6 +426,9 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .hero-scene h1 { font-size: clamp(1.95rem, 3.9vw, 3.1rem); }
 .hero-scene .lead { margin: 0 0 2.2em; }
 .hero-scene .hero-cta { justify-content: flex-start; }
+.hero-line { margin: 0 0 2em; font-family: var(--font-display); text-wrap: balance; }
+.hero-scene .lead { text-wrap: pretty; }
+.hero-scene .lead:has(+ .hero-line) { margin-bottom: 1.2em; }
 .hero-sub { margin-bottom: 0.7em; font-family: var(--font-display); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.35; }
 .scene { position: absolute; inset: 44px 0 -44px auto; width: 66%; }
 .scene img {
@@ -466,7 +469,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .is-live > .hero { padding: 110px 0 90px; }
 .is-live #problem { height: 200vh; }
 .is-live #data { height: 280vh; }
-.is-live #fixed { height: 340vh; }
+.is-live #fixed, .is-live #process { height: 340vh; }
 .is-live > .section > .container { position: sticky; top: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 100vh; padding-top: 88px; padding-bottom: 48px; }
 .is-live > .section > .container > * { width: 100%; max-width: 470px; margin-left: 0; margin-right: 0; text-align: left; }
 .is-live .split { gap: 0; }
@@ -476,7 +479,16 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .is-live .section-head { margin-bottom: 28px; }
 .is-live .reveal { opacity: 1; transform: none; }
 
-/* Captions of the last part of the shot */
+/* The last part of the shot: numbered steps on the Bulgarian page, captions on the English one */
+.is-live .steps-line { display: block; }
+.is-live .steps-line .step { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 18px; padding: 13px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+.is-live .step-num { grid-row: 1; width: 34px; height: 34px; margin: 0; border-color: var(--border); border-radius: 10px; background: var(--bg); color: var(--muted); font-size: 0.9rem; transition: background .3s, color .3s, border-color .3s; }
+.is-live .step h3 { grid-column: 2; margin: 0; color: var(--muted); font-size: 1.1rem; transition: color .3s; }
+.is-live .step p { grid-column: 2; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s ease, opacity .3s; }
+.is-live .is-done .step-num { border-color: var(--accent); color: var(--accent); }
+.is-live .is-now .step-num { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+.is-live .is-now h3 { color: var(--text); }
+.is-live .is-now p { min-height: 3.3em; max-height: 5.2em; opacity: 1; }
 .beats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
 .beats li { padding-top: 18px; border-top: 2px solid var(--border); font-family: var(--font-display); line-height: 1.45; }
 .is-live .beats { display: block; }
@@ -685,6 +697,8 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   gap: 24px;
 }
 .step p { color: var(--muted); margin: 0; }
+.steps-line { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.steps-line .step { padding: 28px 22px; }
 .step-num {
   position: relative;
   display: grid;
@@ -893,10 +907,16 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   .is-live > .section > .container { background: linear-gradient(transparent 36%, rgba(11, 12, 11, 0.82) 56%); }
   .is-live > .section > .container > * { max-width: 620px; }
   .is-live .split-text p { font-size: 1rem; }
+  .is-live .steps-line .step { padding: 10px 0; }
+  .steps-line { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: 0 auto; }
+  .steps-line .step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; padding: 22px 24px; }
+  .steps-line .step-num { grid-row: 1 / span 2; margin: 0; }
+  .steps-line h3 { margin-bottom: 0.2em; }
 }
 
 /* Small phones: the text reaches into the picture, so darken what is behind it */
 @media (max-width: 1024px) and (max-height: 720px) {
+  .is-live > .hero { padding-top: 90px; }
   .is-live > .section > .container, .is-live > .hero > .container { background: linear-gradient(transparent 40px, rgba(11, 12, 11, 0.84) 130px); }
 }
 
@@ -919,6 +939,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 
 @media (max-width: 760px) {
   .container { padding: 0 16px; }
+  .hero-line { font-size: 0.92rem; }
   .beats { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .beats li { padding: 14px 0; border-width: 1px; }
   .is-live .beats li { padding: 9px 0 9px 16px; font-size: 1.05rem; }

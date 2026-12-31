@@ -43,7 +43,7 @@
       <nav id="nav-menu" class="nav-menu" aria-label="Основно меню">
         <a href="#data">Твоите данни</a>
         <a href="#process">Как работи</a>
-        <a href="#demo">Какво прави</a>
+        <a href="#what">Какво прави</a>
         <a href="../train-own-llm/">Обучи модел</a>
         <a href="../rent-dgx/">Наеми DGX</a>
         <a href="../../ai-security/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
@@ -106,342 +106,43 @@
       </div>
     </section>
 
-    <!-- From finding to fixed: one caption for each part of the shot -->
-    <section class="section section-alt" id="fixed" data-frames="85 90 95 100 105 116">
+    <!-- How it works -->
+    <section class="section section-alt" id="process" data-frames="85 90 95 100 105 116">
       <div class="container">
         <h2 class="section-head reveal">От находката до <mark>решението</mark>.</h2>
-        <ol class="beats">
-          <li>Инструментите ти съобщават какво са намерили.</li>
-          <li>Инженерът проверява кое е истинско.</li>
-          <li>Само няколко неща искат внимание сега.</li>
-          <li>Ти одобряваш решението.</li>
-          <li>Резултатът се проверява отново.</li>
+        <ol class="steps steps-line">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Свързване</h3>
+            <p>Свързваш инфраструктурата и инструментите за сигурност, които вече имаш.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Проучване</h3>
+            <p>Находките се анализират в контекста на твоята среда.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Приоритети</h3>
+            <p>Вниманието отива към най-важните рискове.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Одобрение и поправка</h3>
+            <p>Преглеждаш предложените действия и одобряваш отстраняването.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">5</span>
+            <h3>Проверка</h3>
+            <p>Потвърждава се, че проблемът е решен.</p>
+          </li>
         </ol>
       </div>
     </section>
     </div>
 
-    <!-- The nine stages. security.js opens one at a time; without it all are open -->
-    <section class="section section-alt" id="process">
-      <div class="container">
-        <h2 class="section-head reveal">Девет етапа, <mark>едно решение</mark>.</h2>
-        <p class="section-lead reveal">Това е работата зад всяка находка. Дали нещо да се промени, винаги решаваш ти. Избери етап, за да видиш какво има в него.</p>
-        <ol class="pipe" id="pipe">
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-1"><span class="pipe-num">1</span><span class="pipe-name">Откриване</span></button></h3>
-            <div class="pipe-panel" id="stage-1">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Находките от инструментите за сигурност, които вече използваш.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Приема ги, маха повторенията и ги събира в един списък.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Един списък с находки, всяка с източника си.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer import --source wazuh</span>
-                  <span class="out">прочетени съобщения: 40</span>
-                  <span class="out">премахнати повторения: 17</span>
-                  <span class="ok">в списъка: 23 находки</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Разбиране</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-2"><span class="pipe-num">2</span><span class="pipe-name">Разбиране</span></button></h3>
-            <div class="pipe-panel" id="stage-2">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Сървърите, устройствата и софтуерът ти и как са свързани.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Свързва всяка находка с истинска машина, нейната роля и това, което зависи от нея.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Картина на инфраструктурата ти около всяка находка.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer context app-01</span>
-                  <span class="out kv"><b>роля</b> <span>клиентски портал</span></span>
-                  <span class="out kv"><b>интернет</b> <span>достъпен отвън</span></span>
-                  <span class="out kv"><b>свързан с</b> <span>db-01 (поръчки)</span></span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Проучване</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-3"><span class="pipe-num">3</span><span class="pipe-name">Проучване</span></button></h3>
-            <div class="pipe-panel" id="stage-3">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Находката и всичко, което се знае за машината.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Търси доказателства: вярно ли е, използва ли се слабата част, кой може да стигне до нея.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Потвърдена находка или фалшива тревога, с доказателствата.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer confirm DEMO-001</span>
-                  <span class="out kv"><b>инсталирана</b> <span>libsample 2.4.1</span></span>
-                  <span class="out kv"><b>използва се от</b> <span>portal-web, работи</span></span>
-                  <span class="ok">потвърдена, не е фалшива тревога</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Приоритети</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-4"><span class="pipe-num">4</span><span class="pipe-name">Приоритети</span></button></h3>
-            <div class="pipe-panel" id="stage-4">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Потвърдените находки и доказателствата за тях.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Сравнява колко е вероятен всеки проблем и какво може да засегне.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Кратък списък: сега, тази седмица, може да почака.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer rank</span>
-                  <span class="warn kv"><b>сега</b> <span>1</span></span>
-                  <span class="out kv"><b>тази седмица</b> <span>4</span></span>
-                  <span class="out kv"><b>може да почака</b> <span>18</span></span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: План</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-5"><span class="pipe-num">5</span><span class="pipe-name">План</span></button></h3>
-            <div class="pipe-panel" id="stage-5">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Проблемът за решаване и работното ти време.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Описва стъпките, очаквания престой и пътя назад.</dd></div>
-                <div><dt>Какво излиза</dt><dd>План, който човек може да прочете и да прецени.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer plan DEMO-001</span>
-                  <span class="out kv kn"><b>1</b> <span>моментно копие на app-01</span></span>
-                  <span class="out kv kn"><b>2</b> <span>обновяване на libsample до 2.4.3</span></span>
-                  <span class="out kv kn"><b>3</b> <span>рестарт на portal-web</span></span>
-                  <span class="out kv"><b>път назад</b> <span>моментното копие</span></span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Одобрение</button>
-              </div>
-            </div>
-          </li>
-          <li class="is-gate">
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-6"><span class="pipe-num">6</span><span class="pipe-name">Одобрение<small>решаваш ти</small></span></button></h3>
-            <div class="pipe-panel" id="stage-6">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Планът, рискът и доказателствата.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Спира и чака. Човек одобрява плана, променя го или го отхвърля.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Записано решение: кой, кога и за какво.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="warn">чака се човек</span>
-                  <span class="out">на app-01 нищо не е променено</span>
-                  <span class="ok">одобрено от IT мениджъра, само за този план</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Изпълнение</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-7"><span class="pipe-num">7</span><span class="pipe-name">Изпълнение</span></button></h3>
-            <div class="pipe-panel" id="stage-7">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Одобреният план и нищо извън него.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Изпълнява стъпките подред и спира, ако нещо не е както се очаква.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Запис на всяка промяна.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer run DEMO-001</span>
-                  <span class="out">моментното копие е готово</span>
-                  <span class="out">libsample 2.4.1 → 2.4.3</span>
-                  <span class="out">portal-web е рестартиран</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Проверка</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-8"><span class="pipe-num">8</span><span class="pipe-name">Проверка</span></button></h3>
-            <div class="pipe-panel" id="stage-8">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Променената система и ново сканиране.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Проверява, отделно от промяната, че проблема го няма и услугата работи.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Потвърдено решение или находката се отваря отново.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer verify DEMO-001</span>
-                  <span class="out kv"><b>версия</b> <span>2.4.3</span></span>
-                  <span class="out kv"><b>portal-web</b> <span>отговаря</span></span>
-                  <span class="ok">ново сканиране: вече не се открива</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Следващ етап: Опит</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-9"><span class="pipe-num">9</span><span class="pipe-name">Опит</span></button></h3>
-            <div class="pipe-panel" id="stage-9">
-              <dl>
-                <div><dt>Какво влиза</dt><dd>Находката, решението и резултатът.</dd></div>
-                <div><dt>Какво прави инженерът</dt><dd>Записва какво е потвърдено и какво е проработило в твоята среда.</dd></div>
-                <div><dt>Какво излиза</dt><dd>Знание за следващата находка, което остава на твоя хардуер.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Примерна работа</p>
-                <div class="lines">
-                  <span class="cmd">engineer record DEMO-001</span>
-                  <span class="out">историята е запазена</span>
-                  <span class="ok">научено: portal-web се рестартира за 1 минута</span>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <p class="fine">Пример с измислени данни. Продуктът е в разработка.</p>
-      </div>
-    </section>
-
-    <!-- Simulation of one investigation. All of it is text in this page: security.js only shows it step by step -->
-    <section class="section" id="demo">
-      <div class="container">
-        <h2 class="section-head reveal">Проследи <mark>една находка</mark>.</h2>
-        <p class="section-lead reveal">Малка фирма има Linux сървър с остарял софтуерен пакет. Виж какво прави инженерът с него, от съобщението до записа.</p>
-        <div class="term" id="term">
-          <div class="term-bar"><p>AI инженер по сигурността — демонстрация на проучване</p><span class="stamp">Симулация</span></div>
-          <div class="term-body">
-            <ol class="term-log" tabindex="0" aria-label="Терминал със стъпките на симулацията">
-              <li>
-                <h3>Приема находката</h3>
-                <p class="term-note">Wazuh, инструмент, който фирмата вече използва, е съобщил за остарял пакет. Инженерът приема съобщението.</p>
-                <div class="lines">
-                  <span class="cmd">engineer import --source wazuh</span>
-                  <span class="out kv"><b>нови находки</b> <span>1</span></span>
-                  <span class="out kv"><b>находка</b> <span>DEMO-001</span></span>
-                  <span class="out kv"><b>съобщение</b> <span>остарял пакет libsample 2.4.1</span></span>
-                  <span class="out kv"><b>обявена тежест</b> <span>висока</span></span>
-                </div>
-              </li>
-              <li>
-                <h3>Намира сървъра</h3>
-                <p class="term-note">В съобщението е посочена машина. Инженерът установява коя е и за какво служи.</p>
-                <div class="lines">
-                  <span class="cmd">engineer asset DEMO-001</span>
-                  <span class="out kv"><b>сървър</b> <span>app-01, Linux</span></span>
-                  <span class="out kv"><b>роля</b> <span>клиентски портал</span></span>
-                  <span class="out kv"><b>грижи се</b> <span>IT екипът</span></span>
-                </div>
-              </li>
-              <li>
-                <h3>Събира контекста</h3>
-                <p class="term-note">Един и същ проблем може да е безобиден на един сървър и сериозен на друг. Затова инженерът гледа какво има около него.</p>
-                <div class="lines">
-                  <span class="cmd">engineer context app-01</span>
-                  <span class="out kv"><b>интернет</b> <span>достъпен отвън</span></span>
-                  <span class="out kv"><b>свързан с</b> <span>db-01 (поръчки)</span></span>
-                  <span class="out kv"><b>последен архив</b> <span>днес, 02:10</span></span>
-                  <span class="out kv"><b>спокойни часове</b> <span>22:00–23:00</span></span>
-                </div>
-              </li>
-              <li>
-                <h3>Потвърждава находката</h3>
-                <p class="term-note">Съобщенията понякога грешат. Инженерът проверява на самия сървър, преди някой да отдели време.</p>
-                <div class="lines">
-                  <span class="cmd">engineer confirm DEMO-001</span>
-                  <span class="out kv"><b>инсталирана</b> <span>libsample 2.4.1</span></span>
-                  <span class="out kv"><b>поправена в</b> <span>libsample 2.4.3</span></span>
-                  <span class="out kv"><b>използва се от</b> <span>portal-web, работи</span></span>
-                  <span class="ok">потвърдена, не е фалшива тревога</span>
-                </div>
-              </li>
-              <li>
-                <h3>Обяснява риска</h3>
-                <p class="term-note">IT екипът получава причината с прости думи, а не само число.</p>
-                <div class="lines">
-                  <span class="cmd">engineer explain DEMO-001</span>
-                  <span class="out">Клиентският портал използва този пакет и е отворен към интернет.</span>
-                  <span class="out">През грешката някой може да стигне до базата с поръчките.</span>
-                  <span class="warn kv"><b>приоритет</b> <span>първа от 23 отворени находки</span></span>
-                </div>
-              </li>
-              <li>
-                <h3>Подготвя плана</h3>
-                <p class="term-note">Всяка стъпка е записана, с очаквания престой и път назад.</p>
-                <div class="lines">
-                  <span class="cmd">engineer plan DEMO-001</span>
-                  <span class="out kv kn"><b>1</b> <span>моментно копие на app-01</span></span>
-                  <span class="out kv kn"><b>2</b> <span>обновяване на libsample до 2.4.3</span></span>
-                  <span class="out kv kn"><b>3</b> <span>рестарт на portal-web, около 1 минута престой</span></span>
-                  <span class="out kv"><b>път назад</b> <span>връщане към моментното копие</span></span>
-                  <span class="out kv"><b>кога</b> <span>днес, 22:00</span></span>
-                </div>
-              </li>
-              <li>
-                <h3>Иска одобрение</h3>
-                <p class="term-note">Тук инженерът спира. Нищо не се променя, докато човек не реши. В тази демонстрация този човек си ти.</p>
-                <div class="lines">
-                  <span class="warn">чака се човек</span>
-                  <span class="out">на app-01 нищо не е променено</span>
-                </div>
-                <p class="term-ask" hidden><button type="button" class="btn btn-sm btn-primary" data-answer="yes">Одобри</button> <button type="button" class="btn btn-sm btn-ghost" data-answer="no">Отхвърли</button></p>
-              </li>
-              <li>
-                <h3>Изпълнява плана</h3>
-                <p class="term-note">Изпълняват се само одобрените стъпки, подред. Тук те са само симулирани.</p>
-                <div class="lines">
-                  <span class="cmd">engineer run DEMO-001 --simulate</span>
-                  <span class="out">[симулация] моментното копие е готово</span>
-                  <span class="out">[симулация] libsample 2.4.1 → 2.4.3</span>
-                  <span class="out">[симулация] portal-web е рестартиран, 48 секунди престой</span>
-                </div>
-              </li>
-              <li>
-                <h3>Проверява резултата</h3>
-                <p class="term-note">Проверката е отделна от промяната: няма ли го проблема и работи ли порталът?</p>
-                <div class="lines">
-                  <span class="cmd">engineer verify DEMO-001</span>
-                  <span class="out kv"><b>версия</b> <span>libsample 2.4.3</span></span>
-                  <span class="out kv"><b>portal-web</b> <span>отговаря нормално</span></span>
-                  <span class="out kv"><b>ново сканиране</b> <span>DEMO-001 не се открива</span></span>
-                  <span class="ok">решено</span>
-                </div>
-              </li>
-              <li>
-                <h3>Записва резултата</h3>
-                <p class="term-note">Какво е намерено, кой е решил, какво е променено и как е проверено, остава записано в твоята среда.</p>
-                <div class="lines">
-                  <span class="cmd">engineer record DEMO-001</span>
-                  <span class="out kv"><b>решение</b> <span>одобрено от теб</span></span>
-                  <span class="out kv"><b>научено</b> <span>portal-web се рестартира за 1 минута</span></span>
-                  <span class="ok">находката е затворена</span>
-                  <span class="out">Край на симулацията. Не е докосвана истинска система.</span>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="term-foot" hidden>
-            <p class="term-say" role="status"></p>
-            <div class="term-keys">
-              <button type="button" class="btn btn-primary" data-key="run"></button>
-              <button type="button" class="btn btn-ghost" data-key="next"></button>
-              <button type="button" class="btn btn-ghost" data-key="again" hidden></button>
-            </div>
-          </div>
-        </div>
-        <p class="fine">Симулация с измислена фирма, сървър и пакет. Не се изпълняват команди, нищо не се изпраща никъде и тук няма истинска уязвимост.</p>
-      </div>
-    </section>
-
-    <!-- Many findings, one path -->
-    <section class="section section-alt" id="what">
+    <!-- What it does -->
+    <section class="section" id="what">
       <div class="container">
         <h2 class="section-head reveal">Инженер, който <mark>свързва нещата</mark>.</h2>
         <p class="section-lead reveal">Всяка точка е находка от инструментите ти за сигурност. Сама по себе си никоя не изглежда спешна.</p>
@@ -498,137 +199,6 @@
           </div>
         </noscript>
         <p class="section-note reveal">Работи с инструментите за сигурност, които вече имаш. Не ги заменя.</p>
-      </div>
-    </section>
-
-    <!-- Product concept: a picture of the workspace with invented data -->
-    <section class="section" id="workspace">
-      <div class="container">
-        <h2 class="section-head reveal">Всичко на <mark>един екран</mark>.</h2>
-        <p class="section-lead reveal">Така може да изглежда работното място. Избери находка, за да видиш доказателствата, плана и докъде е стигнала.</p>
-        <div class="desk reveal">
-          <div class="term-bar"><p>Работно място</p><span class="stamp">Концепция</span></div>
-          <div class="desk-top">
-            <div>
-              <h3>Инфраструктура</h3>
-              <div class="units"><span>Сървъри <b>6</b></span><span role="img" aria-label="Сървъри: 6, с отворена находка: 2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-              <div class="units"><span>Компютри <b>42</b></span><span role="img" aria-label="Компютри: 42, с отворена находка: 1"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-              <div class="units"><span>Мрежови устройства <b>5</b></span><span role="img" aria-label="Мрежови устройства: 5, с отворена находка: 0"><i></i><i></i><i></i><i></i><i></i></span></div>
-              <p class="desk-key"><i class="on"></i>Отбелязани: с отворена находка</p>
-            </div>
-            <div>
-              <h3>23 отворени находки</h3>
-              <div class="pri-bar" aria-hidden="true"><i style="flex:1"></i><i style="flex:4"></i><i style="flex:18"></i></div>
-              <ul class="pri-list"><li><b>1</b> сега</li><li><b>4</b> тази седмица</li><li><b>18</b> може да почака</li></ul>
-            </div>
-          </div>
-          <h3 class="desk-title">Находки: четири примера</h3>
-          <ul class="desk-main" id="desk">
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-1"><span class="pri pri-now">Сега</span><span>Остарял пакет на app-01<small>Чака одобрение</small></span></button></h4>
-              <div class="desk-panel" id="finding-1">
-                <div><h5>Доказателства</h5><ul><li>Инсталирана е версия 2.4.1 и се използва</li><li>Клиентският портал зависи от нея</li><li>Сървърът е достъпен от интернет</li></ul></div>
-                <div><h5>Предложено решение</h5><ul><li>Моментно копие, после обновяване до 2.4.3</li><li>Около 1 минута престой, днес в 22:00</li><li>Път назад: моментното копие</li></ul></div>
-                <div class="desk-state"><h5>Одобрение</h5><p class="state state-wait">Чака теб</p></div>
-                <div class="desk-state"><h5>Проверка</h5><p class="state state-none">След поправката</p></div>
-              </div>
-            </li>
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-2"><span class="pri pri-week">Тази седмица</span><span>Неизползван админ акаунт на hr-01<small>Проверява се</small></span></button></h4>
-              <div class="desk-panel" id="finding-2">
-                <div><h5>Доказателства</h5><ul><li>Без вход от 214 дни</li><li>Акаунтът още има админ права</li></ul></div>
-                <div><h5>Предложено решение</h5><ul><li>Акаунтът се изключва</li><li>Пази се 30 дни и после се изтрива</li></ul></div>
-                <div class="desk-state"><h5>Одобрение</h5><p class="state state-ok">Одобрено от IT мениджъра</p></div>
-                <div class="desk-state"><h5>Проверка</h5><p class="state state-wait">Проверява се сега</p></div>
-              </div>
-            </li>
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-3"><span class="pri pri-later">Може да почака</span><span>Стар уеб сървър на test-02<small>Още без действие</small></span></button></h4>
-              <div class="desk-panel" id="finding-3">
-                <div><h5>Доказателства</h5><ul><li>Достъпен е само от офиса</li><li>Няма клиентски данни</li></ul></div>
-                <div><h5>Предложено решение</h5><ul><li>Влиза в следващото планирано обновяване</li></ul></div>
-                <div class="desk-state"><h5>Одобрение</h5><p class="state state-none">Още не е поискано</p></div>
-                <div class="desk-state"><h5>Проверка</h5><p class="state state-none">След поправката</p></div>
-              </div>
-            </li>
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-4"><span class="pri pri-done">Затворена</span><span>Архивът на files-01 не е минал<small>Решена и потвърдена</small></span></button></h4>
-              <div class="desk-panel" id="finding-4">
-                <div><h5>Доказателства</h5><ul><li>Две нощи без нов архив</li><li>Дискът за архиви е бил пълен</li></ul></div>
-                <div><h5>Предложено решение</h5><ul><li>Освобождаване на място и нов архив</li></ul></div>
-                <div class="desk-state"><h5>Одобрение</h5><p class="state state-ok">Одобрено от IT мениджъра</p></div>
-                <div class="desk-state"><h5>Проверка</h5><p class="state state-ok">Потвърдено: архивът е възстановен на тестова машина</p></div>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <p class="fine">Концепция на продукта с измислени данни, а не работещо табло.</p>
-      </div>
-    </section>
-
-    <!-- Integrations. Change the label only when an integration really works -->
-    <section class="section section-alt" id="integrations">
-      <div class="container">
-        <h2 class="section-head reveal">Замислен за това, <mark>което вече имаш</mark>.</h2>
-        <p class="section-lead reveal">С тези интеграции планираме да започнем. Те са планирани, а не готови. Когато някоя заработи, ще го напишем тук.</p>
-        <div class="plugs">
-          <div class="plug reveal">
-            <h3>Находките идват от</h3>
-            <ul>
-              <li><p><b>Wazuh</b><span class="stamp stamp-plan">Планирана</span></p><p>Предупреждения и остарели пакети от сървъри и компютри</p></li>
-              <li><p><b>Greenbone</b><span class="stamp stamp-plan">Планирана</span></p><p>Резултати от сканиране на мрежата за уязвимости</p></li>
-            </ul>
-          </div>
-          <div class="plug reveal">
-            <h3>Контекстът идва от</h3>
-            <ul>
-              <li><p><b>Windows</b><span class="stamp stamp-plan">Планирана</span></p><p>Версии, обновления и настройки</p></li>
-              <li><p><b>Linux</b><span class="stamp stamp-plan">Планирана</span></p><p>Пакети, услуги и настройки</p></li>
-            </ul>
-          </div>
-          <div class="plug reveal">
-            <h3>Одобрените промени минават през</h3>
-            <ul>
-              <li><p><b>Proxmox</b><span class="stamp stamp-plan">Планирана</span></p><p>Моментно копие на виртуалната машина преди промяна</p></li>
-              <li><p><b>Ansible</b><span class="stamp stamp-plan">Планирана</span></p><p>Одобрените стъпки, изпълнени подред</p></li>
-            </ul>
-          </div>
-        </div>
-        <p class="fine">Имената принадлежат на собствениците си. Това, че ги изброяваме, не означава партньорство.</p>
-      </div>
-    </section>
-
-    <!-- Private deployment -->
-    <section class="section" id="private">
-      <div class="container">
-        <h2 class="section-head reveal">Какво остава <mark>вътре</mark>.</h2>
-        <p class="section-lead reveal">Инженерът е замислен да работи на хардуер, който притежаваш или контролираш. По подразбиране информацията за инфраструктурата ти остава в твоята среда.</p>
-        <div class="inside reveal">
-          <p class="inside-name">Твоята среда</p>
-          <div class="arch" role="img" aria-label="В твоята среда инструментите за сигурност, сървърите и компютрите дават информация на AI инженера по сигурността. Той работи на твоя хардуер заедно с модела, находките, плановете, решенията и историята. IT екипът ти вижда доказателствата, одобрява всяка поправка и решава какво може да излезе.">
-            <div class="arch-col">
-              <p class="arch-title">Твоите системи</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>Инструменти за сигурност</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>Сървъри</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Компютри</p>
-            </div>
-            <div class="arch-link"></div>
-            <div class="arch-core">
-              <p class="arch-title"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4ZM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><span>AI инженер по сигурността<small>на твоя хардуер</small></span></p>
-              <p class="arch-know"><span class="chip">AI моделът</span><span class="chip">находките</span><span class="chip">плановете</span><span class="chip">решенията</span><span class="chip">историята</span></p>
-              <p class="arch-guard"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>По подразбиране данните за инфраструктурата остават тук</p>
-            </div>
-            <div class="arch-link"></div>
-            <div class="arch-col">
-              <p class="arch-title">Твоят IT екип</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>Вижда доказателствата</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>Одобрява поправката</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.8 3.2-5.8 7-5.8s6.4 2 7 5.8"/></svg>Решава какво да излезе</p>
-            </div>
-          </div>
-        </div>
-        <p class="outside reveal"><b>Навън</b> Само това, което решиш да изпратиш, например отчет за одитора ти.</p>
-        <p class="fine">Това е замисълът. Продуктът е в разработка и уточняваме подробностите с всеки клиент.</p>
       </div>
     </section>
 
@@ -706,7 +276,7 @@
       <nav class="footer-nav" aria-label="Долно меню">
         <a href="#data">Твоите данни</a>
         <a href="#process">Как работи</a>
-        <a href="#demo">Какво прави</a>
+        <a href="#what">Какво прави</a>
         <a href="../train-own-llm/">Обучи модел</a>
         <a href="../rent-dgx/">Наеми DGX</a>
         <a href="#contact">Кажи ни какво ти трябва</a>
@@ -718,6 +288,5 @@
 
   <script src="../../script.js?v=9" defer></script>
   <script src="../../story.js?v=9" defer></script>
-  <script src="../../security.js?v=9" defer></script>
 </body>
 </html>
