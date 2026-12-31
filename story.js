@@ -16,8 +16,8 @@
     stops: el.dataset.frames.split(' ').map(Number),
   }));
   const poster = story.querySelector('.scene img'); // frame 0, in high resolution
-  const steps = [...story.querySelectorAll('.steps-line .step')];
-  const process = chapters[chapters.length - 1];
+  const beats = [...story.querySelectorAll('.beats li')];
+  const ending = chapters[chapters.length - 1];
 
   const stage = document.createElement('div');
   stage.className = 'story-stage';
@@ -136,7 +136,7 @@
       c.box.style.top = i ? `${Math.min(0, height - c.box.offsetHeight)}px` : '';
       c.start = top + c.el.offsetTop;
       c.end = c.start + c.el.offsetHeight - height;
-      const from = i && c !== process ? c.start - height * 0.45 : c.start;
+      const from = i && c !== ending ? c.start - height * 0.45 : c.start;
       c.stops.forEach((frame, n) => points.push([from + ((c.end - from) * n) / Math.max(1, c.stops.length - 1), frame]));
     });
   };
@@ -157,9 +157,9 @@
       c.box.style.opacity = Math.min(enter, leave).toFixed(3);
     });
     hint.style.opacity = 1 - clamp(y / (height * 0.2));
-    const part = clamp((y - process.start) / (process.end - process.start));
-    const now = Math.min(steps.length - 1, Math.floor(part * steps.length));
-    steps.forEach((el, i) => {
+    const part = clamp((y - ending.start) / (ending.end - ending.start));
+    const now = Math.min(beats.length - 1, Math.floor(part * beats.length));
+    beats.forEach((el, i) => {
       el.classList.toggle('is-now', i === now);
       el.classList.toggle('is-done', i < now);
     });

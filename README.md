@@ -16,6 +16,7 @@ bg/                        the same five pages in Bulgarian
 404.html                   not-found page, both languages
 styles.css          all styling, shared; brand tokens are at the top in :root
 story.js            the picture that follows the scroll, security page only
+security.js         stages, simulation and workspace, security page only
 script.js           nav, scroll reveal, form and its messages in both languages, shared
 sitemap.xml         all pages with their language alternates
 robots.txt
@@ -32,7 +33,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=8` and `script.js?v=8` (and `story.js?v=8` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=9` and `script.js?v=9` (and `story.js?v=9`, `security.js?v=9` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -105,4 +106,14 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 
 "Connect the dots" on this page is a demonstration with an invented company, and the page says so. It moves only when the visitor clicks, and nothing is "fixed" until they approve. The names and options are in the HTML, the step messages in `MESSAGES` in `script.js`. Without JavaScript the page shows four short capability blocks instead.
 
-The first four sections share one picture that follows the scroll: 117 frames of one camera shot, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through; the five steps have one stop each, so the lights turn green on "Approve and fix". The order is: a calm server room, findings light up, the machine comes together and goes into its shelf, it connects to the findings, most turn out harmless, three are fixed, the room is calm again. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. The texts are ordinary HTML. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
+The first four sections share one picture that follows the scroll: 117 frames of one camera shot, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through; the five captions at the end have one stop each, so the lights turn green on "You approve the fix". The order is: a calm server room, findings light up, the machine comes together and goes into its shelf, it connects to the findings, most turn out harmless, three are fixed, the room is calm again. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. The texts are ordinary HTML. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
+
+After the story come the interactive parts, all run by `security.js`:
+
+- **Nine stages** (`#process`): one stage open at a time, in a row on wide screens and from top to bottom on narrow ones. "Approve" is marked as the visitor's decision.
+- **Simulation** (`#demo`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer. Do not add real vulnerabilities, addresses, companies or commands that look ready to copy.
+- **Workspace** (`#workspace`): a product concept, labelled as one.
+- **Integrations** (`#integrations`): all six are marked as planned. Change a label only when that integration really works, and do not suggest partnerships.
+- **What stays inside** (`#private`): the intended design.
+
+The invented numbers match across the page: 23 findings, of which 1 now, 4 this week and 18 can wait. Without JavaScript all stages, steps and findings are open and readable.
