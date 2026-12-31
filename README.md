@@ -111,14 +111,18 @@ The first sections share one picture that follows the scroll, drawn on a canvas 
 
 The Bulgarian page runs through the 117 frames of the first version. Its five steps have one stop each, so the lights turn green on the approval.
 
-The English page opens with the company (`#about`), then the product (`#product`), then the use case: the problem, the data, from finding to fixed, the simulation (`#demo`) and the form. Nothing else: the picture is the point of the page. The company text is still to be written by vdmzo. Until then `#about` shows only the name and the line from the logo; the place for the text is marked `COMPANY TEXT` in the HTML. Do not fill it with invented facts. `data-shots` lists its 181 frames in order, so a shot can be put between others without renaming files:
+The English page opens with the company (`#about`), then the product (`#product`), then the use case: the problem, the data, from finding to fixed, the simulation (`#demo`) and the form. Nothing else: the picture is the point of the page. The company text is still to be written by vdmzo. Until then `#about` shows only the name and the line from the logo; the place for the text is marked `COMPANY TEXT` in the HTML. Do not fill it with invented facts. `data-shots` lists its 217 frames in order, so a shot can be put between others without renaming files:
 
 - `0 about/1-24`: the first frame and a calm shot for the product.
 - `alarm/1-24`: a warm light runs along the racks and the findings light up behind it.
 - `25-84`: the machine comes together and goes into its shelf (shared with the Bulgarian page).
-- `work/1-72`: lines join the findings, a sheet of light checks the racks and most findings go out, one server comes out and its marked part is replaced, a green light runs through the room, the machine rests in its shelf.
+- `work/1-28`: lines join the findings, a sheet of light checks the racks and most findings go out.
+- `call/1-40`: the room goes darker, light runs along the lines, and the camera goes close to the server that waits and around it.
+- `work/33-72`: the server comes out and its marked part is replaced, a green light runs through the room, the machine rests in its shelf.
 
-During `work` there are windows over the picture (`.film` in the HTML): a terminal, a call, the question for approval and a label on the server. `data-in` and `data-out` say when each line or window shows, from 0 to 1 of the last part. `data-lamp` and `data-server` say where the machine and the server are in the frames; if the shot is rendered again, these change too. The server moves only after the approval. Answer, Approve and Reject can be pressed: Approve plays the rest of the shot, Reject says that nothing changes. The captions beside the picture say the same as the windows, so nothing is lost without them.
+In the last part (`#fixed`) there are windows over the picture (`.film` in the HTML): a terminal, a call, the question for approval and a label on the server. `data-in` and `data-out` say when each line or window shows, from 0 to 1 of that part; `frame@place` in `data-frames` and `data-from` on the captions use the same scale. `data-lamp` and `data-server` say where the machine and the server are in the frames; if a shot is rendered again, these change too.
+
+The film has its own playhead (`follow` in `story.js`). It follows the scroll but never runs faster than `pace`, and it waits at `HOLD` until the visitor presses Approve or scrolls on with a new movement. So a quick swipe cannot jump over the call. The scroll itself is never blocked. The server moves only after the approval. Answer plays the call, Approve plays the rest, Reject says that nothing changes. The captions beside the picture say the same as the windows, so nothing is lost without them.
 
 - **Simulation** (`#demo`, `security.js`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer.
 

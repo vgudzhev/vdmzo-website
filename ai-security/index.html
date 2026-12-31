@@ -53,10 +53,10 @@
   <main id="main">
     <!-- The company, the product and the use case share one picture that moves with the scroll: see story.js.
          data-shots lists the frames in order: the first one, the calm shot from assets/story/about, the alarm,
-         the machine that is put together, and the work from assets/story/work.
-         data-frames says which of them each part runs through, evenly spaced.
+         the machine that is put together, the work, the call, and the rest of the work.
+         data-frames says which of them each part runs through, evenly spaced or with a place (@) from 0 to 1.
          Without the script they are ordinary sections. -->
-    <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 alarm/1-24 25-84 work/1-72" data-hint="Scroll" data-play="Play the animation">
+    <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 alarm/1-24 25-84 work/1-28 call/1-40 work/33-72" data-hint="Scroll" data-play="Play the animation">
     <!-- The company: the first screen -->
     <section class="hero hero-scene" id="about" data-frames="0" aria-label="vdmzo">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -120,62 +120,67 @@
     </section>
 
     <!-- From finding to fixed: one caption for each part of the shot -->
-    <section class="section section-alt" id="fixed" data-frames="109 115 120 126 132 135 137 138 141 149 156 168 180">
+    <section class="section section-alt" id="fixed" data-frames="109@0 115@.055 120@.11 126@.17 132@.23 136@.3125 150@.425 169@.6 176@.655 177@.66 185@.735 192@.81 204@.895 216@1">
       <div class="container">
         <h2 class="section-head reveal">From finding to <mark>fixed</mark>.</h2>
         <ol class="beats">
           <li>Your tools report what they find.</li>
-          <li>The engineer checks what is real.</li>
-          <li>Only a few need attention now.</li>
-          <li>It asks you before anything changes.</li>
-          <li>The approved fix is carried out.</li>
-          <li>The result is checked again.</li>
+          <li data-from=".11">The engineer checks what is real.</li>
+          <li data-from=".235">Only a few need attention now.</li>
+          <li data-from=".3125">It asks you before anything changes.</li>
+          <li data-from=".66">The approved fix is carried out.</li>
+          <li data-from=".815">The result is checked again.</li>
         </ol>
       </div>
     </section>
 
     <!-- Windows over the picture during the last part: a terminal, a call and the question for approval.
          story.js shows them. data-in and data-out say when, from 0 (the part starts) to 1 (it ends);
-         data-lamp and data-server say where the machine and the marked server are in the frames of assets/story/work.
+         data-lamp and data-server say where the machine and the marked server are in the frames after data-first.
          The captions above say the same, so without the script nothing is missing. All of it is invented -->
-    <div class="film" data-first="108" data-lamp="1 .635 .485 3 .666 .481 5 .699 .479 8 .72 .481 26 .711 .476 28 .708 .436 29 .703 .391 30 .695 .329 31 .683 .254 32 .667 .172" data-server="32 .524 .7 33 .499 .666 34 .48 .64 36 .471 .628 47 .465 .625 48 .486 .634 49 .538 .658 50 .607 .696 52 .731 .787" hidden>
-      <svg class="film-link" data-in=".03" data-out=".66" aria-hidden="true"><path/><circle r="4"/></svg>
-      <div class="film-term" data-in=".015" data-out=".97" aria-hidden="true">
+    <div class="film" data-first="108" data-lamp="1 .635 .485 3 .666 .481 5 .699 .479 8 .72 .481 26 .711 .476 28 .708 .436 29 .71 .43" data-server="29 .601 .797 33 .624 .747 37 .66 .69 41 .672 .674 46 .653 .687 52 .658 .734 55 .656 .756 58 .668 .761 62 .661 .744 63 .627 .747 64 .576 .747 65 .54 .731 66 .521 .706 68 .502 .671 70 .48 .64 72 .471 .628 83 .465 .625 84 .486 .634 85 .538 .658 86 .607 .696 88 .731 .787" hidden>
+      <svg class="film-link" data-in=".02" data-out=".625" aria-hidden="true"><path/><circle r="4"/></svg>
+      <i class="film-pulse" data-in=".33" data-out=".64" aria-hidden="true"></i>
+      <div class="film-term" data-in=".012" data-out=".97" aria-hidden="true">
         <p class="film-bar">AI Security Engineer <span class="stamp">Simulation</span></p>
         <div class="lines">
-          <span class="cmd" data-in=".03">engineer import --source wazuh</span>
-          <span class="out" data-in=".07">40 reports read, 17 duplicates removed</span>
-          <span class="out" data-in=".12">23 findings to check</span>
-          <span class="cmd" data-in=".17">engineer confirm --all</span>
-          <span class="out" data-in=".19">checked <b data-count="23 .19 .325">23</b> of 23</span>
-          <span class="out" data-in=".34">20 can wait</span>
-          <span class="warn" data-in=".355">3 need attention now</span>
-          <span class="cmd" data-in=".40">engineer plan DEMO-001</span>
-          <span class="out" data-in=".43">app-01: libsample 2.4.1 → 2.4.3</span>
-          <span class="out" data-in=".455">about 1 minute offline, way back ready</span>
-          <span class="warn" data-in=".485">waiting for a person</span>
+          <span class="cmd" data-in=".02">engineer import --source wazuh</span>
+          <span class="out" data-in=".05">40 reports read, 17 duplicates removed</span>
+          <span class="out" data-in=".085">23 findings to check</span>
+          <span class="cmd" data-in=".115">engineer confirm --all</span>
+          <span class="out" data-in=".13">checked <b data-count="23 .13 .225">23</b> of 23</span>
+          <span class="out" data-in=".235">20 can wait</span>
+          <span class="warn" data-in=".248">3 need attention now</span>
+          <span class="cmd" data-in=".27">engineer plan DEMO-001</span>
+          <span class="out" data-in=".285">app-01: libsample 2.4.1 → 2.4.3</span>
+          <span class="out" data-in=".297">about 1 minute offline, way back ready</span>
+          <span class="warn" data-in=".31">waiting for a person</span>
           <span class="ok" data-in=".625" data-yes>approved, for this plan only</span>
           <span class="cmd" data-in=".66">engineer run DEMO-001</span>
-          <span class="out" data-in=".715">snapshot created</span>
-          <span class="out" data-in=".805">libsample 2.4.1 → 2.4.3</span>
-          <span class="cmd" data-in=".85">engineer verify DEMO-001</span>
-          <span class="ok" data-in=".88">fixed, checked with a new scan</span>
+          <span class="out" data-in=".69">snapshot created</span>
+          <span class="out" data-in=".78">libsample 2.4.1 → 2.4.3</span>
+          <span class="cmd" data-in=".825">engineer verify DEMO-001</span>
+          <span class="ok" data-in=".85">fixed, checked with a new scan</span>
         </div>
       </div>
-      <p class="film-tag" data-in=".675" data-out=".86" aria-hidden="true">app-01 <b data-out=".8">libsample 2.4.1</b><b class="is-new" data-in=".8">libsample 2.4.3</b></p>
-      <div class="film-phone" data-in=".5" data-out=".68" role="group" aria-label="Simulated call from the AI Security Engineer">
+      <p class="film-tag" data-in=".675" data-out=".838" aria-hidden="true">app-01 <b data-out=".775">libsample 2.4.1</b><b class="is-new" data-in=".775">libsample 2.4.3</b></p>
+      <div class="film-phone" data-in=".3125" data-out=".675" role="group" aria-label="Simulated call from the AI Security Engineer">
         <p class="film-note">Simulation</p>
         <div class="film-screen" data-screen="ring">
           <p class="film-who">AI Security Engineer</p>
           <p>is calling you</p>
-          <button type="button" class="film-answer" data-go=".59"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg><span>Answer</span></button>
+          <button type="button" class="film-answer" data-go><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg><span>Answer</span></button>
         </div>
         <div class="film-screen" data-screen="ask">
           <p class="film-who">AI Security Engineer</p>
-          <p>The customer portal on app-01 uses an outdated package and is open to the internet. The fix takes about 1 minute and can be undone.</p>
-          <p class="film-ask">Nothing has changed yet.</p>
-          <p class="film-voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
-          <div class="film-keys">
+          <p class="film-voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="film-time">0:00</span></p>
+          <div class="film-says">
+            <p data-in=".438">The customer portal on app-01 uses an outdated package.</p>
+            <p data-in=".473">It is open to the internet, so I would fix it first.</p>
+            <p data-in=".508">It takes about 1 minute, and I can undo it.</p>
+          </div>
+          <div class="film-keys" data-in=".538">
+            <p class="film-ask">Nothing changes until you decide.</p>
             <button type="button" class="btn btn-sm btn-primary" data-answer="yes">Approve</button>
             <button type="button" class="btn btn-sm btn-ghost" data-answer="no">Reject</button>
           </div>

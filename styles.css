@@ -474,7 +474,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .is-live #problem { height: 200vh; }
 .is-live #data { height: 280vh; }
 .is-live #process { height: 340vh; }
-.is-live #fixed { height: 660vh; }
+.is-live #fixed { height: 900vh; }
 .is-live > .section > .container { position: sticky; top: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 100vh; padding-top: 88px; padding-bottom: 48px; }
 .is-live > .section > .container > * { width: 100%; max-width: 470px; margin-left: 0; margin-right: 0; text-align: left; }
 .is-live > .product > .container > .hero-text { max-width: 510px; }
@@ -538,13 +538,27 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 @keyframes film-ring { from { box-shadow: 0 0 0 0 rgba(166, 227, 91, 0.45); } to { box-shadow: 0 0 0 30px rgba(166, 227, 91, 0); } }
 .film-phone.is-in[data-screen="ring"] { animation: film-shake 1.6s .5s linear infinite; }
 @keyframes film-shake { 0%, 32%, 100% { translate: 0; } 4%, 12%, 20%, 28% { translate: -3px; } 8%, 16%, 24% { translate: 3px; } }
-.film-voice { display: flex; align-items: center; justify-content: center; gap: 5px; height: 44px; margin: auto !important; }
-.film-voice i { width: 3px; height: 40px; border-radius: 2px; background: var(--accent); animation: film-voice 1.1s ease-in-out infinite alternate; }
+.film-voice { display: flex; align-items: center; justify-content: center; gap: 4px; height: 34px; margin: 6px 0 14px !important; }
+.film-voice i { width: 3px; height: 30px; border-radius: 2px; background: var(--accent); animation: film-voice 1.1s ease-in-out infinite alternate; }
 .film-voice i:nth-child(3n) { animation-duration: .7s; }
 .film-voice i:nth-child(3n + 1) { animation-duration: .9s; animation-delay: -.5s; }
 .film-voice i:nth-child(4n) { animation-delay: -.8s; }
+.film-time { min-width: 3em; margin-left: 8px; font-size: 0.85rem; font-variant-numeric: tabular-nums; text-align: left; }
+.is-said .film-voice i { animation-play-state: paused; transform: scaleY(0.12); animation-name: none; }
+/* What the engineer says comes one sentence after another */
+.film-says { display: grid; gap: 10px; text-wrap: balance; }
+.film-says > p, .film-keys { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease, visibility 0s .45s; }
+.film-says > .is-in, .film-keys.is-in { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.film-says > .is-in:last-child, .film-says > .is-in:not(:has(+ .is-in)) { color: var(--text); }
+.is-said .film-keys .btn-primary { animation: film-ring 1.6s ease-out infinite; }
+/* Rings around the lamp of the server that is waiting */
+.film-pulse { position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; transition: opacity .4s ease; }
+.film-pulse::before, .film-pulse::after { content: ""; position: absolute; width: 110px; height: 110px; margin: -55px; border: 1.5px solid #f0a070; border-radius: 50%; animation: film-wave 2.2s ease-out infinite; }
+.film-pulse::after { animation-delay: -1.1s; }
+@keyframes film-wave { from { opacity: 0.9; transform: scale(0.15); } to { opacity: 0; transform: scale(1); } }
 @keyframes film-voice { from { transform: scaleY(0.12); } to { transform: scaleY(0.85); } }
-.film-keys { display: grid; gap: 10px; }
+.film-keys { display: grid; gap: 10px; margin-top: auto; }
+.film-phone .film-keys .film-ask { margin: 0 0 4px; font-size: 0.88rem; }
 .film-keys .btn { justify-content: center; width: 100%; padding-block: 13px; transition: transform .2s; }
 .is-pressed .film-keys .btn-primary { transform: scale(0.95); background: var(--accent-strong); }
 .film-screen[data-screen="yes"], .film-screen[data-screen="no"] { justify-content: center; padding: 0 0 40px; }
@@ -864,19 +878,24 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   .is-live #fixed .section-head { margin-bottom: 14px; }
   .is-live .beats li { display: none; padding: 0; border: 0; }
   .is-live .beats .is-now { display: block; animation: film-line .3s ease; }
-  /* The call comes as a card in the place of the terminal */
   .film-term, .film-phone { top: 80px; right: 0; left: 0; width: calc(100% - 32px); max-width: 480px; margin: 0 auto; }
   .film-term, .film-term.is-in { transform: none; }
   .film .lines { height: 9.9em; }
-  .film:has(.film-phone.is-in) .film-term { opacity: 0; }
-  .film-phone { height: auto; padding: 14px 18px 18px; border-radius: 20px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7); transform: translateY(-24px); }
+  /* The call comes as a card at the bottom, near the thumb, in the place of the caption */
+  .is-live:has(.film-phone.is-in) #fixed .container > * { visibility: hidden; }
+  .film-phone { top: auto; bottom: 14px; bottom: max(100vh - 100svh + 14px, 40vh - 330px); height: auto; padding: 12px 18px 16px; border-radius: 20px; box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.7); transform: translateY(40px); }
   .film-phone.is-in { transform: none; }
   .film-screen { padding-top: 6px; }
   .film-answer { margin-top: 18px; }
-  .film-voice { display: none; }
+  .film-voice { height: 24px; margin: 0 0 6px !important; }
+  .film-voice i { height: 20px; }
+  /* One sentence at a time, so that the picture stays in view */
+  .film-says > p { grid-area: 1 / 1; }
+  .film-says > .is-in:has(+ .is-in) { opacity: 0; visibility: hidden; transform: translateY(-10px); }
   .film-answer svg { padding: 15px; }
   .film-phone .film-ask { margin-top: 6px; }
-  .film-keys { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+  .film-keys { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+  .film-phone .film-keys .film-ask { grid-column: 1 / -1; }
   .film-screen[data-screen="yes"], .film-screen[data-screen="no"] { padding: 14px 0 8px; }
   .film-screen[data-screen="yes"]::before { margin-bottom: 18px; }
   .is-live .scene { position: absolute; inset: 40px 0 auto; height: 60vh; margin: 0; }

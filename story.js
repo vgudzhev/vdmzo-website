@@ -45,7 +45,7 @@
     const chapters = [...story.querySelectorAll(':scope > section')].map((el) => ({
       el,
       box: el.querySelector(':scope > .container'),
-      stops: el.dataset.frames.split(' ').map(Number),
+      stops: el.dataset.frames.split(' ').map((stop) => stop.split('@').map(Number)), // frame, or frame@place
     }));
     const poster = story.querySelector('.scene img'); // frame 0 in high resolution
     const beats = [...story.querySelectorAll('.beats li, .steps-line .step')];
@@ -221,7 +221,7 @@
         c.start = c.el.offsetTop; // from the top of the story, so that changes above it do not matter
         c.end = c.start + c.el.offsetHeight - height;
         const from = i && c !== ending ? c.start - height * 0.45 : c.start;
-        c.stops.forEach((frame, n) => points.push([from + ((c.end - from) * n) / Math.max(1, c.stops.length - 1), frame]));
+        c.stops.forEach(([frame, place], n) => points.push([from + (c.end - from) * (place ?? n / Math.max(1, c.stops.length - 1)), frame]));
       });
     };
     const frameAt = (y) => {
@@ -233,6 +233,9 @@
       return f0 + ((f1 - f0) * (y - y0)) / (y1 - y0);
     };
 
+    // Where the last part stands, from 0 to 1. It follows the scroll; the film below may keep it back
+    let head = 0;
+    const partAt = (y) => (y - ending.start) / (ending.end - ending.start);
     const film = story.querySelector('.film') && windows(story.querySelector('.film'));
 
     const texts = (y) => {
@@ -242,13 +245,12 @@
         c.box.style.opacity = Math.min(enter, leave).toFixed(3);
       });
       hint.style.opacity = 1 - clamp(y / (height * 0.2));
-      const part = (y - ending.start) / (ending.end - ending.start);
-      const now = Math.min(beats.length - 1, Math.floor(clamp(part) * beats.length));
+      const now = beats.reduce((last, el, i) => (clamp(head) >= Number(el.dataset.from || i / beats.length) ? i : last), 0);
       beats.forEach((el, i) => {
         el.classList.toggle('is-now', i === now);
         el.classList.toggle('is-done', i < now);
       });
-      if (film) film(part);
+      if (film) film.show();
     };
 
     // The windows over the last part of the shot: a terminal, a call and the question for approval.
@@ -267,12 +269,57 @@
       const terminal = box.querySelector('.film-term');
       const tag = box.querySelector('.film-tag');
       const link = box.querySelector('.film-link');
+      const pulse = box.querySelector('.film-pulse');
       const count = box.querySelector('[data-count]');
       const [all, from, to] = count.dataset.count.split(' ').map(Number);
       const timed = [...box.querySelectorAll('[data-in], [data-out]')].map((el) => [el, Number(el.dataset.in || -1), Number(el.dataset.out || 9)]);
-      const ASK = 0.565; // the call is answered
+      const RING = 0.3125; // the phone rings
+      const ASK = 0.425; // the call is answered
+      const HOLD = 0.6; // the film waits here for the visitor
       const YES = 0.625; // the fix is approved
+      const REST_MS = 1200; // a scroll that began before the wait was this old does not end it
       let answer = ''; // what the visitor pressed
+      let picked; // the visitor has answered the call
+
+      // A quick swipe must not jump over the call, so the film never runs faster than this (parts per second)
+      const pace = () => {
+        if (head < RING) return 0.4;
+        if (head < ASK) return picked ? 0.2 : 0.07;
+        if (head < HOLD) return 0.055;
+        return head < 0.66 ? 0.05 : 0.075;
+      };
+      // Each new touch, key or turn of the wheel; what a swipe still rolls afterwards is not a new one
+      let seen = 0; // where the scroll was in the last frame
+      let push = { at: 0, part: 0 };
+      let wheel = 0;
+      const pushed = (e) => {
+        if (e.type === 'wheel') {
+          const pause = e.timeStamp - wheel;
+          wheel = e.timeStamp;
+          if (pause < 220) return;
+        }
+        push = { at: performance.now(), part: seen }; // the wheel has already moved the page by now
+      };
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((kind) => window.addEventListener(kind, pushed, { passive: true }));
+      let waiting = 0; // since when
+      let free; // the visitor has decided, or scrolled on
+      const follow = (part, dt) => {
+        if (part <= head || part > 1.02 || (head <= 0 && part > 0.9)) head = part; // back, or past it all
+        else head = Math.min(head <= HOLD && !free ? Math.min(part, HOLD) : part, Math.max(head, 0) + (pace() * dt) / 1000);
+        if (head < ASK) {
+          free = false;
+          if (head < RING) picked = false;
+        }
+        if (head !== HOLD || free) waiting = 0;
+        else if (!waiting) waiting = performance.now();
+        else {
+          const now = performance.now();
+          const again = push.at > waiting + REST_MS && part > push.part + 0.004;
+          free = part > HOLD && (again || now > waiting + 6000);
+        }
+        seen = part;
+        return waiting && !free ? false : head !== part; // is there more to play without a scroll
+      };
 
       // "1 .635 .485 6 .71 .479": in frame 1 of this shot the thing is at 63.5% of the width and 48.5% of the height
       const places = (text) => (text.match(/\S+ \S+ \S+/g) || []).map((one) => one.split(' ').map(Number));
@@ -293,17 +340,21 @@
           canvas.offsetTop + canvas.clientHeight / 2 + (y - 0.5) * high,
         ];
       };
-      // A line from the machine to the window that is speaking
+      // A line to the window that is speaking: from the machine to the terminal, from the marked server to the phone
       const connect = () => {
-        const [x, y] = find(lamp);
-        const to = phone.classList.contains('is-in') && phone.offsetLeft + phone.offsetWidth < x ? phone : terminal;
+        const calling = phone.classList.contains('is-in');
+        const [x, y] = find(calling ? server : lamp);
+        const to = calling ? phone : terminal;
+        const { offsetLeft: left, offsetTop: top, offsetWidth: wide, offsetHeight: high } = to;
+        const edge = calling && canvas.offsetLeft > 0 ? top - high / 2 : top; // beside the text the phone is centred with a transform
         let path = '';
-        if (to === phone) path = `M${x} ${y}H${to.offsetLeft + to.offsetWidth}`;
-        else {
-          const edge = to.offsetTop + to.offsetHeight;
-          const at = Math.max(to.offsetLeft + 24, Math.min(to.offsetLeft + to.offsetWidth - 24, x));
-          if (y > edge + 8) path = at === x ? `M${x} ${y}V${edge}` : `M${x} ${y}H${at}V${edge}`;
-        }
+        const at = Math.max(left + 24, Math.min(left + wide - 24, x));
+        const turn = at === x ? '' : `H${at}`;
+        if (calling && x > left + wide + 8) {
+          const level = Math.max(edge + 50, Math.min(edge + high - 50, y));
+          path = `M${x} ${y}${level === y ? '' : `V${level}`}H${left + wide}`;
+        } else if (y > edge + high + 8) path = `M${x} ${y}${turn}V${edge + high}`;
+        else if (y < edge - 8) path = `M${x} ${y}${turn}V${edge}`;
         link.style.visibility = path ? '' : 'hidden';
         if (!path) return;
         link.firstElementChild.setAttribute('d', path);
@@ -333,50 +384,86 @@
       box.addEventListener('click', (e) => {
         const button = e.target.closest('button');
         if (!button) return;
-        if (button.dataset.go) play(Number(button.dataset.go), 500);
+        if ('go' in button.dataset) {
+          picked = true;
+          if (partAt(scrolled()) < HOLD) play(HOLD + 0.001, 6000);
+          wake();
+        }
         if (!button.dataset.answer) return;
         answer = button.dataset.answer;
+        if (answer === 'yes') {
+          free = true;
+          waiting = 0;
+          if (partAt(scrolled()) < 0.965) play(0.965, 11000);
+        }
         wake();
-        if (answer === 'yes') play(0.965, 9000);
         // The pressed button is gone, so the keyboard continues from the captions
         const head = ending.el.querySelector('h2');
         head.tabIndex = -1;
         head.focus({ preventScroll: true });
       });
 
-      return (part) => {
+      // How long the call has lasted
+      const clock = box.querySelector('.film-time');
+      let since;
+      window.setInterval(() => {
+        if (since === undefined) return;
+        const seconds = Math.floor((performance.now() - since) / 1000);
+        clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+      }, 250);
+
+      const show = () => {
+        const part = head;
         if (part < ASK || part >= YES) answer = '';
         timed.forEach(([el, start, end]) => el.classList.toggle('is-in', (part >= start || (answer === 'yes' && 'yes' in el.dataset)) && part < end));
         let screen = 'ring';
         if (part >= ASK) screen = answer || (part < YES ? 'ask' : 'yes');
         if (phone.dataset.screen !== screen) phone.dataset.screen = screen;
+        const talking = screen === 'ask' && phone.classList.contains('is-in');
+        if (!talking) since = undefined;
+        else if (since === undefined) {
+          since = performance.now();
+          clock.textContent = '0:00';
+        }
+        phone.classList.toggle('is-said', part >= 0.538); // the engineer has finished and waits
         phone.classList.toggle('is-pressed', part > YES - 0.012);
         const done = String(Math.round(all * clamp((part - from) / (to - from))));
         if (count.textContent !== done) count.textContent = done;
         if (link.classList.contains('is-in')) connect();
+        if (pulse.classList.contains('is-in')) {
+          const [x, y] = find(server);
+          pulse.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        }
         if (tag.classList.contains('is-in')) {
           const [x, y] = find(server);
           const room = box.clientWidth - tag.offsetLeft - tag.offsetWidth - 12; // it stays on the screen
           tag.style.transform = `translate(${Math.min(x, room).toFixed(1)}px, ${y.toFixed(1)}px)`;
         }
       };
+      return { follow, show };
     }
 
     let last = 0;
     let running = false;
     const tick = (time) => {
       const y = scrolled();
-      // Rest on whole frames: they are sharp, a mix of two is not
-      const target = Math.min(LAST, Math.round(frameAt(y) / step) * step);
       // The time of a frame can be older than the scroll that asked for it: never step backwards
-      const dt = last ? Math.max(0, Math.min(60, time - last)) : 16;
+      const gone = last ? Math.max(0, time - last) : 16;
+      const dt = Math.min(60, gone);
       last = time;
+      const part = partAt(y);
+      let more = false;
+      if (film) more = film.follow(part, Math.min(250, gone));
+      else head = part;
+      // Rest on whole frames: they are sharp, a mix of two is not
+      const place = head !== part && part >= 0 ? ending.start + head * (ending.end - ending.start) : y;
+      const target = Math.min(LAST, Math.round(frameAt(place) / step) * step);
       current += (target - current) * (1 - Math.exp(-dt / EASE_MS));
       if (Math.abs(target - current) < 0.02) current = target;
       prepare();
       draw();
       texts(y);
-      if (current === target) running = false;
+      if (current === target && !more) running = false;
       else window.requestAnimationFrame(tick);
     };
     function wake() {
@@ -387,6 +474,7 @@
     }
 
     measure();
+    head = partAt(scrolled());
     current = Math.min(LAST, Math.round(frameAt(scrolled()) / step) * step);
     wake();
     if (poster && !poster.complete) poster.addEventListener('load', wake);
