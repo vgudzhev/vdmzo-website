@@ -1,4 +1,4 @@
-// Security page: the nine stages, the architecture, the investigation simulation and the workspace.
+// Security page: the investigation simulation in the terminal.
 // All texts are in the HTML. Nothing here runs a command, calls a server or stores anything.
 (() => {
   const MESSAGES = {
@@ -28,104 +28,8 @@
     },
   };
   const t = MESSAGES[document.documentElement.lang] || MESSAGES.en;
-  const wide = window.matchMedia('(min-width: 901px)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // A list where one part is open at a time. On narrow screens the open part can be closed too
-  const openOne = (list, first) => {
-    if (!list) return;
-    const items = [...list.children];
-    const buttons = items.map((item) => item.querySelector('button'));
-    const panels = buttons.map((button) => document.getElementById(button.getAttribute('aria-controls')));
-    const show = (at) => items.forEach((item, i) => {
-      buttons[i].setAttribute('aria-expanded', String(i === at));
-      panels[i].hidden = i !== at;
-      item.classList.toggle('is-open', i === at);
-      item.classList.toggle('is-past', i < at);
-    });
-    const go = (at) => {
-      show(at);
-      // Closing the part above moves the page, so keep the pressed button in view
-      if (!wide.matches) buttons[at].scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    };
-    buttons.forEach((button, i) => {
-      button.addEventListener('click', () => {
-        if (button.getAttribute('aria-expanded') === 'true' && !wide.matches) show(-1);
-        else go(i);
-      });
-      button.addEventListener('keydown', (e) => {
-        const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
-        if (to === undefined || !buttons[to]) return;
-        e.preventDefault();
-        buttons[to].focus();
-        if (wide.matches) show(to);
-      });
-      const next = panels[i].querySelector('.pipe-next');
-      if (!next) return;
-      next.hidden = false;
-      next.addEventListener('click', () => {
-        go(i + 1);
-        buttons[i + 1].focus({ preventScroll: wide.matches });
-      });
-    });
-    // A closed list on a narrow screen would leave the wide layout empty
-    wide.addEventListener('change', () => {
-      if (wide.matches && !items.some((item) => item.classList.contains('is-open'))) show(0);
-    });
-    list.classList.add('is-ready');
-    show(first);
-  };
-  openOne(document.getElementById('pipe'), 0);
-  openOne(document.getElementById('desk'), 0);
-
-  // The architecture: the diagram is built up part by part as the text beside it goes by
-  const build = document.getElementById('build');
-  if (build) {
-    const parts = [...build.querySelectorAll('.map-text > .layer')];
-    const bays = [...document.getElementById('bays').children];
-    const names = build.querySelectorAll('[data-model]');
-    const use = (bay) => {
-      if (bay.getAttribute('aria-pressed') === 'true') return;
-      bays.forEach((other) => other.setAttribute('aria-pressed', String(other === bay)));
-      names.forEach((name) => { name.textContent = bay.dataset.name; });
-      build.classList.remove('is-swapped');
-      void build.offsetWidth; // start the short pulse again
-      build.classList.add('is-swapped');
-    };
-    bays.forEach((bay) => bay.addEventListener('click', () => use(bay)));
-    document.getElementById('bays-hint').hidden = false;
-
-    // Beside each other only where both fit; otherwise the parts stand one under another
-    const pinned = window.matchMedia('(min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
-    let waiting = false;
-    const place = () => {
-      waiting = false;
-      const { innerHeight } = window;
-      // 0 when the text enters from below, 1 when it stands in the middle
-      parts.forEach((part, i) => {
-        const { top, height } = part.getBoundingClientRect();
-        const middle = top + height / 2;
-        const come = Math.max(0, Math.min(1, (innerHeight * 1.15 - middle) / (innerHeight * 0.6)));
-        build.style.setProperty(`--part-${i + 1}`, come.toFixed(3));
-        part.classList.toggle('is-here', Math.abs(middle - innerHeight / 2) < height / 2 + 40);
-      });
-    };
-    const ask = () => {
-      if (!pinned.matches || waiting) return;
-      waiting = true;
-      window.requestAnimationFrame(place);
-    };
-    const start = () => {
-      build.classList.toggle('is-live', pinned.matches);
-      ask();
-    };
-    pinned.addEventListener('change', start);
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    start();
-  }
-
-  // The simulation
   const term = document.getElementById('term');
   if (!term) return;
   const log = term.querySelector('.term-log');

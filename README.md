@@ -16,13 +16,13 @@ bg/                        the same five pages in Bulgarian
 404.html                   not-found page, both languages
 styles.css          all styling, shared; brand tokens are at the top in :root
 story.js            the picture that follows the scroll, security page only
-security.js         stages, simulation and workspace, security page only
+security.js         the simulation in the terminal, English security page only
 script.js           nav, scroll reveal, form and its messages in both languages, shared
 sitemap.xml         all pages with their language alternates
 robots.txt
 assets/             favicon, pictures and social share images (one per language)
 assets/story/       frames for story.js: l full picture, s narrower crop for phones;
-                    about and built are extra shots, used on the English page only
+                    about, alarm and work are extra shots, used on the English page only
 assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
 
@@ -34,7 +34,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=9` and `script.js?v=9` (and `story.js?v=9`, `security.js?v=9` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=10` and `script.js?v=10` (and `story.js?v=10`, `security.js?v=10` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -105,27 +105,23 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 
 `/ai-security/` describes a product in development and says so in the hero. Keep that until it changes. Do not claim guaranteed detection, complete protection, automatic compliance, certifications or customer results. Fixes always need a person's approval, and the product works with existing security tools instead of replacing them. "Private by design" means it runs on the customer's hardware and keeps infrastructure information there by default, not that nothing can ever leave. The two server pictures (`server-room`, `local-ai`) are our own 3D renders and are labelled as illustrations.
 
-"Connect the dots" on this page is a demonstration with an invented company, and the page says so. It moves only when the visitor clicks, and nothing is "fixed" until they approve. The names and options are in the HTML, the step messages in `MESSAGES` in `script.js`. Without JavaScript the page shows four short capability blocks instead.
+"Connect the dots" on the Bulgarian page is a demonstration with an invented company, and the page says so. It moves only when the visitor clicks, and nothing is "fixed" until they approve. The names and options are in the HTML, the step messages in `MESSAGES` in `script.js`. Without JavaScript the page shows four short capability blocks instead.
 
-On the English page the story starts with who we are, then goes to the problem. `data-shots` on a story lists its frames in order, so a shot can be put between others without renaming files: `0 about/1-24 1-116` is the first frame, the 24 calm frames of "about us", then the rest. The Bulgarian page has no `data-shots` and runs through 0-116.
+The first sections share one picture that follows the scroll, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through, evenly spaced. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. Only decoded frames are drawn, and the last one stays until the next is ready, so the picture never goes dark. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
 
-The first sections share one picture that follows the scroll: 117 frames of one camera shot, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through; the five captions at the end have one stop each, so the lights turn green on "You approve the fix". The order is: a calm server room, findings light up, the machine comes together and goes into its shelf, it connects to the findings, most turn out harmless, three are fixed, the room is calm again. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. The texts are ordinary HTML. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
+The Bulgarian page runs through the 117 frames of the first version. Its five steps have one stop each, so the lights turn green on the approval.
 
-After the story come the interactive parts, all run by `security.js`. They are on the English page only for now: the Bulgarian page keeps its five numbered steps and the "connect the dots" demonstration. A finished Bulgarian translation of the new parts is in the git history, in the commit before this note was added.
+The English page is the film, the simulation (`#demo`) and the form, nothing else. Keep it that way: the picture is the point of the page. `data-shots` lists its 181 frames in order, so a shot can be put between others without renaming files:
 
+- `0 about/1-24`: the first frame and a calm shot for "about us".
+- `alarm/1-24`: a warm light runs along the racks and the findings light up behind it.
+- `25-84`: the machine comes together and goes into its shelf (shared with the Bulgarian page).
+- `work/1-72`: lines join the findings, a sheet of light checks the racks and most findings go out, one server comes out and its marked part is replaced, a green light runs through the room, the machine rests in its shelf.
 
-- **Nine stages** (`#process`): one stage open at a time, in a row on wide screens and from top to bottom on narrow ones. "Approve" is marked as the visitor's decision.
-- **Simulation** (`#demo`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer. Do not add real vulnerabilities, addresses, companies or commands that look ready to copy.
-- **Workspace** (`#workspace`): a product concept, labelled as one.
-- **Integrations** (`#integrations`): all six are marked as planned. Change a label only when that integration really works, and do not suggest partnerships.
-- **What stays inside** (`#private`): the intended design.
+During `work` there are windows over the picture (`.film` in the HTML): a terminal, a call, the question for approval and a label on the server. `data-in` and `data-out` say when each line or window shows, from 0 to 1 of the last part. `data-lamp` and `data-server` say where the machine and the server are in the frames; if the shot is rendered again, these change too. The server moves only after the approval. Answer, Approve and Reject can be pressed: Approve plays the rest of the shot, Reject says that nothing changes. The captions beside the picture say the same as the windows, so nothing is lost without them.
 
-After these parts the page turns to how the product is built:
+- **Simulation** (`#demo`, `security.js`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer.
 
-- **Second shot** (`#built`): the machine leaves its shelf and opens into two layers. The labels on the picture are the `.story-mark` elements; their `data-x` and `data-y` are places on the last frame.
-- **Architecture** (`#architecture`): the platform is a solid frame that stays, the AI engine is a module plugged into it. On wide screens the diagram is built up while the text beside it scrolls. On narrow ones its parts stand between the texts, joined by one line that is the platform.
-- **Where it can run** (`#deployment`): examples of sizes, not supported or certified hardware.
+Everything in the film and the simulation is invented and marked as a simulation. Do not add real vulnerabilities, addresses, companies or commands that look ready to copy. The numbers match: 40 reports, 23 findings, 3 need attention now, 20 can wait. The call is an example of how approval could be asked for; change it if the product asks in another way.
 
-Keep these true: the engine recommends, a person approves, the platform executes. GPT-OSS, Qwen, Wazuh, Greenbone, logs and APIs are planned examples until they really work with the product. Do not write that every model fits, that every deployment is offline, or that all data always stays local: the wording is "designed for local-first deployment".
-
-The invented numbers match across the page: 23 findings, of which 1 now, 4 this week and 18 can wait. Without JavaScript all stages, steps and findings are open and readable.
+Earlier sections of the English page (nine stages, "connect the dots", workspace, integrations, "what stays inside", the two-layer architecture, where it can run) are in the git history, in commit `a3337eb`. A Bulgarian translation of most of them is in `108904d`.

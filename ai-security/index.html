@@ -27,7 +27,7 @@
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../styles.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@
       </button>
       <nav id="nav-menu" class="nav-menu" aria-label="Primary">
         <a href="#data">Your data</a>
-        <a href="#process">How it works</a>
+        <a href="#fixed">How it works</a>
         <a href="#demo">What it does</a>
         <a href="../train-own-llm/">Train your model</a>
         <a href="../rent-dgx/">Rent a DGX</a>
@@ -52,10 +52,11 @@
 
   <main id="main">
     <!-- The first five parts share one picture that moves with the scroll: see story.js.
-         data-shots lists the frames in order (24 calm ones from assets/story/about come after the first),
+         data-shots lists the frames in order: the first one, the calm shot from assets/story/about, the alarm,
+         the machine that is put together, and the work from assets/story/work.
          data-frames says which of them each part runs through, evenly spaced.
          Without the script they are ordinary sections. -->
-    <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 1-116" data-hint="Scroll">
+    <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 alarm/1-24 25-84 work/1-72" data-hint="Scroll">
     <!-- Hero -->
     <section class="hero hero-scene" data-frames="0">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -90,7 +91,7 @@
     </section>
 
     <!-- The problem -->
-    <section class="section section-alt" id="problem" data-frames="29 48">
+    <section class="section section-alt" id="problem" data-frames="25 52">
       <div class="container split">
         <h2 class="reveal">Your security tools find problems. <mark>Who takes care</mark> of them?</h2>
         <div class="split-text reveal">
@@ -102,7 +103,7 @@
     </section>
 
     <!-- Where the data stays -->
-    <section class="section" id="data" data-frames="52 107">
+    <section class="section" id="data" data-frames="54 107">
       <div class="container split split-picture">
         <div class="split-text reveal">
           <h2>Your infrastructure. Your data. <mark>Your AI</mark>.</h2>
@@ -118,208 +119,78 @@
     </section>
 
     <!-- From finding to fixed: one caption for each part of the shot -->
-    <section class="section section-alt" id="fixed" data-frames="109 114 119 124 129 140">
+    <section class="section section-alt" id="fixed" data-frames="109 115 120 126 132 135 137 138 141 149 156 168 180">
       <div class="container">
         <h2 class="section-head reveal">From finding to <mark>fixed</mark>.</h2>
         <ol class="beats">
           <li>Your tools report what they find.</li>
           <li>The engineer checks what is real.</li>
           <li>Only a few need attention now.</li>
-          <li>You approve the fix.</li>
+          <li>It asks you before anything changes.</li>
+          <li>The approved fix is carried out.</li>
           <li>The result is checked again.</li>
         </ol>
       </div>
     </section>
-    </div>
 
-    <!-- The nine stages. security.js opens one at a time; without it all are open -->
-    <section class="section section-alt" id="process">
-      <div class="container">
-        <h2 class="section-head reveal">Nine stages, <mark>one decision</mark>.</h2>
-        <p class="section-lead reveal">This is the work behind every finding. The decision to change something is always yours. Choose a stage to look inside.</p>
-        <ol class="pipe" id="pipe">
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-1"><span class="pipe-num">1</span><span class="pipe-name">Discover</span></button></h3>
-            <div class="pipe-panel" id="stage-1">
-              <dl>
-                <div><dt>What goes in</dt><dd>Findings from the security tools you already use.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Imports them, removes the duplicates and puts them in one list.</dd></div>
-                <div><dt>What comes out</dt><dd>One list of findings, each with its source.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer import --source wazuh</span>
-                  <span class="out">40 reports read</span>
-                  <span class="out">17 duplicates removed</span>
-                  <span class="ok">23 findings in the list</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Understand</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-2"><span class="pipe-num">2</span><span class="pipe-name">Understand</span></button></h3>
-            <div class="pipe-panel" id="stage-2">
-              <dl>
-                <div><dt>What goes in</dt><dd>Your servers, devices and software, and how they connect.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Links each finding to a real machine, its role and what depends on it.</dd></div>
-                <div><dt>What comes out</dt><dd>A picture of your infrastructure around each finding.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer context app-01</span>
-                  <span class="out kv"><b>role</b> <span>customer portal</span></span>
-                  <span class="out kv"><b>internet</b> <span>reachable</span></span>
-                  <span class="out kv"><b>connected to</b> <span>db-01 (orders)</span></span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Investigate</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-3"><span class="pipe-num">3</span><span class="pipe-name">Investigate</span></button></h3>
-            <div class="pipe-panel" id="stage-3">
-              <dl>
-                <div><dt>What goes in</dt><dd>The finding and everything known about the machine.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Looks for evidence: is it true, is the weak part in use, who can reach it.</dd></div>
-                <div><dt>What comes out</dt><dd>Confirmed or a false alarm, with the evidence.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer confirm DEMO-001</span>
-                  <span class="out kv"><b>installed</b> <span>libsample 2.4.1</span></span>
-                  <span class="out kv"><b>used by</b> <span>portal-web, running</span></span>
-                  <span class="ok">confirmed, not a false alarm</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Prioritize</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-4"><span class="pipe-num">4</span><span class="pipe-name">Prioritize</span></button></h3>
-            <div class="pipe-panel" id="stage-4">
-              <dl>
-                <div><dt>What goes in</dt><dd>The confirmed findings and their evidence.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Compares how likely each problem is and what it could affect.</dd></div>
-                <div><dt>What comes out</dt><dd>A short list: now, this week, can wait.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer rank</span>
-                  <span class="warn kv"><b>now</b> <span>1</span></span>
-                  <span class="out kv"><b>this week</b> <span>4</span></span>
-                  <span class="out kv"><b>can wait</b> <span>18</span></span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Plan</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-5"><span class="pipe-num">5</span><span class="pipe-name">Plan</span></button></h3>
-            <div class="pipe-panel" id="stage-5">
-              <dl>
-                <div><dt>What goes in</dt><dd>The problem to fix and your working hours.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Writes the steps, the expected downtime and the way back.</dd></div>
-                <div><dt>What comes out</dt><dd>A plan that a person can read and judge.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer plan DEMO-001</span>
-                  <span class="out kv kn"><b>1</b> <span>snapshot of app-01</span></span>
-                  <span class="out kv kn"><b>2</b> <span>update libsample to 2.4.3</span></span>
-                  <span class="out kv kn"><b>3</b> <span>restart portal-web</span></span>
-                  <span class="out kv"><b>way back</b> <span>the snapshot</span></span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Approve</button>
-              </div>
-            </div>
-          </li>
-          <li class="is-gate">
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-6"><span class="pipe-num">6</span><span class="pipe-name">Approve<small>your decision</small></span></button></h3>
-            <div class="pipe-panel" id="stage-6">
-              <dl>
-                <div><dt>What goes in</dt><dd>The plan, the risk and the evidence.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Stops and waits. A person approves the plan, changes it or rejects it.</dd></div>
-                <div><dt>What comes out</dt><dd>A recorded decision: who, when and for what.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="warn">waiting for a person</span>
-                  <span class="out">nothing has changed on app-01</span>
-                  <span class="ok">approved by the IT manager, for this plan only</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Execute</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-7"><span class="pipe-num">7</span><span class="pipe-name">Execute</span></button></h3>
-            <div class="pipe-panel" id="stage-7">
-              <dl>
-                <div><dt>What goes in</dt><dd>The approved plan and nothing beyond it.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Carries out the steps in order and stops if something is not as expected.</dd></div>
-                <div><dt>What comes out</dt><dd>A record of every change.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer run DEMO-001</span>
-                  <span class="out">snapshot created</span>
-                  <span class="out">libsample 2.4.1 → 2.4.3</span>
-                  <span class="out">portal-web restarted</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Verify</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-8"><span class="pipe-num">8</span><span class="pipe-name">Verify</span></button></h3>
-            <div class="pipe-panel" id="stage-8">
-              <dl>
-                <div><dt>What goes in</dt><dd>The changed system and a new scan.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Checks, separately from the change, that the problem is gone and the service works.</dd></div>
-                <div><dt>What comes out</dt><dd>Confirmed as fixed, or opened again.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer verify DEMO-001</span>
-                  <span class="out kv"><b>version</b> <span>2.4.3</span></span>
-                  <span class="out kv"><b>portal-web</b> <span>answering</span></span>
-                  <span class="ok">new scan: not found any more</span>
-                </div>
-                <button type="button" class="pipe-next" hidden>Next stage: Learn</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <h3 class="pipe-tab"><button type="button" aria-expanded="true" aria-controls="stage-9"><span class="pipe-num">9</span><span class="pipe-name">Learn</span></button></h3>
-            <div class="pipe-panel" id="stage-9">
-              <dl>
-                <div><dt>What goes in</dt><dd>The finding, the decision and the result.</dd></div>
-                <div><dt>What the engineer does</dt><dd>Records what was confirmed and what worked in your environment.</dd></div>
-                <div><dt>What comes out</dt><dd>Knowledge for the next finding, kept on your hardware.</dd></div>
-              </dl>
-              <div class="pipe-side">
-                <p class="pipe-label">Example activity</p>
-                <div class="lines">
-                  <span class="cmd">engineer record DEMO-001</span>
-                  <span class="out">history saved</span>
-                  <span class="ok">learned: portal-web restarts in 1 minute</span>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <p class="fine">Example with invented data. The product is in development.</p>
+    <!-- Windows over the picture during the last part: a terminal, a call and the question for approval.
+         story.js shows them. data-in and data-out say when, from 0 (the part starts) to 1 (it ends);
+         data-lamp and data-server say where the machine and the marked server are in the frames of assets/story/work.
+         The captions above say the same, so without the script nothing is missing. All of it is invented -->
+    <div class="film" data-first="108" data-lamp="1 .635 .485 3 .666 .481 5 .699 .479 8 .72 .481 26 .711 .476 28 .708 .436 29 .703 .391 30 .695 .329 31 .683 .254 32 .667 .172" data-server="32 .524 .7 33 .499 .666 34 .48 .64 36 .471 .628 47 .465 .625 48 .486 .634 49 .538 .658 50 .607 .696 52 .731 .787" hidden>
+      <svg class="film-link" data-in=".03" data-out=".66" aria-hidden="true"><path/><circle r="4"/></svg>
+      <div class="film-term" data-in=".015" data-out=".97" aria-hidden="true">
+        <p class="film-bar">AI Security Engineer <span class="stamp">Simulation</span></p>
+        <div class="lines">
+          <span class="cmd" data-in=".03">engineer import --source wazuh</span>
+          <span class="out" data-in=".07">40 reports read, 17 duplicates removed</span>
+          <span class="out" data-in=".12">23 findings to check</span>
+          <span class="cmd" data-in=".17">engineer confirm --all</span>
+          <span class="out" data-in=".19">checked <b data-count="23 .19 .325">23</b> of 23</span>
+          <span class="out" data-in=".34">20 can wait</span>
+          <span class="warn" data-in=".355">3 need attention now</span>
+          <span class="cmd" data-in=".40">engineer plan DEMO-001</span>
+          <span class="out" data-in=".43">app-01: libsample 2.4.1 → 2.4.3</span>
+          <span class="out" data-in=".455">about 1 minute offline, way back ready</span>
+          <span class="warn" data-in=".485">waiting for a person</span>
+          <span class="ok" data-in=".625" data-yes>approved, for this plan only</span>
+          <span class="cmd" data-in=".66">engineer run DEMO-001</span>
+          <span class="out" data-in=".715">snapshot created</span>
+          <span class="out" data-in=".805">libsample 2.4.1 → 2.4.3</span>
+          <span class="cmd" data-in=".85">engineer verify DEMO-001</span>
+          <span class="ok" data-in=".88">fixed, checked with a new scan</span>
+        </div>
       </div>
-    </section>
+      <p class="film-tag" data-in=".675" data-out=".86" aria-hidden="true">app-01 <b data-out=".8">libsample 2.4.1</b><b class="is-new" data-in=".8">libsample 2.4.3</b></p>
+      <div class="film-phone" data-in=".5" data-out=".68" role="group" aria-label="Simulated call from the AI Security Engineer">
+        <p class="film-note">Simulation</p>
+        <div class="film-screen" data-screen="ring">
+          <p class="film-who">AI Security Engineer</p>
+          <p>is calling you</p>
+          <button type="button" class="film-answer" data-go=".59"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg><span>Answer</span></button>
+        </div>
+        <div class="film-screen" data-screen="ask">
+          <p class="film-who">AI Security Engineer</p>
+          <p>The customer portal on app-01 uses an outdated package and is open to the internet. The fix takes about 1 minute and can be undone.</p>
+          <p class="film-ask">Nothing has changed yet.</p>
+          <p class="film-voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+          <div class="film-keys">
+            <button type="button" class="btn btn-sm btn-primary" data-answer="yes">Approve</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-answer="no">Reject</button>
+          </div>
+        </div>
+        <div class="film-screen" data-screen="yes" role="status">
+          <p class="film-who">Approved</p>
+          <p>For this plan only. The engineer starts now.</p>
+        </div>
+        <div class="film-screen" data-screen="no" role="status">
+          <p class="film-who">Rejected</p>
+          <p>Nothing changes on app-01 and the finding stays open.</p>
+          <p class="film-ask">Scroll on to see what happens when you approve.</p>
+        </div>
+      </div>
+    </div>
+    </div>
 
     <!-- Simulation of one investigation. All of it is text in this page: security.js only shows it step by step -->
     <section class="section" id="demo">
@@ -451,362 +322,6 @@
       </div>
     </section>
 
-    <!-- Many findings, one path -->
-    <section class="section section-alt" id="what">
-      <div class="container">
-        <h2 class="section-head reveal">An engineer that <mark>connects the dots</mark>.</h2>
-        <p class="section-lead reveal">Each dot is a finding from your security tools. On its own, none of them looks urgent.</p>
-        <!-- Demonstration: script.js runs it, the texts of its steps are in MESSAGES there -->
-        <div class="dots" id="dots" hidden>
-          <div class="dots-bar">
-            <p class="dots-say" role="status"></p>
-            <button type="button" class="btn btn-primary dots-next"></button>
-          </div>
-          <div class="dots-map" aria-hidden="true">
-            <svg><line pathLength="1"/><line pathLength="1"/><line pathLength="1"/></svg>
-            <div class="node-dot"><i></i><span>The internet</span></div>
-            <div class="node-dot"><i></i><span>Remote access box<small>update missing</small></span></div>
-            <div class="node-dot"><i></i><span>Office computer<small>same admin password</small></span></div>
-            <div class="node-dot"><i></i><span>File server<small>contracts and backups</small></span></div>
-          </div>
-          <div class="cuts" role="group" aria-label="Where to cut the path" hidden>
-            <button type="button" class="cut" aria-pressed="false" data-done="The way in from the internet is closed.">Update the remote access box<small>Remote work stops for about 15 minutes, after hours.</small></button>
-            <button type="button" class="cut" aria-pressed="false" data-done="The remote access box no longer opens the office computer.">Give each computer its own admin password<small>Nobody has to change how they work.</small></button>
-            <button type="button" class="cut" aria-pressed="false" data-done="The office computer no longer reaches the file server.">Limit who can open the file server<small>14 people need new access rights.</small></button>
-          </div>
-          <p class="dots-fine">Example with an invented company. The product is in development.</p>
-        </div>
-        <noscript>
-          <div class="features pairs">
-            <div class="feature">
-              <div class="card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
-              </div>
-              <h3>Understand</h3>
-              <p>Your servers, devices, software and infrastructure.</p>
-            </div>
-            <div class="feature">
-              <div class="card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>
-              </div>
-              <h3>Investigate</h3>
-              <p>Which findings matter, why they matter and what could be affected.</p>
-            </div>
-            <div class="feature">
-              <div class="card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>
-              </div>
-              <h3>Recommend</h3>
-              <p>Practical fixes and controlled remediation plans.</p>
-            </div>
-            <div class="feature">
-              <div class="card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>
-              </div>
-              <h3>Verify</h3>
-              <p>Check that the problem has actually been fixed.</p>
-            </div>
-          </div>
-        </noscript>
-        <p class="section-note reveal">It works with the security tools you already have. It does not replace them.</p>
-      </div>
-    </section>
-
-    <!-- Product concept: a picture of the workspace with invented data -->
-    <section class="section" id="workspace">
-      <div class="container">
-        <h2 class="section-head reveal">Everything on <mark>one screen</mark>.</h2>
-        <p class="section-lead reveal">This is how the workspace could look. Choose a finding to see its evidence, the plan and where it stands.</p>
-        <div class="desk reveal">
-          <div class="term-bar"><p>Workspace</p><span class="stamp">Concept</span></div>
-          <div class="desk-top">
-            <div>
-              <h3>Infrastructure</h3>
-              <div class="units"><span>Servers <b>6</b></span><span role="img" aria-label="Servers: 6, 2 with an open finding"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-              <div class="units"><span>Computers <b>42</b></span><span role="img" aria-label="Computers: 42, 1 with an open finding"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-              <div class="units"><span>Network devices <b>5</b></span><span role="img" aria-label="Network devices: 5, 0 with an open finding"><i></i><i></i><i></i><i></i><i></i></span></div>
-              <p class="desk-key"><i class="on"></i>Marked: has an open finding</p>
-            </div>
-            <div>
-              <h3>23 open findings</h3>
-              <div class="pri-bar" aria-hidden="true"><i style="flex:1"></i><i style="flex:4"></i><i style="flex:18"></i></div>
-              <ul class="pri-list"><li><b>1</b> now</li><li><b>4</b> this week</li><li><b>18</b> can wait</li></ul>
-            </div>
-          </div>
-          <h3 class="desk-title">Findings: four examples</h3>
-          <ul class="desk-main" id="desk">
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-1"><span class="pri pri-now">Now</span><span>Outdated package on app-01<small>Waiting for approval</small></span></button></h4>
-              <div class="desk-panel" id="finding-1">
-                <div><h5>Evidence</h5><ul><li>Version 2.4.1 is installed and in use</li><li>The customer portal depends on it</li><li>The server is reachable from the internet</li></ul></div>
-                <div><h5>Proposed fix</h5><ul><li>Snapshot, then update to 2.4.3</li><li>About 1 minute offline, today at 22:00</li><li>Way back: the snapshot</li></ul></div>
-                <div class="desk-state"><h5>Approval</h5><p class="state state-wait">Waiting for you</p></div>
-                <div class="desk-state"><h5>Verification</h5><p class="state state-none">After the fix</p></div>
-              </div>
-            </li>
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-2"><span class="pri pri-week">This week</span><span>Unused admin account on hr-01<small>Being checked</small></span></button></h4>
-              <div class="desk-panel" id="finding-2">
-                <div><h5>Evidence</h5><ul><li>No sign-in for 214 days</li><li>The account still has admin rights</li></ul></div>
-                <div><h5>Proposed fix</h5><ul><li>Turn the account off</li><li>Keep it for 30 days, then delete it</li></ul></div>
-                <div class="desk-state"><h5>Approval</h5><p class="state state-ok">Approved by the IT manager</p></div>
-                <div class="desk-state"><h5>Verification</h5><p class="state state-wait">Checking now</p></div>
-              </div>
-            </li>
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-3"><span class="pri pri-later">Can wait</span><span>Old web server on test-02<small>No action yet</small></span></button></h4>
-              <div class="desk-panel" id="finding-3">
-                <div><h5>Evidence</h5><ul><li>Reachable only from the office</li><li>Holds no customer data</li></ul></div>
-                <div><h5>Proposed fix</h5><ul><li>Include it in the next planned update</li></ul></div>
-                <div class="desk-state"><h5>Approval</h5><p class="state state-none">Not requested yet</p></div>
-                <div class="desk-state"><h5>Verification</h5><p class="state state-none">After the fix</p></div>
-              </div>
-            </li>
-            <li>
-              <h4 class="desk-tab"><button type="button" aria-expanded="true" aria-controls="finding-4"><span class="pri pri-done">Closed</span><span>Backup did not run on files-01<small>Fixed and confirmed</small></span></button></h4>
-              <div class="desk-panel" id="finding-4">
-                <div><h5>Evidence</h5><ul><li>No new backup for two nights</li><li>The backup disk was full</li></ul></div>
-                <div><h5>Proposed fix</h5><ul><li>Free up space and run the backup again</li></ul></div>
-                <div class="desk-state"><h5>Approval</h5><p class="state state-ok">Approved by the IT manager</p></div>
-                <div class="desk-state"><h5>Verification</h5><p class="state state-ok">Confirmed: backup restored on a test machine</p></div>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <p class="fine">Product concept with invented data, not a live dashboard.</p>
-      </div>
-    </section>
-
-    <!-- Integrations. Change the label only when an integration really works -->
-    <section class="section section-alt" id="integrations">
-      <div class="container">
-        <h2 class="section-head reveal">Built to work with <mark>what you have</mark>.</h2>
-        <p class="section-lead reveal">These are the integrations we plan to start with. They are planned, not finished. When one works, we will say so here.</p>
-        <div class="plugs">
-          <div class="plug reveal">
-            <h3>Findings come from</h3>
-            <ul>
-              <li><p><b>Wazuh</b><span class="stamp stamp-plan">Planned</span></p><p>Alerts and outdated packages from servers and computers</p></li>
-              <li><p><b>Greenbone</b><span class="stamp stamp-plan">Planned</span></p><p>Results from vulnerability scans of the network</p></li>
-            </ul>
-          </div>
-          <div class="plug reveal">
-            <h3>Context comes from</h3>
-            <ul>
-              <li><p><b>Windows</b><span class="stamp stamp-plan">Planned</span></p><p>Versions, updates and settings</p></li>
-              <li><p><b>Linux</b><span class="stamp stamp-plan">Planned</span></p><p>Packages, services and settings</p></li>
-            </ul>
-          </div>
-          <div class="plug reveal">
-            <h3>Approved changes go through</h3>
-            <ul>
-              <li><p><b>Proxmox</b><span class="stamp stamp-plan">Planned</span></p><p>A snapshot of the virtual machine before a change</p></li>
-              <li><p><b>Ansible</b><span class="stamp stamp-plan">Planned</span></p><p>The approved steps, carried out in order</p></li>
-            </ul>
-          </div>
-        </div>
-        <p class="fine">The names belong to their owners. Listing them here does not mean a partnership.</p>
-      </div>
-    </section>
-
-    <!-- Private deployment -->
-    <section class="section" id="private">
-      <div class="container">
-        <h2 class="section-head reveal">What stays <mark>inside</mark>.</h2>
-        <p class="section-lead reveal">The engineer is designed to run on hardware that you own or control. By default, information about your infrastructure stays in your environment.</p>
-        <div class="inside reveal">
-          <p class="inside-name">Your environment</p>
-          <div class="arch" role="img" aria-label="Inside your environment, your security tools, servers and computers give information to the AI security engineer. It runs on your hardware together with its model, findings, plans, decisions and history. Your IT team sees the evidence, approves each fix and decides what may leave.">
-            <div class="arch-col">
-              <p class="arch-title">Your systems</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>Security tools</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>Servers</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Computers</p>
-            </div>
-            <div class="arch-link"></div>
-            <div class="arch-core">
-              <p class="arch-title"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4ZM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><span>AI security engineer<small>on your hardware</small></span></p>
-              <p class="arch-know"><span class="chip">the AI model</span><span class="chip">findings</span><span class="chip">plans</span><span class="chip">decisions</span><span class="chip">history</span></p>
-              <p class="arch-guard"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Infrastructure data stays here by default</p>
-            </div>
-            <div class="arch-link"></div>
-            <div class="arch-col">
-              <p class="arch-title">Your IT team</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>Sees the evidence</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>Approves the fix</p>
-              <p class="node"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.8 3.2-5.8 7-5.8s6.4 2 7 5.8"/></svg>Decides what may leave</p>
-            </div>
-          </div>
-        </div>
-        <p class="outside reveal"><b>Outside</b> Only what you decide to send, for example a report for your auditor.</p>
-        <p class="fine">This is the intended design. The product is in development, and we agree the details with each customer.</p>
-      </div>
-    </section>
-
-    <!-- How it is built: a second shot in the same room. The machine opens into its two layers -->
-    <div class="story" id="built" data-path="../assets/story/" data-shots="built/0-33">
-    <section class="section" id="bridge" data-frames="0 5 22">
-      <div class="container">
-        <p class="bridge"><span>You’ve seen what vdmzo does.</span> <span data-at="0.3">Now, see how it is built.</span></p>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="layers" data-frames="25 33">
-      <div class="container split split-picture">
-        <div class="split-text">
-          <h2>How vdmzo is <mark>built</mark>.</h2>
-          <p class="split-sub">Two independent layers. One intelligent security system.</p>
-          <p>vdmzo combines a purpose-built Security Engineering Platform with an independent AI Reasoning Engine.</p>
-          <p class="split-more">The platform manages security operations, integrations, policies and execution controls. The reasoning engine provides the intelligence to investigate findings, correlate evidence and develop remediation strategies.</p>
-          <p>Together, they create a private AI security engineer that remains flexible, controlled and independent of any single AI model.</p>
-        </div>
-        <!-- data-x and data-y: where the label stands on the last frame, from 0 to 1 -->
-        <figure>
-          <img class="photo" src="../assets/story/built/l/033.webp" width="960" height="768" loading="lazy" alt="Illustration of the opened machine: the lit processor with its cooler floats above the main board. The processor stands for the AI reasoning engine, the board for the platform.">
-          <figcaption>Illustration</figcaption>
-          <p class="story-mark" data-x="0.6" data-y="0.17" data-from="27" hidden>AI Reasoning Engine<small>replaceable</small></p>
-          <p class="story-mark" data-x="0.6" data-y="0.84" data-from="27" hidden>Security Engineering Platform<small>stays in place</small></p>
-        </figure>
-      </div>
-    </section>
-    </div>
-
-    <!-- The architecture, built up while scrolling. security.js drives it; without it everything is shown -->
-    <section class="section" id="architecture" aria-label="The two layers and how they work together">
-      <div class="container">
-        <div class="layers" id="build">
-          <div class="map" role="group" aria-label="Architecture of the Private AI Security Engineer">
-            <div class="map-in reveal">
-              <p>Security data sources</p>
-              <ul><li>Wazuh</li><li>Greenbone</li><li>Logs</li><li>APIs</li></ul>
-            </div>
-            <div class="map-frame">
-              <div class="map-core reveal">
-                <p class="map-name">Security Engineering Platform <span class="stamp">Stays in place</span></p>
-                <ul class="map-mods">
-                  <li style="--i:0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0ZM12 17v4"/></svg>Integrations</li>
-                  <li style="--i:1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>Knowledge Base</li>
-                  <li style="--i:2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8.5 13.5 2.3 2.3 4.7-4.6"/></svg>Policies</li>
-                  <li style="--i:3"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h6a3 3 0 0 1 3 3v4"/></svg>Workflows</li>
-                  <li style="--i:4"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg>Execution Control</li>
-                </ul>
-              </div>
-              <ul class="map-bus reveal" aria-label="What passes between the platform and the engine">
-                <li class="is-down">Structured context<span class="sr-only">, from the platform to the engine</span></li>
-                <li class="is-up">Tool calls<span class="sr-only">, requests from the engine to the platform</span></li>
-                <li class="is-down">Results<span class="sr-only">, from the platform to the engine</span></li>
-              </ul>
-              <div class="map-socket reveal">
-                <div class="map-engine">
-                  <p class="map-name">AI Reasoning Engine <span class="stamp stamp-plan">Replaceable</span></p>
-                  <div class="map-inside">
-                    <p class="map-model"><small>Local AI model</small><b data-model>GPT-OSS</b></p>
-                    <ul><li>Investigation</li><li>Reasoning</li><li>Correlation</li><li>Recommendations</li></ul>
-                  </div>
-                </div>
-              </div>
-              <ol class="map-out reveal">
-                <li>Human approval<small>a person decides</small></li>
-                <li>Controlled execution<small>by the platform</small></li>
-                <li>Independent verification<small>a separate check</small></li>
-              </ol>
-            </div>
-          </div>
-          <div class="map-text">
-            <article class="layer reveal">
-              <p class="layer-no">Layer 01</p>
-              <h3>Security Engineering Platform</h3>
-              <p class="layer-sub">The operational foundation.</p>
-              <p>The platform manages the security environment, connects existing tools, maintains operational knowledge and controls how actions are proposed, approved and executed.</p>
-              <ul>
-                <li>Security tool integrations</li>
-                <li>Centralized security knowledge base</li>
-                <li>Security policies and operational workflows</li>
-                <li>Finding correlation and risk prioritization</li>
-                <li>Human approval and controlled execution</li>
-                <li>Evidence collection and independent verification</li>
-              </ul>
-              <p class="layer-say">The platform owns the security operations and execution boundaries.</p>
-            </article>
-            <article class="layer reveal">
-              <p class="layer-no">Layer 02</p>
-              <h3>AI Reasoning Engine</h3>
-              <p class="layer-sub">The intelligence layer.</p>
-              <p>A replaceable local AI model that reasons over security evidence, plans investigations, identifies relationships and assists with remediation and verification.</p>
-              <ul>
-                <li>Local AI inference</li>
-                <li>Multi-step reasoning</li>
-                <li>Investigation planning</li>
-                <li>Security finding correlation</li>
-                <li>Remediation recommendations</li>
-                <li>Verification analysis</li>
-              </ul>
-              <p class="layer-say">The AI provides intelligence. The platform provides operational control.</p>
-            </article>
-            <article class="layer reveal">
-              <h3>From a recommendation to a checked fix</h3>
-              <p>The engine can only recommend. A person approves, the platform carries out what was approved, and a separate check confirms the result.</p>
-            </article>
-            <article class="layer reveal">
-              <h3>Same platform. Different intelligence.</h3>
-              <p>Upgrade, replace or adapt the underlying reasoning model without rebuilding your security engineering platform.</p>
-              <div class="swap">
-                <p class="swap-base">Security Engineering Platform</p>
-                <div class="bays" id="bays" role="group" aria-label="Example models">
-                  <button type="button" class="bay" aria-pressed="true" data-name="GPT-OSS">GPT-OSS<small>Planned</small></button>
-                  <button type="button" class="bay" aria-pressed="false" data-name="Qwen">Qwen<small>Planned</small></button>
-                  <button type="button" class="bay" aria-pressed="false" data-name="Future model">Future compatible models<small>Open slot</small></button>
-                </div>
-                <p class="swap-say"><span role="status">In use in this example: <b data-model>GPT-OSS</b>. The platform stays the same.</span> <span id="bays-hint" hidden>Choose another to swap it.</span></p>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div class="gains">
-          <div class="reveal">
-            <h3>Model Independence</h3>
-            <p>Avoid architectural dependence on one AI provider or model.</p>
-          </div>
-          <div class="reveal">
-            <h3>Local-First Deployment</h3>
-            <p>Designed to support local inference on customer-controlled infrastructure.</p>
-          </div>
-          <div class="reveal">
-            <h3>Operational Control</h3>
-            <p>Security actions remain governed by the platform’s permissions, approval policies and execution boundaries.</p>
-          </div>
-        </div>
-        <p class="verdict reveal">vdmzo is not just an AI model connected to security tools. It is a security engineering platform with an independent, replaceable AI reasoning engine.</p>
-        <p class="fine">This is the intended design. The models and tools named here are planned examples, not finished integrations, and not every model will support every capability. The names belong to their owners.</p>
-      </div>
-    </section>
-
-    <!-- Where it can run -->
-    <section class="section section-alt" id="deployment">
-      <div class="container">
-        <h2 class="section-head reveal"><span class="keep">Your AI.</span> <span class="keep">Your infrastructure.</span> <span class="keep"><mark>Your control</mark>.</span></h2>
-        <p class="section-lead reveal">vdmzo is designed around local-first AI deployment. Compatible AI models can run on hardware that you control, and you choose the size that fits.</p>
-        <ul class="sizes">
-          <li class="reveal">
-            <svg viewBox="0 0 240 230" aria-hidden="true"><path class="ground" d="M0 222h240"/><rect x="66" y="184" width="108" height="34" rx="6"/><path d="M78 193v16M85 193v16M92 193v16M99 193v16M106 193v16M113 193v16M120 193v16"/><path class="lit" d="M144 201h18"/></svg>
-            <h3>Compact local systems</h3>
-            <p>A small machine in the office.</p>
-          </li>
-          <li class="reveal">
-            <svg viewBox="0 0 240 230" aria-hidden="true"><path class="ground" d="M0 222h240"/><rect x="82" y="96" width="76" height="122" rx="7"/><path d="M96 112h48M96 124h48M96 136h48M96 160h48M96 170h48M96 180h48M96 190h48M96 200h48"/><path class="lit" d="M96 148h14"/></svg>
-            <h3>High-memory AI workstations</h3>
-            <p>More memory, for larger models.</p>
-          </li>
-          <li class="reveal">
-            <svg viewBox="0 0 240 230" aria-hidden="true"><path class="ground" d="M0 222h240"/><rect x="66" y="10" width="108" height="208" rx="6"/><path d="M78 24h84v22H78ZM78 54h84v22H78ZM78 84h84v22H78ZM78 114h84v22H78ZM78 144h84v22H78ZM78 174h84v32H78Z"/><path class="lit" d="M146 35h8M146 65h8M146 95h8M146 125h8M146 155h8M146 190h8"/></svg>
-            <h3>Dedicated enterprise infrastructure</h3>
-            <p>Your own servers, for several teams.</p>
-          </li>
-        </ul>
-        <p class="fine">Examples, not certified configurations. Not every model runs on every machine, and speed and results differ. What stays local depends on how each deployment is set up.</p>
-      </div>
-    </section>
-
     <!-- Contact -->
     <section class="section section-light" id="contact">
       <div class="container split">
@@ -880,7 +395,7 @@
       <a href="../" class="brand" aria-label="vdmzo Private AI for your business, home">vdmzo<span class="brand-tag">Private AI for your business</span></a>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#data">Your data</a>
-        <a href="#process">How it works</a>
+        <a href="#fixed">How it works</a>
         <a href="#demo">What it does</a>
         <a href="../train-own-llm/">Train your model</a>
         <a href="../rent-dgx/">Rent a DGX</a>
@@ -891,8 +406,8 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=9" defer></script>
-  <script src="../story.js?v=9" defer></script>
-  <script src="../security.js?v=9" defer></script>
+  <script src="../script.js?v=10" defer></script>
+  <script src="../story.js?v=10" defer></script>
+  <script src="../security.js?v=10" defer></script>
 </body>
 </html>
