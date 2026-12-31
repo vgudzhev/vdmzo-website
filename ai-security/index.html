@@ -51,10 +51,11 @@
   </header>
 
   <main id="main">
-    <!-- The first four parts share one picture that moves with the scroll: see story.js.
-         data-frames says which frames of assets/story each part runs through, evenly spaced.
+    <!-- The first five parts share one picture that moves with the scroll: see story.js.
+         data-shots lists the frames in order (24 calm ones from assets/story/about come after the first),
+         data-frames says which of them each part runs through, evenly spaced.
          Without the script they are ordinary sections. -->
-    <div class="story" id="story" data-path="../assets/story/" data-hint="Scroll">
+    <div class="story" id="story" data-path="../assets/story/" data-shots="0 about/1-24 1-116" data-hint="Scroll">
     <!-- Hero -->
     <section class="hero hero-scene" data-frames="0">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -76,8 +77,20 @@
       </figure>
     </section>
 
+    <!-- About us -->
+    <section class="section" id="about" data-frames="1 11 15 24">
+      <div class="container split">
+        <h2 class="reveal">We are vdmzo. <span class="keep">We build <mark>private AI</mark>.</span></h2>
+        <div class="split-text reveal">
+          <p>We train small AI models for companies, build the agents that use them, and offer machines to run them on.</p>
+          <p>Now we are building a security engineer in the same way: an AI that works with your IT team, on hardware you own or control.</p>
+          <p class="split-close">First, the problem it solves.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- The problem -->
-    <section class="section section-alt" id="problem" data-frames="5 24">
+    <section class="section section-alt" id="problem" data-frames="29 48">
       <div class="container split">
         <h2 class="reveal">Your security tools find problems. <mark>Who takes care</mark> of them?</h2>
         <div class="split-text reveal">
@@ -89,7 +102,7 @@
     </section>
 
     <!-- Where the data stays -->
-    <section class="section" id="data" data-frames="28 83">
+    <section class="section" id="data" data-frames="52 107">
       <div class="container split split-picture">
         <div class="split-text reveal">
           <h2>Your infrastructure. Your data. <mark>Your AI</mark>.</h2>
@@ -105,7 +118,7 @@
     </section>
 
     <!-- From finding to fixed: one caption for each part of the shot -->
-    <section class="section section-alt" id="fixed" data-frames="85 90 95 100 105 116">
+    <section class="section section-alt" id="fixed" data-frames="109 114 119 124 129 140">
       <div class="container">
         <h2 class="section-head reveal">From finding to <mark>fixed</mark>.</h2>
         <ol class="beats">
@@ -627,6 +640,170 @@
         </div>
         <p class="outside reveal"><b>Outside</b> Only what you decide to send, for example a report for your auditor.</p>
         <p class="fine">This is the intended design. The product is in development, and we agree the details with each customer.</p>
+      </div>
+    </section>
+
+    <!-- How it is built: a second shot in the same room. The machine opens into its two layers -->
+    <div class="story" id="built" data-path="../assets/story/" data-shots="built/0-33">
+    <section class="section" id="bridge" data-frames="0 5 22">
+      <div class="container">
+        <p class="bridge"><span>You’ve seen what vdmzo does.</span> <span data-at="0.3">Now, see how it is built.</span></p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="layers" data-frames="25 33">
+      <div class="container split split-picture">
+        <div class="split-text">
+          <h2>How vdmzo is <mark>built</mark>.</h2>
+          <p class="split-sub">Two independent layers. One intelligent security system.</p>
+          <p>vdmzo combines a purpose-built Security Engineering Platform with an independent AI Reasoning Engine.</p>
+          <p class="split-more">The platform manages security operations, integrations, policies and execution controls. The reasoning engine provides the intelligence to investigate findings, correlate evidence and develop remediation strategies.</p>
+          <p>Together, they create a private AI security engineer that remains flexible, controlled and independent of any single AI model.</p>
+        </div>
+        <!-- data-x and data-y: where the label stands on the last frame, from 0 to 1 -->
+        <figure>
+          <img class="photo" src="../assets/story/built/l/033.webp" width="960" height="768" loading="lazy" alt="Illustration of the opened machine: the lit processor with its cooler floats above the main board. The processor stands for the AI reasoning engine, the board for the platform.">
+          <figcaption>Illustration</figcaption>
+          <p class="story-mark" data-x="0.6" data-y="0.17" data-from="27" hidden>AI Reasoning Engine<small>replaceable</small></p>
+          <p class="story-mark" data-x="0.6" data-y="0.84" data-from="27" hidden>Security Engineering Platform<small>stays in place</small></p>
+        </figure>
+      </div>
+    </section>
+    </div>
+
+    <!-- The architecture, built up while scrolling. security.js drives it; without it everything is shown -->
+    <section class="section" id="architecture" aria-label="The two layers and how they work together">
+      <div class="container">
+        <div class="layers" id="build">
+          <div class="map" role="group" aria-label="Architecture of the Private AI Security Engineer">
+            <div class="map-in reveal">
+              <p>Security data sources</p>
+              <ul><li>Wazuh</li><li>Greenbone</li><li>Logs</li><li>APIs</li></ul>
+            </div>
+            <div class="map-frame">
+              <div class="map-core reveal">
+                <p class="map-name">Security Engineering Platform <span class="stamp">Stays in place</span></p>
+                <ul class="map-mods">
+                  <li style="--i:0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0ZM12 17v4"/></svg>Integrations</li>
+                  <li style="--i:1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>Knowledge Base</li>
+                  <li style="--i:2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8.5 13.5 2.3 2.3 4.7-4.6"/></svg>Policies</li>
+                  <li style="--i:3"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h6a3 3 0 0 1 3 3v4"/></svg>Workflows</li>
+                  <li style="--i:4"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg>Execution Control</li>
+                </ul>
+              </div>
+              <ul class="map-bus reveal" aria-label="What passes between the platform and the engine">
+                <li class="is-down">Structured context<span class="sr-only">, from the platform to the engine</span></li>
+                <li class="is-up">Tool calls<span class="sr-only">, requests from the engine to the platform</span></li>
+                <li class="is-down">Results<span class="sr-only">, from the platform to the engine</span></li>
+              </ul>
+              <div class="map-socket reveal">
+                <div class="map-engine">
+                  <p class="map-name">AI Reasoning Engine <span class="stamp stamp-plan">Replaceable</span></p>
+                  <div class="map-inside">
+                    <p class="map-model"><small>Local AI model</small><b data-model>GPT-OSS</b></p>
+                    <ul><li>Investigation</li><li>Reasoning</li><li>Correlation</li><li>Recommendations</li></ul>
+                  </div>
+                </div>
+              </div>
+              <ol class="map-out reveal">
+                <li>Human approval<small>a person decides</small></li>
+                <li>Controlled execution<small>by the platform</small></li>
+                <li>Independent verification<small>a separate check</small></li>
+              </ol>
+            </div>
+          </div>
+          <div class="map-text">
+            <article class="layer reveal">
+              <p class="layer-no">Layer 01</p>
+              <h3>Security Engineering Platform</h3>
+              <p class="layer-sub">The operational foundation.</p>
+              <p>The platform manages the security environment, connects existing tools, maintains operational knowledge and controls how actions are proposed, approved and executed.</p>
+              <ul>
+                <li>Security tool integrations</li>
+                <li>Centralized security knowledge base</li>
+                <li>Security policies and operational workflows</li>
+                <li>Finding correlation and risk prioritization</li>
+                <li>Human approval and controlled execution</li>
+                <li>Evidence collection and independent verification</li>
+              </ul>
+              <p class="layer-say">The platform owns the security operations and execution boundaries.</p>
+            </article>
+            <article class="layer reveal">
+              <p class="layer-no">Layer 02</p>
+              <h3>AI Reasoning Engine</h3>
+              <p class="layer-sub">The intelligence layer.</p>
+              <p>A replaceable local AI model that reasons over security evidence, plans investigations, identifies relationships and assists with remediation and verification.</p>
+              <ul>
+                <li>Local AI inference</li>
+                <li>Multi-step reasoning</li>
+                <li>Investigation planning</li>
+                <li>Security finding correlation</li>
+                <li>Remediation recommendations</li>
+                <li>Verification analysis</li>
+              </ul>
+              <p class="layer-say">The AI provides intelligence. The platform provides operational control.</p>
+            </article>
+            <article class="layer reveal">
+              <h3>From a recommendation to a checked fix</h3>
+              <p>The engine can only recommend. A person approves, the platform carries out what was approved, and a separate check confirms the result.</p>
+            </article>
+            <article class="layer reveal">
+              <h3>Same platform. Different intelligence.</h3>
+              <p>Upgrade, replace or adapt the underlying reasoning model without rebuilding your security engineering platform.</p>
+              <div class="swap">
+                <p class="swap-base">Security Engineering Platform</p>
+                <div class="bays" id="bays" role="group" aria-label="Example models">
+                  <button type="button" class="bay" aria-pressed="true" data-name="GPT-OSS">GPT-OSS<small>Planned</small></button>
+                  <button type="button" class="bay" aria-pressed="false" data-name="Qwen">Qwen<small>Planned</small></button>
+                  <button type="button" class="bay" aria-pressed="false" data-name="Future model">Future compatible models<small>Open slot</small></button>
+                </div>
+                <p class="swap-say"><span role="status">In use in this example: <b data-model>GPT-OSS</b>. The platform stays the same.</span> <span id="bays-hint" hidden>Choose another to swap it.</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="gains">
+          <div class="reveal">
+            <h3>Model Independence</h3>
+            <p>Avoid architectural dependence on one AI provider or model.</p>
+          </div>
+          <div class="reveal">
+            <h3>Local-First Deployment</h3>
+            <p>Designed to support local inference on customer-controlled infrastructure.</p>
+          </div>
+          <div class="reveal">
+            <h3>Operational Control</h3>
+            <p>Security actions remain governed by the platform’s permissions, approval policies and execution boundaries.</p>
+          </div>
+        </div>
+        <p class="verdict reveal">vdmzo is not just an AI model connected to security tools. It is a security engineering platform with an independent, replaceable AI reasoning engine.</p>
+        <p class="fine">This is the intended design. The models and tools named here are planned examples, not finished integrations, and not every model will support every capability. The names belong to their owners.</p>
+      </div>
+    </section>
+
+    <!-- Where it can run -->
+    <section class="section section-alt" id="deployment">
+      <div class="container">
+        <h2 class="section-head reveal"><span class="keep">Your AI.</span> <span class="keep">Your infrastructure.</span> <span class="keep"><mark>Your control</mark>.</span></h2>
+        <p class="section-lead reveal">vdmzo is designed around local-first AI deployment. Compatible AI models can run on hardware that you control, and you choose the size that fits.</p>
+        <ul class="sizes">
+          <li class="reveal">
+            <svg viewBox="0 0 240 230" aria-hidden="true"><path class="ground" d="M0 222h240"/><rect x="66" y="184" width="108" height="34" rx="6"/><path d="M78 193v16M85 193v16M92 193v16M99 193v16M106 193v16M113 193v16M120 193v16"/><path class="lit" d="M144 201h18"/></svg>
+            <h3>Compact local systems</h3>
+            <p>A small machine in the office.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 240 230" aria-hidden="true"><path class="ground" d="M0 222h240"/><rect x="82" y="96" width="76" height="122" rx="7"/><path d="M96 112h48M96 124h48M96 136h48M96 160h48M96 170h48M96 180h48M96 190h48M96 200h48"/><path class="lit" d="M96 148h14"/></svg>
+            <h3>High-memory AI workstations</h3>
+            <p>More memory, for larger models.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 240 230" aria-hidden="true"><path class="ground" d="M0 222h240"/><rect x="66" y="10" width="108" height="208" rx="6"/><path d="M78 24h84v22H78ZM78 54h84v22H78ZM78 84h84v22H78ZM78 114h84v22H78ZM78 144h84v22H78ZM78 174h84v32H78Z"/><path class="lit" d="M146 35h8M146 65h8M146 95h8M146 125h8M146 155h8M146 190h8"/></svg>
+            <h3>Dedicated enterprise infrastructure</h3>
+            <p>Your own servers, for several teams.</p>
+          </li>
+        </ul>
+        <p class="fine">Examples, not certified configurations. Not every model runs on every machine, and speed and results differ. What stays local depends on how each deployment is set up.</p>
       </div>
     </section>
 

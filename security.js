@@ -1,4 +1,4 @@
-// Security page: the nine stages, the investigation simulation and the workspace picture.
+// Security page: the nine stages, the architecture, the investigation simulation and the workspace.
 // All texts are in the HTML. Nothing here runs a command, calls a server or stores anything.
 (() => {
   const MESSAGES = {
@@ -77,6 +77,53 @@
   };
   openOne(document.getElementById('pipe'), 0);
   openOne(document.getElementById('desk'), 0);
+
+  // The architecture: the diagram is built up part by part as the text beside it goes by
+  const build = document.getElementById('build');
+  if (build) {
+    const parts = [...build.querySelectorAll('.map-text > .layer')];
+    const bays = [...document.getElementById('bays').children];
+    const names = build.querySelectorAll('[data-model]');
+    const use = (bay) => {
+      if (bay.getAttribute('aria-pressed') === 'true') return;
+      bays.forEach((other) => other.setAttribute('aria-pressed', String(other === bay)));
+      names.forEach((name) => { name.textContent = bay.dataset.name; });
+      build.classList.remove('is-swapped');
+      void build.offsetWidth; // start the short pulse again
+      build.classList.add('is-swapped');
+    };
+    bays.forEach((bay) => bay.addEventListener('click', () => use(bay)));
+    document.getElementById('bays-hint').hidden = false;
+
+    // Beside each other only where both fit; otherwise the parts stand one under another
+    const pinned = window.matchMedia('(min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+    let waiting = false;
+    const place = () => {
+      waiting = false;
+      const { innerHeight } = window;
+      // 0 when the text enters from below, 1 when it stands in the middle
+      parts.forEach((part, i) => {
+        const { top, height } = part.getBoundingClientRect();
+        const middle = top + height / 2;
+        const come = Math.max(0, Math.min(1, (innerHeight * 1.15 - middle) / (innerHeight * 0.6)));
+        build.style.setProperty(`--part-${i + 1}`, come.toFixed(3));
+        part.classList.toggle('is-here', Math.abs(middle - innerHeight / 2) < height / 2 + 40);
+      });
+    };
+    const ask = () => {
+      if (!pinned.matches || waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(place);
+    };
+    const start = () => {
+      build.classList.toggle('is-live', pinned.matches);
+      ask();
+    };
+    pinned.addEventListener('change', start);
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    start();
+  }
 
   // The simulation
   const term = document.getElementById('term');
