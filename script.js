@@ -8,6 +8,7 @@
       company: 'Enter the name of your company.',
       process: 'Describe the process in a sentence or two.',
       use: 'Tell us in a sentence what you will use it for.',
+      needs: 'Tell us in a sentence or two what you need help with.',
       tooLong: (max, now) => `Shorten this to ${max} characters. It has ${now} now.`,
       invalid: 'Please check the marked fields. Your answers are still here.',
       tooFast: 'That was very quick. Please check your answers and press the button again.',
@@ -19,6 +20,7 @@
       copyFailed: (email) => `The browser did not allow copying. Please write to ${email}.`,
       subject: (name) => `[vdmzo] Inquiry from ${name}`,
       subjectRent: (name) => `[vdmzo] DGX request from ${name}`,
+      subjectSecurity: (name) => `[vdmzo] AI Security Engineer inquiry from ${name}`,
     },
     bg: {
       openMenu: 'Отвори менюто',
@@ -28,6 +30,7 @@
       company: 'Напиши името на фирмата.',
       process: 'Опиши процеса с едно-две изречения.',
       use: 'Кажи с едно изречение за какво ще я използваш.',
+      needs: 'Кажи с едно-две изречения за какво ти трябва помощ.',
       tooLong: (max, now) => `Съкрати текста до ${max} знака. Сега са ${now}.`,
       invalid: 'Моля, провери отбелязаните полета. Отговорите ти са запазени.',
       tooFast: 'Това стана много бързо. Провери отговорите си и натисни бутона отново.',
@@ -39,6 +42,7 @@
       copyFailed: (email) => `Браузърът не позволи копиране. Моля, пиши на ${email}.`,
       subject: (name) => `[vdmzo] Запитване от ${name}`,
       subjectRent: (name) => `[vdmzo] Заявка за DGX от ${name}`,
+      subjectSecurity: (name) => `[vdmzo] Запитване за AI инженер по сигурността от ${name}`,
     },
   };
   const t = MESSAGES[document.documentElement.lang] || MESSAGES.en;
@@ -93,7 +97,7 @@
   const MIN_SECONDS = 3; // faster than a person can fill in the form
   const PAUSE_MS = 3000; // ignore repeated clicks while the email app opens
   const TIMEOUT_MS = 15000;
-  const MAX_LENGTH = { name: 100, email: 254, company: 200, business: 500, process: 5000, use: 5000, start: 200, details: 5000 };
+  const MAX_LENGTH = { name: 100, email: 254, company: 200, business: 500, process: 5000, use: 5000, needs: 5000, start: 200, details: 5000 };
   const form = document.getElementById('contact-form');
   if (!form) return;
 
@@ -171,7 +175,7 @@
       const gap = field.tagName === 'TEXTAREA' ? '\r\n' : ' ';
       return value && `${label}${label.endsWith('?') ? '' : ':'}${gap}${value}`;
     }).filter(Boolean).join('\r\n\r\n');
-    const subject = (form.dataset.kind === 'rent' ? t.subjectRent : t.subject)(data.get('name').trim());
+    const subject = ({ rent: t.subjectRent, security: t.subjectSecurity }[form.dataset.kind] || t.subject)(data.get('name').trim());
     setBusy(true);
     setTimeout(() => setBusy(false), PAUSE_MS);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;

@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vdmzo.com/rent-dgx/"/>
   </url>
   <url>
+    <loc>https://vdmzo.com/ai-security/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vdmzo.com/ai-security/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://vdmzo.com/bg/ai-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vdmzo.com/ai-security/"/>
+  </url>
+  <url>
+    <loc>https://vdmzo.com/bg/ai-security/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vdmzo.com/ai-security/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://vdmzo.com/bg/ai-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vdmzo.com/ai-security/"/>
+  </url>
+  <url>
     <loc>https://vdmzo.com/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vdmzo.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="bg" href="https://vdmzo.com/bg/privacy.html"/>

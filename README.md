@@ -1,6 +1,6 @@
 # vdmzo-website
 
-Company website for [vdmzo.com](https://vdmzo.com): private AI in two ways. vdmzo trains a small model and agents for a company, or the visitor requests a DGX Spark to rent.
+Company website for [vdmzo.com](https://vdmzo.com): private AI for business. vdmzo trains a small model and agents for a company, the visitor requests a DGX Spark to rent, or asks about the AI security engineer, which is in development.
 
 Static HTML, CSS and JavaScript with no build step and no dependencies.
 
@@ -10,14 +10,15 @@ Static HTML, CSS and JavaScript with no build step and no dependencies.
 index.html                 start page: choose between the two services
 train-own-llm/index.html   small models and agents for a business
 rent-dgx/index.html        DGX Spark rental, by request
+ai-security/index.html     private AI security engineer, in development
 privacy.html               privacy page
-bg/                        the same four pages in Bulgarian
+bg/                        the same five pages in Bulgarian
 404.html                   not-found page, both languages
 styles.css          all styling, shared; brand tokens are at the top in :root
 script.js           nav, scroll reveal, form and its messages in both languages, shared
 sitemap.xml         all pages with their language alternates
 robots.txt
-assets/             favicon, hero picture and social share images (one per language)
+assets/             favicon, pictures and social share images (one per language)
 assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
 
@@ -29,7 +30,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=5` and `script.js?v=5`. When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=6` and `script.js?v=6`. When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -56,9 +57,11 @@ python3 -m http.server 8000
 
 Required: name, business email, company, process to improve. Optional or preset to "Unsure": what the company does, type of information (several choices), sensitivity, where it should run, workload, details.
 
+The rental and security pages have shorter versions of the same form. `data-kind` on the form picks the email subject. The security form also asks what the visitor needs help with, and optionally how many devices they have and whether they use security tools.
+
 By default the form opens the visitor's email client with all the answers, addressed to `hello@vdmzo.com`. The page never says the message was sent, because only the visitor can send it. Some Windows programs refuse links over roughly 2,000 characters, and Cyrillic text gets there quickly, so a "Copy the message" button appears as a way out.
 
-To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent under these names: `name`, `email`, `company`, `business`, `process`, `information` (once per ticked box), `sensitivity`, `environment`, `workload`, `details`. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
+To store submissions instead, create a form endpoint (for example with Formspree) and set `FORM_ENDPOINT` in `script.js`. The same fields are sent under these names: `name`, `email`, `company`, `business`, `process`, `information` (once per ticked box), `sensitivity`, `environment`, `workload`, `details`; the rental page adds `use`, `period`, `units`, `start` and the security page adds `needs`, `devices`, `tools`. If you do this, rewrite "The form" in `privacy.html` and `bg/privacy.html`, which say that nothing goes to a server.
 
 Validation rules live in the HTML (`required`, `type="email"`, `pattern`), length limits in `MAX_LENGTH` in `script.js`.
 
@@ -79,7 +82,7 @@ Spam checks: a hidden field that only bots fill in, and a refusal of anything se
 
 Pictures follow one rule: the client’s own data is light paper (`.paper`), what the system does with it is dark, and lime marks the result or the point to check. All data in the examples is invented and labelled so on the page.
 
-The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: examples and the form) are light; the rest is dark. The only glow is the soft light inside the hero picture.
+The brand sign is the lime marker: one marked word in a heading (`<mark>`), and the marked data in a document. Lime is never used as text on a light background. Sections about the client's own documents and task (`.section-light`: examples and the form) are light; the rest is dark. The only glow is the soft light inside the hero pictures. The security page also has blue light, inside its two server pictures only.
 
 ## Content rules
 
@@ -93,3 +96,7 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 ## Rental page
 
 `/rent-dgx/` only takes requests. It says that availability, price, dates and location are confirmed in writing before payment. Do not write "in stock", a price or a location there until it is true. The figures come from NVIDIA's documentation; check them if NVIDIA changes the product. The picture is our own illustration of a generic machine and is labelled as one. Do not use NVIDIA photos or logos, or suggest a partnership.
+
+## Security page
+
+`/ai-security/` describes a product in development and says so in the hero. Keep that until it changes. Do not claim guaranteed detection, complete protection, automatic compliance, certifications or customer results. Fixes always need a person's approval, and the product works with existing security tools instead of replacing them. "Private by design" means it runs on the customer's hardware and keeps infrastructure information there by default, not that nothing can ever leave. The two server pictures (`server-room`, `local-ai`) are our own 3D renders and are labelled as illustrations.
