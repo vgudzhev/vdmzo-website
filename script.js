@@ -18,6 +18,13 @@
       opening: (email) => `Your message is not sent yet. Your email app should open with it: press Send there. If it does not open or the text is cut, copy the message and send it to ${email}.`,
       copied: (email) => `Copied. Paste the message into an email to ${email}.`,
       copyFailed: (email) => `The browser did not allow copying. Please write to ${email}.`,
+      dotsStart: '23 findings. Which ones matter?',
+      dotsConnect: 'Connect the dots',
+      dotsPath: 'Three of them form a path from the internet: remote access box, office computer, file server. Where would you cut it?',
+      dotsPending: 'Nothing has changed yet. Approve this fix, or compare the others.',
+      dotsApprove: 'Approve this fix',
+      dotsDone: (result) => `Checked again. ${result} The path is broken.`,
+      dotsAgain: 'Start again',
       subject: (name) => `[vdmzo] Inquiry from ${name}`,
       subjectRent: (name) => `[vdmzo] DGX request from ${name}`,
       subjectSecurity: (name) => `[vdmzo] AI Security Engineer inquiry from ${name}`,
@@ -40,6 +47,13 @@
       opening: (email) => `Съобщението още не е изпратено. Програмата ти за имейл трябва да се отвори с него: натисни „Изпрати“ там. Ако не се отвори или текстът е отрязан, копирай съобщението и го изпрати на ${email}.`,
       copied: (email) => `Копирано. Постави съобщението в имейл до ${email}.`,
       copyFailed: (email) => `Браузърът не позволи копиране. Моля, пиши на ${email}.`,
+      dotsStart: '23 находки. Кои са важни?',
+      dotsConnect: 'Свържи точките',
+      dotsPath: 'Три от тях образуват път от интернет: устройство за отдалечен достъп, служебен компютър, файлов сървър. Къде да го прекъснем?',
+      dotsPending: 'Още нищо не е променено. Одобри решението или сравни с другите.',
+      dotsApprove: 'Одобри решението',
+      dotsDone: (result) => `Проверено отново. ${result} Пътят е прекъснат.`,
+      dotsAgain: 'Започни отначало',
       subject: (name) => `[vdmzo] Запитване от ${name}`,
       subjectRent: (name) => `[vdmzo] Заявка за DGX от ${name}`,
       subjectSecurity: (name) => `[vdmzo] Запитване за AI инженер по сигурността от ${name}`,
@@ -88,6 +102,95 @@
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Security page: scattered findings become one path, and the visitor approves where to cut it
+  const dots = document.getElementById('dots');
+  if (dots) {
+    const map = dots.querySelector('.dots-map');
+    const svg = map.querySelector('svg');
+    const lines = [...svg.children];
+    const nodes = [...map.querySelectorAll('.node-dot')];
+    const say = dots.querySelector('.dots-say');
+    const next = dots.querySelector('.dots-next');
+    const cuts = dots.querySelector('.cuts');
+    const options = [...cuts.children];
+    // Positions in percent of the map
+    const WIDE = [[11, 30], [37, 62], [63, 28], [88, 60]];
+    const NARROW = [[28, 9], [68, 33], [30, 58], [68, 82]];
+    // The other 20 findings; none of them touches the path in either layout
+    [[7, 12], [14, 48], [20, 63], [24, 88], [28, 40], [33, 24], [41, 10], [46, 45], [48, 74], [50, 93],
+      [52, 18], [57, 56], [58, 84], [74, 13], [75, 47], [78, 74], [84, 91], [87, 30], [94, 14], [95, 76]].forEach(([x, y]) => {
+      const dot = document.createElement('i');
+      dot.className = 'dot';
+      dot.style.left = `${x}%`;
+      dot.style.top = `${y}%`;
+      svg.after(dot);
+    });
+    const place = () => {
+      const at = window.matchMedia('(max-width: 760px)').matches ? NARROW : WIDE;
+      nodes.forEach((node, i) => {
+        node.style.left = `${at[i][0]}%`;
+        node.style.top = `${at[i][1]}%`;
+      });
+      lines.forEach((line, i) => {
+        [['x1', i, 0], ['y1', i, 1], ['x2', i + 1, 0], ['y2', i + 1, 1]].forEach(([name, n, axis]) => {
+          line.setAttribute(name, at[n][axis] * (axis ? map.clientHeight : map.clientWidth) / 100);
+        });
+      });
+    };
+    let step;
+    let chosen;
+    const start = () => {
+      step = 'start';
+      chosen = -1;
+      map.classList.remove('is-linked', 'is-fixed');
+      lines.forEach((line) => line.setAttribute('class', ''));
+      nodes.forEach((node) => node.classList.remove('is-safe'));
+      options.forEach((option) => {
+        option.hidden = false;
+        option.disabled = false;
+        option.setAttribute('aria-pressed', 'false');
+      });
+      cuts.hidden = true;
+      say.textContent = t.dotsStart;
+      next.textContent = t.dotsConnect;
+    };
+    options.forEach((option, i) => option.addEventListener('click', () => {
+      chosen = i;
+      lines.forEach((line, n) => line.setAttribute('class', n === i ? 'is-cut' : ''));
+      options.forEach((o, n) => o.setAttribute('aria-pressed', String(n === i)));
+      say.textContent = t.dotsPending;
+      next.textContent = t.dotsApprove;
+      next.hidden = false;
+    }));
+    next.addEventListener('click', () => {
+      if (step === 'start') {
+        step = 'choose';
+        map.classList.add('is-linked');
+        say.textContent = t.dotsPath;
+        cuts.hidden = false;
+        options[0].focus({ preventScroll: true }); // the button that had the focus goes away
+        next.hidden = true;
+      } else if (step === 'choose' && chosen >= 0) {
+        step = 'done';
+        map.classList.add('is-fixed');
+        lines.forEach((line, n) => line.setAttribute('class', n === chosen ? 'is-gone' : n > chosen ? 'is-idle' : ''));
+        nodes.forEach((node, n) => node.classList.toggle('is-safe', n > chosen));
+        options.forEach((option, n) => {
+          option.hidden = n !== chosen;
+          option.disabled = true;
+        });
+        say.textContent = t.dotsDone(options[chosen].dataset.done);
+        next.textContent = t.dotsAgain;
+      } else {
+        start();
+      }
+    });
+    dots.hidden = false;
+    start();
+    place();
+    window.addEventListener('resize', place);
+  }
 
   // Contact form: validates, then opens the visitor's email client.
   // To collect submissions server-side instead, set FORM_ENDPOINT (e.g. a Formspree URL)

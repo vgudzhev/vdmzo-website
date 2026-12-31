@@ -29,7 +29,7 @@
   <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=6">
+  <link rel="stylesheet" href="../../styles.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Към съдържанието</a>
@@ -90,36 +90,59 @@
     <section class="section" id="what">
       <div class="container">
         <h2 class="section-head reveal">Инженер, който <mark>свързва нещата</mark>.</h2>
-        <div class="features pairs">
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
-            </div>
-            <h3>Разбира</h3>
-            <p>Сървърите, устройствата, софтуера и инфраструктурата ти.</p>
+        <p class="section-lead reveal">Всяка точка е находка от инструментите ти за сигурност. Сама по себе си никоя не изглежда спешна.</p>
+        <!-- Demonstration: script.js runs it, the texts of its steps are in MESSAGES there -->
+        <div class="dots" id="dots" hidden>
+          <div class="dots-bar">
+            <p class="dots-say" role="status"></p>
+            <button type="button" class="btn btn-primary dots-next"></button>
           </div>
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>
-            </div>
-            <h3>Проучва</h3>
-            <p>Кои находки са важни, защо са важни и какво може да бъде засегнато.</p>
+          <div class="dots-map" aria-hidden="true">
+            <svg><line pathLength="1"/><line pathLength="1"/><line pathLength="1"/></svg>
+            <div class="node-dot"><i></i><span>Интернет</span></div>
+            <div class="node-dot"><i></i><span>Устройство за отдалечен достъп<small>липсва обновление</small></span></div>
+            <div class="node-dot"><i></i><span>Служебен компютър<small>същата админ парола</small></span></div>
+            <div class="node-dot"><i></i><span>Файлов сървър<small>договори и архиви</small></span></div>
           </div>
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>
-            </div>
-            <h3>Препоръчва</h3>
-            <p>Практични решения и контролирани планове за отстраняване.</p>
+          <div class="cuts" role="group" aria-label="Къде да се прекъсне пътят" hidden>
+            <button type="button" class="cut" aria-pressed="false" data-done="Входът от интернет е затворен.">Обнови устройството за отдалечен достъп<small>Отдалечената работа спира за около 15 минути, след работно време.</small></button>
+            <button type="button" class="cut" aria-pressed="false" data-done="Устройството за отдалечен достъп вече не отваря служебния компютър.">Дай на всеки компютър отделна админ парола<small>Никой не трябва да променя начина си на работа.</small></button>
+            <button type="button" class="cut" aria-pressed="false" data-done="Служебният компютър вече не стига до файловия сървър.">Ограничи кой отваря файловия сървър<small>14 души имат нужда от нови права за достъп.</small></button>
           </div>
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>
-            </div>
-            <h3>Проверява</h3>
-            <p>Дали проблемът наистина е отстранен.</p>
-          </div>
+          <p class="dots-fine">Пример с измислена фирма. Продуктът е в разработка.</p>
         </div>
+        <noscript>
+          <div class="features pairs">
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+              </div>
+              <h3>Разбира</h3>
+              <p>Сървърите, устройствата, софтуера и инфраструктурата ти.</p>
+            </div>
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>
+              </div>
+              <h3>Проучва</h3>
+              <p>Кои находки са важни, защо са важни и какво може да бъде засегнато.</p>
+            </div>
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>
+              </div>
+              <h3>Препоръчва</h3>
+              <p>Практични решения и контролирани планове за отстраняване.</p>
+            </div>
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>
+              </div>
+              <h3>Проверява</h3>
+              <p>Дали проблемът наистина е отстранен.</p>
+            </div>
+          </div>
+        </noscript>
         <p class="section-note reveal">Работи с инструментите за сигурност, които вече имаш. Не ги заменя.</p>
       </div>
     </section>
@@ -258,6 +281,6 @@
     </div>
   </footer>
 
-  <script src="../../script.js?v=6" defer></script>
+  <script src="../../script.js?v=7" defer></script>
 </body>
 </html>

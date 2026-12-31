@@ -27,7 +27,7 @@
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=6">
+  <link rel="stylesheet" href="../styles.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,36 +88,59 @@
     <section class="section" id="what">
       <div class="container">
         <h2 class="section-head reveal">An engineer that <mark>connects the dots</mark>.</h2>
-        <div class="features pairs">
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
-            </div>
-            <h3>Understand</h3>
-            <p>Your servers, devices, software and infrastructure.</p>
+        <p class="section-lead reveal">Each dot is a finding from your security tools. On its own, none of them looks urgent.</p>
+        <!-- Demonstration: script.js runs it, the texts of its steps are in MESSAGES there -->
+        <div class="dots" id="dots" hidden>
+          <div class="dots-bar">
+            <p class="dots-say" role="status"></p>
+            <button type="button" class="btn btn-primary dots-next"></button>
           </div>
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>
-            </div>
-            <h3>Investigate</h3>
-            <p>Which findings matter, why they matter and what could be affected.</p>
+          <div class="dots-map" aria-hidden="true">
+            <svg><line pathLength="1"/><line pathLength="1"/><line pathLength="1"/></svg>
+            <div class="node-dot"><i></i><span>The internet</span></div>
+            <div class="node-dot"><i></i><span>Remote access box<small>update missing</small></span></div>
+            <div class="node-dot"><i></i><span>Office computer<small>same admin password</small></span></div>
+            <div class="node-dot"><i></i><span>File server<small>contracts and backups</small></span></div>
           </div>
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>
-            </div>
-            <h3>Recommend</h3>
-            <p>Practical fixes and controlled remediation plans.</p>
+          <div class="cuts" role="group" aria-label="Where to cut the path" hidden>
+            <button type="button" class="cut" aria-pressed="false" data-done="The way in from the internet is closed.">Update the remote access box<small>Remote work stops for about 15 minutes, after hours.</small></button>
+            <button type="button" class="cut" aria-pressed="false" data-done="The remote access box no longer opens the office computer.">Give each computer its own admin password<small>Nobody has to change how they work.</small></button>
+            <button type="button" class="cut" aria-pressed="false" data-done="The office computer no longer reaches the file server.">Limit who can open the file server<small>14 people need new access rights.</small></button>
           </div>
-          <div class="feature reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>
-            </div>
-            <h3>Verify</h3>
-            <p>Check that the problem has actually been fixed.</p>
-          </div>
+          <p class="dots-fine">Example with an invented company. The product is in development.</p>
         </div>
+        <noscript>
+          <div class="features pairs">
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+              </div>
+              <h3>Understand</h3>
+              <p>Your servers, devices, software and infrastructure.</p>
+            </div>
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>
+              </div>
+              <h3>Investigate</h3>
+              <p>Which findings matter, why they matter and what could be affected.</p>
+            </div>
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>
+              </div>
+              <h3>Recommend</h3>
+              <p>Practical fixes and controlled remediation plans.</p>
+            </div>
+            <div class="feature">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg>
+              </div>
+              <h3>Verify</h3>
+              <p>Check that the problem has actually been fixed.</p>
+            </div>
+          </div>
+        </noscript>
         <p class="section-note reveal">It works with the security tools you already have. It does not replace them.</p>
       </div>
     </section>
@@ -256,6 +279,6 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=6" defer></script>
+  <script src="../script.js?v=7" defer></script>
 </body>
 </html>
