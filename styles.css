@@ -589,7 +589,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .term-log h3 { margin: 0 0 6px; font-size: 1rem; }
 .term-note { max-width: 640px; margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
 .term-ask { display: flex; gap: 10px; margin: 14px 0 4px; }
-.term.is-ready .term-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.term.is-ready .term-body { display: grid; grid-template-columns: 310px minmax(0, 1fr); }
 .term-steps { margin: 0; padding: 20px 0; border-right: 1px solid var(--border); list-style: none; counter-reset: step; }
 .term-steps li { display: flex; gap: 12px; padding: 8px 20px 8px 24px; color: var(--muted); font-size: 0.92rem; line-height: 1.4; counter-increment: step; transition: color .25s; }
 .term-steps li::before { content: counter(step); flex: none; width: 1.3em; color: var(--muted); }
@@ -602,6 +602,11 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .term.is-ready .term-log h3 { color: var(--muted); font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.86rem; letter-spacing: 0; }
 .term.is-ready .term-log h3::before { content: "# "; }
 .term.is-ready .term-note { display: none; }
+/* Who does the step: the platform, the AI or the visitor */
+.who { margin-left: 6px; padding: 1px 8px; border: 1px solid var(--dim); border-radius: 999px; color: var(--muted); font-family: var(--font-body); font-size: 0.74rem; font-weight: 400; white-space: nowrap; }
+.who-ai { border-color: var(--accent); color: var(--accent); }
+.who-you { border-color: #f0a070; color: #f0a070; }
+.term-steps .who { margin-left: auto; align-self: flex-start; }
 .term-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px; padding: 22px 28px; border-top: 1px solid var(--border); }
 .term-say { min-height: 4.95em; margin: 0; color: var(--muted); }
 .term-say b { color: var(--text); font-weight: 500; }
@@ -872,7 +877,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   /* On narrow screens there is one caption at a time, so that the picture stays in view */
   .is-live > #fixed > .container { justify-content: flex-start; padding-top: calc(60vh + 56px); background: none; }
   .is-live #fixed .section-head { margin-bottom: 14px; }
-  .is-live .beats li { display: none; padding: 0; border: 0; }
+  .is-live .beats li { display: none; padding: 0; border: 0; text-wrap: balance; }
   .is-live .beats .is-now { display: block; animation: film-line .3s ease; }
   .film-term, .film-phone { top: 80px; right: 0; left: 0; width: calc(100% - 32px); max-width: 480px; margin: 0 auto; }
   .film-term, .film-term.is-in { transform: none; }

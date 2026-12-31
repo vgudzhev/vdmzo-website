@@ -34,7 +34,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=14` and `script.js?v=14` (and `story.js?v=14`, `security.js?v=14` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=15` and `script.js?v=15` (and `story.js?v=15`, `security.js?v=15` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -124,7 +124,7 @@ In the last part (`#fixed`) there are windows over the picture (`.film` in the H
 
 The film has its own playhead (`follow` in `story.js`). It follows the scroll but never runs faster than `pace`, and it waits at `HOLD` until the visitor presses Approve or scrolls on with a new movement. So a quick swipe cannot jump over the call. The scroll itself is never blocked. The server moves only after the approval. Answer plays the call, Approve plays the rest, Reject says that nothing changes. The captions beside the picture say the same as the windows, so nothing is lost without them.
 
-- **Simulation** (`#demo`, `security.js`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer.
+- **Simulation** (`#demo`, `security.js`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer. Each step says who does it: the platform, the AI or you. Keep what is confirmed apart from what is only possible, and do not call a finding fixed without a check.
 
 Everything in the film and the simulation is invented and marked as a simulation. Do not add real vulnerabilities, addresses, companies or commands that look ready to copy. The numbers match: 40 reports, 23 findings, 3 need attention now, 20 can wait. The call is an example of how approval could be asked for; change it if the product asks in another way.
 

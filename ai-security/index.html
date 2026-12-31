@@ -27,7 +27,7 @@
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../styles.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -116,7 +116,7 @@
           <li data-from=".235">Only a few need attention now.</li>
           <li data-from=".3125">It asks you before anything changes.</li>
           <li data-from=".66">The approved fix is carried out.</li>
-          <li data-from=".815">The result is checked again.</li>
+          <li data-from=".815">It does not assume the fix worked. It checks.</li>
         </ol>
       </div>
     </section>
@@ -147,7 +147,8 @@
           <span class="out" data-in=".69">snapshot created</span>
           <span class="out" data-in=".78">libsample 2.4.1 → 2.4.3</span>
           <span class="cmd" data-in=".825">engineer verify DEMO-001</span>
-          <span class="ok" data-in=".85">fixed, checked with a new scan</span>
+          <span class="out" data-in=".845">new scan: DEMO-001 not found</span>
+          <span class="ok" data-in=".865">fixed</span>
         </div>
       </div>
       <p class="film-tag" data-in=".675" data-out=".838" aria-hidden="true">app-01 <b data-out=".775">libsample 2.4.1</b><b class="is-new" data-in=".775">libsample 2.4.3</b></p>
@@ -189,13 +190,13 @@
     <section class="section" id="demo">
       <div class="container">
         <h2 class="section-head reveal">Follow <mark>one finding</mark>.</h2>
-        <p class="section-lead reveal">A small company has a Linux server with an outdated software package. See what the engineer does with it, from the report to the record.</p>
+        <p class="section-lead reveal">A small company has a Linux server with an outdated software package. See what the engineer does with it, from the report to the record. The AI thinks and proposes, the platform controls what runs, and you approve.</p>
         <div class="term" id="term">
           <div class="term-bar"><p>AI Security Engineer — Investigation Demo</p><span class="stamp">Simulation</span></div>
           <div class="term-body">
             <ol class="term-log" tabindex="0" aria-label="Terminal with the steps of the simulation">
               <li>
-                <h3>Import the finding</h3>
+                <h3>Import the finding <span class="who who-platform">platform</span></h3>
                 <p class="term-note">Wazuh, a tool the company already uses, has reported an outdated package. The engineer takes the report in.</p>
                 <div class="lines">
                   <span class="cmd">engineer import --source wazuh</span>
@@ -206,7 +207,7 @@
                 </div>
               </li>
               <li>
-                <h3>Find the server</h3>
+                <h3>Find the server <span class="who who-platform">platform</span></h3>
                 <p class="term-note">The report names a machine. The engineer finds out which one it is and what it is for.</p>
                 <div class="lines">
                   <span class="cmd">engineer asset DEMO-001</span>
@@ -216,7 +217,7 @@
                 </div>
               </li>
               <li>
-                <h3>Get the context</h3>
+                <h3>Get the context <span class="who who-platform">platform</span></h3>
                 <p class="term-note">The same problem can be harmless on one server and serious on another. So the engineer looks at what is around it.</p>
                 <div class="lines">
                   <span class="cmd">engineer context app-01</span>
@@ -227,7 +228,7 @@
                 </div>
               </li>
               <li>
-                <h3>Confirm the finding</h3>
+                <h3>Confirm the finding <span class="who who-platform">platform</span></h3>
                 <p class="term-note">Reports are sometimes wrong. The engineer checks on the server itself before anyone spends time on it.</p>
                 <div class="lines">
                   <span class="cmd">engineer confirm DEMO-001</span>
@@ -238,17 +239,18 @@
                 </div>
               </li>
               <li>
-                <h3>Explain the risk</h3>
-                <p class="term-note">The IT team gets the reason in plain words, not only a number.</p>
+                <h3>Explain the risk <span class="who who-ai">AI</span></h3>
+                <p class="term-note">The IT team gets the reason in plain words, and sees what is known and what is not.</p>
                 <div class="lines">
                   <span class="cmd">engineer explain DEMO-001</span>
-                  <span class="out">The customer portal uses this package and is open to the internet.</span>
-                  <span class="out">Someone could use the fault to reach the orders database.</span>
+                  <span class="out kv"><b>confirmed</b> <span>the customer portal uses this package and is open to the internet</span></span>
+                  <span class="out kv"><b>unconfirmed</b> <span>that anyone has used the fault</span></span>
                   <span class="warn kv"><b>priority</b> <span>first of 23 open findings</span></span>
+                  <span class="out kv"><b>because</b> <span>app-01 is connected to the orders database</span></span>
                 </div>
               </li>
               <li>
-                <h3>Prepare the plan</h3>
+                <h3>Prepare the plan <span class="who who-ai">AI</span></h3>
                 <p class="term-note">Each step is written down, with the expected downtime and a way back.</p>
                 <div class="lines">
                   <span class="cmd">engineer plan DEMO-001</span>
@@ -260,7 +262,7 @@
                 </div>
               </li>
               <li>
-                <h3>Ask for approval</h3>
+                <h3>Ask for approval <span class="who who-you">you</span></h3>
                 <p class="term-note">The engineer stops here. Nothing changes until a person decides. In this demo, that person is you.</p>
                 <div class="lines">
                   <span class="warn">waiting for a person</span>
@@ -269,7 +271,7 @@
                 <p class="term-ask" hidden><button type="button" class="btn btn-sm btn-primary" data-answer="yes">Approve</button> <button type="button" class="btn btn-sm btn-ghost" data-answer="no">Reject</button></p>
               </li>
               <li>
-                <h3>Carry out the plan</h3>
+                <h3>Carry out the plan <span class="who who-platform">platform</span></h3>
                 <p class="term-note">Only the approved steps are done, in order. Here they are only simulated.</p>
                 <div class="lines">
                   <span class="cmd">engineer run DEMO-001 --simulate</span>
@@ -279,7 +281,7 @@
                 </div>
               </li>
               <li>
-                <h3>Check the result</h3>
+                <h3>Check the result <span class="who who-platform">platform</span></h3>
                 <p class="term-note">The check is separate from the change: is the problem gone, and does the portal still work?</p>
                 <div class="lines">
                   <span class="cmd">engineer verify DEMO-001</span>
@@ -290,7 +292,7 @@
                 </div>
               </li>
               <li>
-                <h3>Record the outcome</h3>
+                <h3>Record the outcome <span class="who who-platform">platform</span></h3>
                 <p class="term-note">What was found, who decided, what changed and how it was checked stay on record in your environment.</p>
                 <div class="lines">
                   <span class="cmd">engineer record DEMO-001</span>
@@ -399,8 +401,8 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=14" defer></script>
-  <script src="../story.js?v=14" defer></script>
-  <script src="../security.js?v=14" defer></script>
+  <script src="../script.js?v=15" defer></script>
+  <script src="../story.js?v=15" defer></script>
+  <script src="../security.js?v=15" defer></script>
 </body>
 </html>

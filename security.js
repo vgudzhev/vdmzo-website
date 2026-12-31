@@ -50,7 +50,7 @@
   side.setAttribute('aria-hidden', 'true');
   steps.forEach((step) => {
     const item = document.createElement('li');
-    item.textContent = step.querySelector('h3').textContent;
+    item.append(...step.querySelector('h3').cloneNode(true).childNodes);
     side.append(item);
   });
   log.before(side);
