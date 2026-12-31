@@ -34,7 +34,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=12` and `script.js?v=12` (and `story.js?v=12`, `security.js?v=12` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=13` and `script.js?v=13` (and `story.js?v=13`, `security.js?v=13` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -107,7 +107,7 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 
 "Connect the dots" on the Bulgarian page is a demonstration with an invented company, and the page says so. It moves only when the visitor clicks, and nothing is "fixed" until they approve. The names and options are in the HTML, the step messages in `MESSAGES` in `script.js`. Without JavaScript the page shows four short capability blocks instead.
 
-The first sections share one picture that follows the scroll, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through, evenly spaced. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. Only decoded frames are drawn, and the last one stays until the next is ready, so the picture never goes dark. Without JavaScript, with reduced motion, with data saving on or on very low screens, the script does nothing and the sections look like the rest of the site.
+The first sections share one picture that follows the scroll, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through, evenly spaced. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. Only decoded frames are drawn, and the last one stays until the next is ready, so the picture never goes dark. Without JavaScript the sections look like the rest of the site. They do so with reduced motion (an iPhone setting: Accessibility, Motion) or data saving too, but there the English page shows a button, `data-play`, that starts the moving version. On a phone held sideways the film starts when it is turned upright.
 
 The Bulgarian page runs through the 117 frames of the first version. Its five steps have one stop each, so the lights turn green on the approval.
 

@@ -462,6 +462,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   -webkit-mask-composite: source-in;
 }
 .story-stage > span { position: absolute; right: 24px; bottom: 16px; color: var(--muted); font-size: 0.82rem; }
+.story-play { margin-top: 1.4em; }
 .story-hint { position: absolute; left: 50%; bottom: 0; z-index: 1; padding-bottom: 46px; color: var(--muted); font-size: 0.82rem; transform: translateX(-50%); }
 .story-hint::after { content: ""; position: absolute; left: 50%; bottom: 0; height: 36px; border-left: 1px solid var(--accent); }
 .is-drawn .story-stage canvas { opacity: 1; }
@@ -962,6 +963,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* .is-moving: the visitor has asked for the moving version of the security page */
+  html:not(.is-moving) *, html:not(.is-moving) *::before, html:not(.is-moving) *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
