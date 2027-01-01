@@ -351,8 +351,13 @@
         }
         video.playbackRate = rates[scene] || 1;
         const mine = run;
-        const promise = video.play();
-        if (promise) promise.catch(() => { if (run === mine && !mine.done) useStill(); });
+        // Two frames after the page moved: in Safari's engine a video that starts together with the jump counts as off the screen and is held back
+        const begin = () => {
+          if (run !== mine || mine.still) return;
+          const promise = video.play();
+          if (promise) promise.catch(() => { if (run === mine && !mine.done) useStill(); });
+        };
+        window.requestAnimationFrame(() => window.requestAnimationFrame(begin));
       }
       texts();
       wake();
@@ -556,9 +561,9 @@
     let unlocked = false;
     const unlock = () => {
       if (unlocked) return;
-      if (broken || run || !video.paused || !video.readyState) return;
+      if (broken || (run && !run.still) || !video.paused || !video.readyState) return;
       const promise = video.play();
-      if (promise) promise.then(() => { unlocked = true; if (!run) video.pause(); }).catch(() => {});
+      if (promise) promise.then(() => { unlocked = true; if (!run || run.still) video.pause(); }).catch(() => {});
     };
     ['touchend', 'click'].forEach((name) => window.addEventListener(name, unlock, { passive: true }));
 
