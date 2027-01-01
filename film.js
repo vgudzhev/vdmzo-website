@@ -86,18 +86,27 @@
     video.preload = 'auto';
     video.tabIndex = -1;
     let broken = false; // no video here: the stills do the work
-    video.addEventListener('error', () => { broken = true; });
-    // An iPhone does not load a video before it plays, so fetch the whole file first. Until then the stills do the work
+    video.addEventListener('loadedmetadata', () => { if (scene > 0 && !run) rest(); });
     const source = `${story.dataset.film}film${kind}.mp4`;
     const load = (src) => {
       video.src = src;
       video.load();
-      if (scene > 0 && !run) rest();
     };
-    window.fetch(source).then((reply) => {
-      if (!reply.ok) throw new Error(reply.status);
-      return reply.blob();
-    }).then((file) => load(URL.createObjectURL(file))).catch(() => load(source));
+    video.addEventListener('error', () => {
+      if (video.src.startsWith('blob:')) load(source); // not from memory, then from the address
+      else {
+        broken = true;
+        useStill();
+      }
+    });
+    // An iPhone or iPad does not load a video before it plays, so fetch the whole file first. Until then the stills do the work
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (apple) {
+      window.fetch(source).then((reply) => {
+        if (!reply.ok) throw new Error(reply.status);
+        return reply.blob();
+      }).then((file) => load(URL.createObjectURL(file))).catch(() => load(source));
+    } else load(source);
     const stills = rests.map((_, i) => {
       const img = make('img', 'deck-still', picture);
       img.alt = '';
@@ -106,7 +115,11 @@
       img.src = i ? `${story.dataset.film}step-${i}${kind}.webp` : poster.currentSrc || poster.src;
       return img;
     });
-    const still = (n) => stills.forEach((img, i) => img.classList.toggle('is-on', i === n));
+    let on = 0; // the still that covers the video, -1 for none
+    const still = (n) => {
+      on = n;
+      stills.forEach((img, i) => img.classList.toggle('is-on', i === n));
+    };
     still(0);
 
     /* ---------- where things are ---------- */
@@ -178,7 +191,10 @@
       const k = clamp((n - a[0]) / (b[0] - a[0]));
       return a.slice(1).map((v, j) => v + (b[j + 1] - v) * k);
     };
-    const shown = () => (run && !run.still ? video.currentTime : rests[scene]) * 30;
+    const shown = () => {
+      if (on >= 0) return rests[on] * 30;
+      return (run && !run.still ? video.currentTime : rests[scene]) * 30;
+    };
     const find = (rows) => {
       const n = shown();
       let [x, y] = between(rows, n);
@@ -262,24 +278,32 @@
     const length = rests.map((_, i) => {
       const script = timed.flatMap(({ from, to }) => [from, to]).filter(([step]) => step === i).map(([, time]) => time);
       const told = slides.filter(({ from }) => from === i).map(({ tell }) => tell);
-      return Math.max(i ? (rests[i] - rests[i - 1]) / (rates[i] || 1) : 0, ...script, ...told) + 0.05;
+      return {
+        film: Math.max(i ? (rests[i] - rests[i - 1]) / (rates[i] || 1) : 0, ...script, ...told) + 0.05,
+        still: Math.max(0.7, ...script) + 0.05, // nothing to wait for
+      };
     });
     const tick = (time) => {
       const dt = last ? Math.max(0, Math.min(0.1, (time - last) / 1000)) : 0.016;
       last = time;
       if (run) {
         if (!run.still && !run.done) {
-          // The line is slow: after a moment go on with the still picture of this step
-          if (video.readyState < 3 || video.seeking) {
-            run.wait += dt;
-            if (run.wait > 0.9) useStill();
-          } else if (video.currentTime >= run.to - 0.02 || video.ended) {
+          const at = video.currentTime;
+          if (at >= run.to - 0.02 || video.ended) {
             video.pause();
             run.done = true;
-          } else if (stills.some((img) => img.classList.contains('is-on')) && video.currentTime > run.from) still(-1);
+          } else if (at !== run.at && !video.seeking) {
+            run.at = at;
+            run.wait = 0;
+            if (on >= 0 && at > run.from) still(-1);
+          } else {
+            // The line is slow or the phone holds the video back: after a moment go on with the still of this step
+            run.wait += dt;
+            if (run.wait > 0.9) useStill();
+          }
         }
-        if (run.still || run.done || (video.readyState >= 3 && !video.seeking)) run.time += dt * run.speed;
-        if (run.time >= length[scene] && (run.still || run.done)) run = undefined;
+        if (run.still || run.done || run.wait < 0.12) run.time += dt * run.speed; // the windows wait for the picture
+        if (run.time >= (run.still ? length[scene].still : length[scene].film) && (run.still || run.done)) run = undefined;
       }
       show();
       if (run) window.requestAnimationFrame(tick);
@@ -317,7 +341,7 @@
     // Run to the step from the one before it
     const play = () => {
       const from = rests[scene - 1];
-      const off = broken || video.readyState < 1; // no video, or not here yet
+      const off = broken || !video.src; // no video, or not here yet
       run = { from, to: rests[scene], time: 0, speed: 1, wait: 0, still: off };
       if (off) still(scene);
       else {

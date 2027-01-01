@@ -951,7 +951,8 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   .film-term, .film-term.is-in { transform: none; }
   .film .lines { height: 9.9em; }
   /* The call comes as a card at the bottom, near the thumb, in the place of the caption */
-  .deck:has(.film-phone.is-in) .slide-fixed > .container > * { visibility: hidden; }
+  .slide-fixed > .container > * { transition: visibility 0s .45s; } /* the caption comes back when the card is gone */
+  .deck:has(.film-phone.is-in) .slide-fixed > .container > * { visibility: hidden; transition-delay: 0s; }
   .film-phone { top: auto; bottom: 14px; bottom: max(100vh - 100svh + 14px, 40vh - 330px); height: auto; padding: 12px 18px 16px; border-radius: 20px; box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.7); transform: translateY(40px); }
   .film-phone.is-in { transform: none; }
   .film-screen { padding-top: 6px; }
@@ -988,6 +989,15 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   .is-live > .hero { padding-top: 90px; }
   .is-live > .section > .container, .is-live > .hero > .container { background: linear-gradient(transparent 40px, rgba(11, 12, 11, 0.84) 130px); }
   .slide:not(.slide-fixed) > .container::before { background: linear-gradient(transparent 40px, rgba(11, 12, 11, 0.84) 150px); }
+}
+
+/* The smallest phones: the first screen has to fit */
+@media (max-width: 1024px) and (max-height: 600px) and (orientation: portrait) {
+  .slide > .container { padding-top: 78px; padding-bottom: 14px; }
+  .slide h1 { margin-bottom: 0.4em; font-size: 1.65rem; }
+  .slide .lead { margin-bottom: 1em; font-size: 0.95rem; line-height: 1.5; }
+  .slide .hero-line { display: none; }
+  .slide .hero-note { margin-top: 0.9em; font-size: 0.8rem; line-height: 1.45; }
 }
 
 /* A phone turned on its side while the film is on: the text over a darker picture */
