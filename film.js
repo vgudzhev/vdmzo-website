@@ -417,7 +417,7 @@
     const step = (way) => {
       const busy = performance.now() - began;
       if (gliding) return;
-      if (way > 0 && run) { // the piece is still playing: finish it first, nothing is skipped
+      if (way > 0 && run && !answer) { // the piece is still playing: finish it first, nothing is skipped
         if (busy > 650) hurry(3);
         return;
       }

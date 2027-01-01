@@ -568,18 +568,19 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .film-tag b { display: none; color: #f0a070; font-weight: 400; }
 .film-tag .is-in { display: inline; }
 .film-tag .is-new { color: var(--accent); }
-.film-phone { top: 50%; right: clamp(90px, 66vw - 510px, 466px); display: flex; flex-direction: column; width: 268px; height: min(510px, 100vh - 170px); margin-top: 24px; padding: 18px 20px 22px; border: 1px solid #4a504a; border-radius: 38px; background: radial-gradient(120% 60% at 50% 0, #1c2817, transparent), #0d0f0d; box-shadow: inset 0 0 0 7px #1a1d1a, 0 40px 90px rgba(0, 0, 0, 0.7); text-align: center; pointer-events: auto; transform: translateY(-34%) rotate(5deg); }
+.film-phone { top: 50%; right: clamp(90px, 66vw - 486px, 490px); display: grid; grid-template-rows: auto minmax(0, 1fr); width: 268px; height: min(510px, 100vh - 170px); margin-top: 24px; padding: 18px 20px 22px; border: 1px solid #4a504a; border-radius: 38px; background: radial-gradient(120% 60% at 50% 0, #1c2817, transparent), #0d0f0d; box-shadow: inset 0 0 0 7px #1a1d1a, 0 40px 90px rgba(0, 0, 0, 0.7); text-align: center; pointer-events: auto; transform: translateY(-34%) rotate(5deg); }
 .film-phone.is-in { transform: translateY(-50%); }
-.film-phone p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.film-phone p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; text-wrap: balance; }
 .film .film-note { font-size: 0.8rem; }
 .film .film-who { margin-bottom: 6px; color: var(--text); font-family: var(--font-display); font-size: 1.2rem; line-height: 1.3; }
-.film-screen { flex: 1; display: none; flex-direction: column; min-height: 0; padding-top: 34px; }
-.film-phone[data-screen="ring"] [data-screen="ring"], .film-phone[data-screen="ask"] [data-screen="ask"], .film-phone[data-screen="yes"] [data-screen="yes"], .film-phone[data-screen="no"] [data-screen="no"] { display: flex; }
+/* All screens of the call lie in the same place, so the window keeps its size from the ring to the answer */
+.film-screen { grid-area: 2 / 1; display: flex; flex-direction: column; min-height: 0; padding-top: 34px; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s .25s; }
+.film-phone[data-screen="ring"] [data-screen="ring"], .film-phone[data-screen="ask"] [data-screen="ask"], .film-phone[data-screen="yes"] [data-screen="yes"], .film-phone[data-screen="no"] [data-screen="no"] { opacity: 1; visibility: inherit; transition: opacity .4s .15s ease, visibility 0s; }
 .film-phone .film-ask { margin-top: 14px; color: var(--text); }
 .film-answer { position: relative; align-self: center; display: grid; justify-items: center; gap: 12px; margin-top: auto; padding: 0 12px 6px; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.95rem; cursor: pointer; }
 .film-answer svg { box-sizing: content-box; padding: 21px; border-radius: 50%; background: var(--accent); fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; animation: film-ring 1.6s ease-out infinite; }
 .film-answer:hover svg { background: var(--accent-strong); }
-@keyframes film-ring { from { box-shadow: 0 0 0 0 rgba(166, 227, 91, 0.45); } to { box-shadow: 0 0 0 30px rgba(166, 227, 91, 0); } }
+@keyframes film-ring { from { box-shadow: 0 0 0 0 rgba(166, 227, 91, 0.45); } to { box-shadow: 0 0 0 14px rgba(166, 227, 91, 0); } }
 .film-phone.is-in[data-screen="ring"] { animation: film-shake 1.6s .5s linear infinite; }
 @keyframes film-shake { 0%, 32%, 100% { translate: 0; } 4%, 12%, 20%, 28% { translate: -3px; } 8%, 16%, 24% { translate: 3px; } }
 .film-voice { display: flex; align-items: center; justify-content: center; gap: 4px; height: 34px; margin: 6px 0 14px !important; }
@@ -591,10 +592,11 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .is-said .film-voice i { animation-play-state: paused; transform: scaleY(0.12); animation-name: none; }
 /* What the engineer says comes one sentence after another */
 .film-says { display: grid; gap: 10px; text-wrap: balance; }
-.film-says > p, .film-keys { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease, visibility 0s .45s; }
-.film-says > .is-in, .film-keys.is-in { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.film-says > p { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease, visibility 0s .45s; }
+.film-says > .is-in { opacity: 1; visibility: inherit; transform: none; transition-delay: 0s; }
 .film-says > .is-in:last-child, .film-says > .is-in:not(:has(+ .is-in)) { color: var(--text); }
-.is-said .film-keys .btn-primary { animation: film-ring 1.6s ease-out infinite; }
+.is-said .film-keys .btn-primary { animation: film-press 1.6s ease-out infinite; }
+@keyframes film-press { from { box-shadow: 0 0 0 0 rgba(166, 227, 91, 0.5); } to { box-shadow: 0 0 0 8px rgba(166, 227, 91, 0); } }
 /* Rings around the lamp of the server that is waiting */
 .film-pulse { position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; transition: opacity .4s ease; }
 .film-pulse::before, .film-pulse::after { content: ""; position: absolute; width: 110px; height: 110px; margin: -55px; border: 1.5px solid #f0a070; border-radius: 50%; animation: film-wave 2.2s ease-out infinite; }
@@ -607,6 +609,10 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .is-pressed .film-keys .btn-primary { transform: scale(0.95); background: var(--accent-strong); }
 .film-screen[data-screen="yes"], .film-screen[data-screen="no"] { justify-content: center; padding: 0 0 40px; }
 .film-screen[data-screen="yes"]::before { content: ""; align-self: center; width: 26px; height: 14px; margin-bottom: 30px; border: solid var(--accent); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+/* Where the call would cover it, the terminal makes room: one window at a time */
+@media (max-width: 1399px) {
+  .film:has(.film-phone.is-in) .film-term { opacity: 0; visibility: hidden; transform: translateY(-16px); transition-delay: 0s, 0s, .5s; }
+}
 
 /* Security page: terminal lines, in the film and in the simulation */
 .fine { max-width: 760px; margin: 28px auto 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
@@ -955,8 +961,11 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   .deck:has(.film-phone.is-in) .slide-fixed > .container > * { visibility: hidden; transition-delay: 0s; }
   .film-phone { top: auto; bottom: 14px; bottom: max(100vh - 100svh + 14px, 40vh - 330px); height: auto; padding: 12px 18px 16px; border-radius: 20px; box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.7); transform: translateY(40px); }
   .film-phone.is-in { transform: none; }
-  .film-screen { padding-top: 6px; }
-  .film-answer { margin-top: 18px; }
+  /* The label would show through the terminal */
+  .deck-note { transition: opacity .3s ease; }
+  .deck:has(.film-term.is-in) .deck-note { opacity: 0; }
+  .film-screen { padding-top: 8px; }
+  .film-answer { gap: 14px; padding-bottom: 0; }
   .film-voice { height: 24px; margin: 0 0 6px !important; }
   .film-voice i { height: 20px; }
   /* One sentence at a time, so that the picture stays in view */

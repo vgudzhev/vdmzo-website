@@ -35,7 +35,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=16` and `script.js?v=16` (and `film.js?v=16`, `story.js?v=16`, `security.js?v=16` on the security pages). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=17` and `script.js?v=17` (and `film.js?v=17`, `story.js?v=17`, `security.js?v=17` on the security pages). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
