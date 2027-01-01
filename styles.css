@@ -493,22 +493,18 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .beats li { padding-top: 18px; border-top: 2px solid var(--border); font-family: var(--font-display); line-height: 1.45; }
 
 /* English security page: one scroll is one step. film.js adds .deck and puts the texts on a stage over the film */
-.deck { position: relative; }
+.deck { position: relative; touch-action: pinch-zoom; }
 .deck > section { display: block; height: calc(var(--steps) * 100vh); min-height: 0; padding: 0; border: 0; background: none; }
 .deck > section > * { display: none; }
 .deck-track { position: absolute; inset: 0; pointer-events: none; }
 .deck-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.deck-picture {
-  --fade: 58%;
+.deck-picture { --fade: 58%; position: absolute; inset: 44px 0 -44px auto; width: 66%; height: 100%; transition: --fade 1.2s ease; }
+/* The edges fade into the page. A cover over the video is lighter for the browser than a mask on it */
+.deck-picture::after {
+  content: "";
   position: absolute;
-  inset: 44px 0 -44px auto;
-  width: 66%;
-  height: 100%;
-  mask-image: linear-gradient(90deg, transparent 4%, #000 var(--fade)), linear-gradient(rgba(0, 0, 0, 0.12) 28px, #000 176px, #000 70%, transparent 95%);
-  mask-composite: intersect;
-  -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 var(--fade)), linear-gradient(rgba(0, 0, 0, 0.12) 28px, #000 176px, #000 70%, transparent 95%);
-  -webkit-mask-composite: source-in;
-  transition: --fade 1.2s ease;
+  inset: -1px;
+  background: linear-gradient(90deg, var(--bg) 4%, rgba(11, 12, 11, 0) var(--fade)), linear-gradient(rgba(11, 12, 11, 0.88) 28px, rgba(11, 12, 11, 0) 176px, rgba(11, 12, 11, 0) 70%, var(--bg) 95%);
 }
 @property --fade { syntax: "<percentage>"; inherits: true; initial-value: 58%; }
 .is-open .deck-picture { --fade: 42%; }
@@ -926,13 +922,8 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   }
   .story-stage > span { top: 76px; right: 16px; bottom: auto; }
   .story-hint { display: none; }
-  .deck-picture {
-    inset: 40px 0 auto;
-    width: 100%;
-    height: 60vh;
-    mask-image: linear-gradient(rgba(0, 0, 0, 0.35) 20px, #000 110px, #000 55%, transparent);
-    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.35) 20px, #000 110px, #000 55%, transparent);
-  }
+  .deck-picture { inset: 40px 0 auto; width: 100%; height: 60vh; }
+  .deck-picture::after { background: linear-gradient(rgba(11, 12, 11, 0.65) 20px, rgba(11, 12, 11, 0) 110px, rgba(11, 12, 11, 0) 55%, var(--bg) 99%); }
   .deck-still.is-poster { object-position: 44.4% 50%; } /* the same cut as in the film for phones */
   .deck-note { top: 76px; right: 16px; bottom: auto; }
   .deck-hint { display: none; }
@@ -997,6 +988,17 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
   .is-live > .hero { padding-top: 90px; }
   .is-live > .section > .container, .is-live > .hero > .container { background: linear-gradient(transparent 40px, rgba(11, 12, 11, 0.84) 130px); }
   .slide:not(.slide-fixed) > .container::before { background: linear-gradient(transparent 40px, rgba(11, 12, 11, 0.84) 150px); }
+}
+
+/* A phone turned on its side while the film is on: the text over a darker picture */
+@media (max-height: 520px) and (orientation: landscape) {
+  .deck-picture { inset: 0; width: 100%; height: 100%; opacity: 0.45; }
+  .slide, .slide-fixed > .container { align-items: center; justify-content: center; }
+  .slide > .container { padding-top: 72px; padding-bottom: 12px; font-size: 0.85rem; }
+  .slide h1, .slide h2 { font-size: 1.5rem; }
+  .slide .lead, .slide .split-text p { margin-bottom: 0.6em; font-size: 0.85rem; line-height: 1.45; }
+  .slide .hero-note, .film-term, .film-tag { display: none; }
+  .film-phone { bottom: 8px; }
 }
 
 @media (max-width: 900px) {

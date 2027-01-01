@@ -87,23 +87,25 @@
     video.tabIndex = -1;
     let broken = false; // no video here: the stills do the work
     video.addEventListener('error', () => { broken = true; });
-    video.src = `${story.dataset.film}film${kind}.mp4`;
-    video.load();
+    // An iPhone does not load a video before it plays, so fetch the whole file first. Until then the stills do the work
+    const source = `${story.dataset.film}film${kind}.mp4`;
+    const load = (src) => {
+      video.src = src;
+      video.load();
+      if (scene > 0 && !run) rest();
+    };
+    window.fetch(source).then((reply) => {
+      if (!reply.ok) throw new Error(reply.status);
+      return reply.blob();
+    }).then((file) => load(URL.createObjectURL(file))).catch(() => load(source));
     const stills = rests.map((_, i) => {
       const img = make('img', 'deck-still', picture);
       img.alt = '';
       img.decoding = 'async';
-      if (!i) {
-        img.classList.add('is-poster');
-        img.src = poster.currentSrc || poster.src;
-      }
+      if (!i) img.classList.add('is-poster');
+      img.src = i ? `${story.dataset.film}step-${i}${kind}.webp` : poster.currentSrc || poster.src;
       return img;
     });
-    const loadStills = () => stills.forEach((img, i) => {
-      if (!img.getAttribute('src')) img.src = `${story.dataset.film}step-${i}${kind}.webp`;
-    });
-    video.addEventListener('canplaythrough', loadStills, { once: true });
-    window.setTimeout(loadStills, 4000);
     const still = (n) => stills.forEach((img, i) => img.classList.toggle('is-on', i === n));
     still(0);
 
@@ -300,7 +302,7 @@
       run = undefined;
       video.pause();
       still(scene);
-      if (!broken) {
+      if (!broken && video.readyState) {
         const mine = scene;
         const ready = () => { if (!run && scene === mine && scene > 0 && video.readyState >= 2) still(-1); };
         if (Math.abs(video.currentTime - rests[scene]) < 0.05) ready();
@@ -315,8 +317,9 @@
     // Run to the step from the one before it
     const play = () => {
       const from = rests[scene - 1];
-      run = { from, to: rests[scene], time: 0, speed: 1, wait: 0, still: broken };
-      if (broken) still(scene);
+      const off = broken || video.readyState < 1; // no video, or not here yet
+      run = { from, to: rests[scene], time: 0, speed: 1, wait: 0, still: off };
+      if (off) still(scene);
       else {
         if (Math.abs(video.currentTime - from) > 0.12) {
           still(scene - 1);
@@ -526,12 +529,14 @@
     });
 
     // With low power mode an iPhone plays a video only after a touch: use the first one
+    let unlocked = false;
     const unlock = () => {
-      if (broken || run || !video.paused) return;
+      if (unlocked) return;
+      if (broken || run || !video.paused || !video.readyState) return;
       const promise = video.play();
-      if (promise) promise.then(() => { if (!run) video.pause(); }).catch(() => {});
+      if (promise) promise.then(() => { unlocked = true; if (!run) video.pause(); }).catch(() => {});
     };
-    ['touchend', 'click'].forEach((name) => window.addEventListener(name, unlock, { once: true, passive: true }));
+    ['touchend', 'click'].forEach((name) => window.addEventListener(name, unlock, { passive: true }));
 
     /* ---------- begin ---------- */
     measure();
