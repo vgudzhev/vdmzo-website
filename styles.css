@@ -601,6 +601,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 0.82rem; text-alig
 .film-pulse { position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; transition: opacity .4s ease; }
 .film-pulse::before, .film-pulse::after { content: ""; position: absolute; width: 110px; height: 110px; margin: -55px; border: 1.5px solid #f0a070; border-radius: 50%; animation: film-wave 2.2s ease-out infinite; }
 .film-pulse::after { animation-delay: -1.1s; }
+.film:has([data-screen="yes"].film-phone) .film-pulse::before, .film:has([data-screen="yes"].film-phone) .film-pulse::after { border-color: var(--accent); transition: border-color .3s .9s; }
 @keyframes film-wave { from { opacity: 0.9; transform: scale(0.15); } to { opacity: 0; transform: scale(1); } }
 @keyframes film-voice { from { transform: scaleY(0.12); } to { transform: scaleY(0.85); } }
 .film-keys { display: grid; gap: 10px; margin-top: auto; }

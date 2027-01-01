@@ -27,7 +27,7 @@
 
   <link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=17">
+  <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,7 +57,7 @@
          first and the text after so many seconds. data-stops: where the film stands at each
          step, in seconds. data-rates: how fast it runs there.
          Without the script they are ordinary sections. -->
-    <div class="story" id="story" data-film="../assets/film/" data-stops="0 1.7 5.7 7.2 9 10.4 14.6 18.1 20.9" data-rates="1 1 1 1 1 1 .8 1 1" data-hint="Scroll" data-play="Play the animation">
+    <div class="story" id="story" data-film="../assets/film/" data-stops="0 1.7 5.7 7.2 9 10.4 11.9 15.5 16.8 20.3 23.1" data-rates="1 1 1 1 1 1 1 1 1 1 1" data-hint="Scroll" data-play="Play the animation">
     <!-- The product: the first screen -->
     <section class="hero hero-scene" id="product">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -108,14 +108,14 @@
     </section>
 
     <!-- From finding to fixed: one caption for each part of the shot -->
-    <section class="section section-alt" id="fixed" data-steps="6">
+    <section class="section section-alt" id="fixed" data-steps="8">
       <div class="container">
         <h2 class="section-head reveal">From finding to <mark>fixed</mark>.</h2>
         <ol class="beats">
           <li>Your tools report what they find.</li>
           <li>The engineer checks what is real.</li>
           <li>Only a few need attention now.</li>
-          <li>It asks you before anything changes.</li>
+          <li data-steps="3">It asks you before anything changes.</li>
           <li>The approved fix is carried out.</li>
           <li>It does not assume the fix worked. It checks.</li>
         </ol>
@@ -123,13 +123,14 @@
     </section>
 
     <!-- Windows over the picture: a terminal, a call and the question for approval. data-in and data-out
-         say when each thing shows: "6 1.8" is 1.8 seconds after step 6 began (the first screen is step 0).
+         say when each thing shows: "7 2" is 2 seconds after step 7 began (the first screen is step 0).
+         The call has three steps of its own: it rings, it asks, it is approved. Each waits for a scroll or a button.
          data-lamp and data-server say where the machine and the marked server are in the film
          (picture, across, down); data-cut says where the narrower film for phones begins.
          The captions say the same, so without the script nothing is missing. All of it is invented -->
-    <div class="film" data-call="6" data-answered="1.7" data-said="4.2" data-lamp="171 .630 .486 175 .631 .486 179 .635 .485 183 .650 .483 187 .675 .480 191 .699 .479 195 .714 .479 199 .720 .481 203 .721 .482 207 .720 .482 211 .720 .482 215 .719 .482 219 .719 .481 223 .719 .481 227 .718 .481 231 .718 .481 235 .717 .480 239 .716 .480 243 .715 .480 247 .714 .479 251 .714 .479 255 .713 .478 259 .712 .478 263 .712 .477 267 .712 .477 271 .712 .477 275 .711 .476 279 .711 .475 283 .716 .462 287 .729 .432 291 .747 .381 295 .768 .315 299 .786 .246 303 .800 .188 307 .808 .152 311 .811 .137 315 .812 .136 319 .813 .131 323 .815 .123 324 .816 .120" data-server="312 .660 .690 316 .660 .690 320 .661 .688 324 .662 .686 328 .662 .684 332 .663 .682 336 .664 .680 340 .664 .678 344 .664 .676 348 .663 .675 352 .662 .674 356 .661 .674 360 .660 .675 364 .658 .676 368 .655 .679 372 .653 .683 376 .654 .689 380 .655 .697 384 .657 .706 388 .658 .716 392 .658 .728 396 .658 .739 400 .657 .749 404 .656 .757 408 .658 .761 412 .663 .762 416 .668 .760 420 .672 .757 424 .674 .753 428 .673 .750 432 .672 .748 436 .670 .747 440 .670 .747 444 .667 .746 448 .661 .744 452 .645 .739 456 .617 .725 460 .583 .702 464 .547 .674 468 .515 .652 472 .490 .637 476 .475 .630 480 .472 .629 484 .471 .630 488 .471 .630 492 .470 .630 496 .469 .629 500 .469 .629 504 .468 .628 508 .467 .628 512 .467 .627 516 .466 .626 520 .466 .626 524 .466 .625 528 .465 .625 532 .465 .625 536 .465 .625 540 .465 .625 544 .465 .625 548 .467 .625 552 .478 .631 556 .515 .647 558 .545 .662" data-cut="0 .160 40 .160 44 .162 48 .165 56 .167 60 .169 64 .173 68 .179 72 .186 76 .195 80 .204 84 .213 88 .222 92 .231 96 .240 100 .249 104 .257 108 .265 112 .272 116 .278 120 .280 171 .280 184 .278 188 .273 192 .266 196 .257 200 .249 204 .244 208 .241 216 .240 270 .240 312 .240 438 .240 543 .240 556 .239 560 .235 564 .225 568 .212 572 .197 576 .184 580 .180 596 .180 600 .191 604 .209 608 .225 612 .236 616 .240 627 .240" hidden>
-      <svg class="film-link" data-in="3 .15" data-out="7 .1" aria-hidden="true"><path/><circle r="4"/></svg>
-      <i class="film-pulse" data-in="6 .2" data-out="7 .2" aria-hidden="true"></i>
+    <div class="film" data-call="7" data-said="3.5" data-lamp="171 .630 .486 175 .631 .486 179 .635 .485 183 .650 .483 187 .675 .480 191 .699 .479 195 .714 .479 199 .720 .481 203 .721 .482 207 .720 .482 211 .720 .482 215 .719 .482 219 .719 .481 223 .719 .481 227 .718 .481 231 .718 .481 235 .717 .480 239 .716 .480 243 .715 .480 247 .714 .479 251 .714 .479 255 .713 .478 259 .712 .478 263 .712 .477 267 .712 .477 271 .712 .477 275 .711 .476 279 .711 .475 283 .716 .462 287 .729 .432 291 .747 .381 295 .768 .315 299 .786 .246 303 .800 .188 307 .808 .152 311 .811 .137 315 .812 .134 319 .815 .125 323 .819 .108 324 .820 .102" data-server="312 .660 .690 316 .661 .689 320 .662 .687 324 .663 .683 328 .663 .680 332 .664 .678 336 .663 .676 340 .662 .674 344 .661 .674 348 .660 .674 352 .659 .675 356 .658 .675 360 .658 .675 364 .658 .676 368 .657 .676 372 .656 .678 376 .655 .680 380 .653 .682 384 .653 .686 388 .654 .691 392 .655 .696 396 .656 .703 400 .657 .710 404 .658 .719 408 .658 .727 412 .658 .736 416 .657 .745 420 .657 .752 424 .656 .757 428 .658 .761 432 .661 .762 436 .666 .762 440 .670 .759 444 .673 .756 448 .674 .753 452 .673 .750 456 .672 .749 460 .671 .748 464 .670 .747 468 .670 .747 472 .670 .747 476 .670 .747 480 .670 .747 484 .670 .747 488 .670 .747 492 .670 .747 496 .670 .747 500 .670 .747 504 .670 .747 508 .669 .746 512 .665 .745 516 .654 .742 520 .632 .734 524 .600 .715 528 .565 .688 532 .530 .662 536 .501 .643 540 .481 .632 544 .472 .629 548 .472 .629 552 .471 .630 556 .470 .630 560 .470 .630 564 .469 .629 568 .468 .629 572 .468 .628 576 .467 .627 580 .466 .627 584 .466 .626 588 .466 .625 592 .465 .625 596 .465 .625 600 .465 .625 604 .465 .625 608 .465 .625 612 .465 .625 616 .470 .627 620 .493 .637 624 .545 .662" data-cut="0 .160 40 .160 44 .162 48 .165 56 .167 60 .169 64 .173 68 .179 72 .186 76 .195 80 .204 84 .213 88 .222 92 .231 96 .240 100 .249 104 .257 108 .265 112 .272 116 .278 120 .280 171 .280 184 .278 188 .273 192 .266 196 .257 200 .249 204 .244 208 .241 216 .240 270 .240 312 .240 357 .240 465 .240 504 .240 609 .240 620 .240 624 .238 628 .231 632 .219 636 .204 640 .190 644 .181 660 .180 664 .184 668 .200 672 .218 676 .232 680 .239 693 .240" hidden>
+      <svg class="film-link" data-in="3 .15" data-out="9 .05" aria-hidden="true"><path/><circle r="4"/></svg>
+      <i class="film-pulse" data-in="6 .2" data-out="9 .05" aria-hidden="true"></i>
       <div class="film-term" data-in="3 .1" aria-hidden="true">
         <p class="film-bar">AI Security Engineer <span class="stamp">Simulation</span></p>
         <div class="lines">
@@ -144,17 +145,17 @@
           <span class="out" data-in="5 1.15">app-01: libsample 2.4.1 → 2.4.3</span>
           <span class="out" data-in="5 1.5">about 1 minute offline, way back ready</span>
           <span class="warn" data-in="5 1.9">waiting for a person</span>
-          <span class="ok" data-in="7 .05">approved, for this plan only</span>
-          <span class="cmd" data-in="7 .8">engineer run DEMO-001</span>
-          <span class="out" data-in="7 1.3">snapshot created</span>
-          <span class="out" data-in="7 2.9">libsample 2.4.1 → 2.4.3</span>
-          <span class="cmd" data-in="8 .1">engineer verify DEMO-001</span>
-          <span class="out" data-in="8 1.4">new scan: DEMO-001 not found</span>
-          <span class="ok" data-in="8 2.1">fixed</span>
+          <span class="ok" data-in="8 .1">approved, for this plan only</span>
+          <span class="cmd" data-in="9 .15">engineer run DEMO-001</span>
+          <span class="out" data-in="9 .9">snapshot created</span>
+          <span class="out" data-in="9 2.9">libsample 2.4.1 → 2.4.3</span>
+          <span class="cmd" data-in="10 .1">engineer verify DEMO-001</span>
+          <span class="out" data-in="10 1.4">new scan: DEMO-001 not found</span>
+          <span class="ok" data-in="10 2.1">fixed</span>
         </div>
       </div>
-      <p class="film-tag" data-in="7 1.5" data-out="8 .2" aria-hidden="true">app-01 <b data-out="7 2.7">libsample 2.4.1</b><b class="is-new" data-in="7 2.7">libsample 2.4.3</b></p>
-      <div class="film-phone" data-in="6 .05" data-out="7 .75" role="group" aria-label="Simulated call from the AI Security Engineer">
+      <p class="film-tag" data-in="9 1.5" data-out="10 .2" aria-hidden="true">app-01 <b data-out="9 2.7">libsample 2.4.1</b><b class="is-new" data-in="9 2.7">libsample 2.4.3</b></p>
+      <div class="film-phone" data-in="6 .05" data-out="9 .05" role="group" aria-label="Simulated call from the AI Security Engineer">
         <p class="film-note">Simulation</p>
         <div class="film-screen" data-screen="ring">
           <p class="film-who">AI Security Engineer</p>
@@ -165,8 +166,8 @@
           <p class="film-who">AI Security Engineer</p>
           <p class="film-voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="film-time">0:00</span></p>
           <div class="film-says">
-            <p data-in="6 1.8">app-01 runs an outdated package, and it is open to the internet.</p>
-            <p data-in="6 3.4">The fix takes about 1&nbsp;minute, and I can undo it.</p>
+            <p data-in="7 .3">app-01 runs an outdated package, and it is open to the internet.</p>
+            <p data-in="7 2">The fix takes about 1&nbsp;minute, and I can undo it.</p>
           </div>
           <div class="film-keys">
             <p class="film-ask">Nothing changes until you decide.</p>
@@ -176,7 +177,7 @@
         </div>
         <div class="film-screen" data-screen="yes" role="status">
           <p class="film-who">Approved</p>
-          <p>For this plan only. The engineer starts now.</p>
+          <p>For this plan only.<br>The engineer can start now.</p>
         </div>
         <div class="film-screen" data-screen="no" role="status">
           <p class="film-who">Rejected</p>
@@ -402,8 +403,8 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=17" defer></script>
-  <script src="../film.js?v=17" defer></script>
-  <script src="../security.js?v=17" defer></script>
+  <script src="../script.js?v=18" defer></script>
+  <script src="../film.js?v=18" defer></script>
+  <script src="../security.js?v=18" defer></script>
 </body>
 </html>

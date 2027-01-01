@@ -71,6 +71,7 @@
     hint.setAttribute('aria-hidden', 'true');
     hint.textContent = story.dataset.hint;
     const beats = [...front.querySelectorAll('.beats li')];
+    const captions = beats.flatMap((el, i) => Array(Number(el.dataset.steps || 1)).fill(i)); // which caption each of the last steps has
     story.classList.add('deck');
     root.classList.add('is-steps');
 
@@ -168,8 +169,7 @@
       el, from: moment(el.dataset.in, [-1, 0]), to: moment(el.dataset.out, [99, 0]),
     }));
     const past = ([step, time]) => scene > step || (scene === step && seconds() >= time);
-    const CALL = Number(windows.dataset.call); // the step with the call
-    const ANSWERED = [CALL, Number(windows.dataset.answered)];
+    const CALL = Number(windows.dataset.call); // the step that asks; before it the phone rings, after it the plan is approved
     const SAID = [CALL, Number(windows.dataset.said)];
     const [all, ...counting] = counter.dataset.count.split(' ').map(Number); // number, step, from, to
     let answer = ''; // what the visitor pressed
@@ -237,7 +237,7 @@
       timed.forEach(({ el, from, to }) => el.classList.toggle('is-in', past(from) && !past(to)));
       let screen = 'ring';
       if (scene > CALL) screen = 'yes';
-      else if (past(ANSWERED)) screen = answer || 'ask';
+      else if (scene === CALL) screen = answer || 'ask';
       if (phone.dataset.screen !== screen) phone.dataset.screen = screen;
       if (screen !== 'ask' || scene !== CALL) since = undefined;
       else if (since === undefined) {
@@ -264,7 +264,7 @@
         slide.classList.toggle('is-now', scene >= from && scene <= to);
         slide.classList.toggle('is-past', scene > to);
       });
-      const beat = scene - (STEPS - beats.length);
+      const beat = captions[scene - (STEPS - captions.length)] ?? -1;
       beats.forEach((el, i) => {
         el.classList.toggle('is-now', i === beat);
         el.classList.toggle('is-done', i < beat);
@@ -289,6 +289,10 @@
       if (run) {
         if (!run.still && !run.done) {
           const at = video.currentTime;
+          if (run.behind && at >= run.from) {
+            run.behind = false;
+            video.playbackRate = rates[scene] || 1;
+          }
           if (at >= run.to - 0.02 || video.ended) {
             video.pause();
             run.done = true;
@@ -302,7 +306,8 @@
             if (run.wait > 0.9) useStill();
           }
         }
-        if (run.still || run.done || run.wait < 0.12) run.time += dt * run.speed; // the windows wait for the picture
+        // The windows wait for the picture
+        if (run.still || run.done || run.wait < 0.12) run.time = run.behind ? Math.min(0.3, run.time + dt) : run.time + dt;
         if (run.time >= (run.still ? length[scene].still : length[scene].film) && (run.still || run.done)) run = undefined;
       }
       show();
@@ -342,14 +347,16 @@
     const play = () => {
       const from = rests[scene - 1];
       const off = broken || !video.src; // no video, or not here yet
-      run = { from, to: rests[scene], time: 0, speed: 1, wait: 0, still: off };
+      // The piece before this one still plays: the film does not jump, it runs quickly to its end and goes on
+      const behind = Boolean(!off && run && !run.still && on < 0 && video.currentTime < from && video.currentTime >= (rests[scene - 2] || 0));
+      run = { from, to: rests[scene], time: 0, wait: 0, still: off, behind };
       if (off) still(scene);
       else {
-        if (Math.abs(video.currentTime - from) > 0.12) {
+        if (!behind && Math.abs(video.currentTime - from) > 0.12) {
           still(scene - 1);
           video.currentTime = from;
         }
-        video.playbackRate = rates[scene] || 1;
+        video.playbackRate = behind ? 3 : rates[scene] || 1;
         const mine = run;
         // Two frames after the page moved: in Safari's engine a video that starts together with the jump counts as off the screen and is held back
         const begin = () => {
@@ -361,10 +368,6 @@
       }
       texts();
       wake();
-    };
-    const hurry = (speed) => {
-      run.speed = speed;
-      if (!run.still) video.playbackRate = Math.min(4, (rates[scene] || 1) * speed);
     };
 
     /* ---------- moving the page ---------- */
@@ -417,11 +420,7 @@
     const step = (way) => {
       const busy = performance.now() - began;
       if (gliding) return;
-      if (way > 0 && run && !answer) { // the piece is still playing: finish it first, nothing is skipped
-        if (busy > 650) hurry(3);
-        return;
-      }
-      if (way < 0 && busy < 350) return;
+      if (busy < (way > 0 && !answer ? 800 : 350)) return; // the same scroll, or the next one in a hurry
       go(now + way);
     };
 
@@ -542,13 +541,12 @@
       const button = e.target.closest('button');
       if (!button) return;
       if ('go' in button.dataset) { // the call is answered sooner
-        if (run && run.time < ANSWERED[1]) run.time = ANSWERED[1];
-        wake();
+        go(CALL);
+        return;
       }
       if (!button.dataset.answer) return;
       answer = button.dataset.answer;
       if (answer === 'yes') {
-        run = undefined;
         go(CALL + 1);
       } else wake();
       // The pressed button is gone, so the keyboard continues from the captions
