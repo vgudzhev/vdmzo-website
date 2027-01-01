@@ -15,14 +15,15 @@ privacy.html               privacy page
 bg/                        the same five pages in Bulgarian
 404.html                   not-found page, both languages
 styles.css          all styling, shared; brand tokens are at the top in :root
-story.js            the picture that follows the scroll, security page only
+film.js             one scroll is one step, English security page only
+story.js            the picture that follows the scroll, Bulgarian security page only
 security.js         the simulation in the terminal, English security page only
 script.js           nav, scroll reveal, form and its messages in both languages, shared
 sitemap.xml         all pages with their language alternates
 robots.txt
 assets/             favicon, pictures and social share images (one per language)
-assets/story/       frames for story.js: l full picture, s narrower crop for phones;
-                    alarm, work and call are extra shots, used on the English page only
+assets/film/        the film for film.js, a narrower cut for phones and a still for each step
+assets/story/       frames for story.js: l full picture, s narrower crop for phones
 assets/fonts/       self-hosted Montserrat and Inter, Latin and Cyrillic, with licences
 ```
 
@@ -34,7 +35,7 @@ All links between files are relative, so the site works at both `vdmzo.com/` and
 
 ## Changing styles.css or script.js
 
-Pages load them as `styles.css?v=15` and `script.js?v=15` (and `story.js?v=15`, `security.js?v=15` on the security page). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
+Pages load them as `styles.css?v=16` and `script.js?v=16` (and `film.js?v=16`, `story.js?v=16`, `security.js?v=16` on the security pages). When you change either file, raise the number in every HTML file, including `404.html`. Otherwise returning visitors can get the new page with an old, cached stylesheet, and the layout breaks.
 
 ## Run locally
 
@@ -107,22 +108,16 @@ The brand sign is the lime marker: one marked word in a heading (`<mark>`), and 
 
 "Connect the dots" on the Bulgarian page is a demonstration with an invented company, and the page says so. It moves only when the visitor clicks, and nothing is "fixed" until they approve. The names and options are in the HTML, the step messages in `MESSAGES` in `script.js`. Without JavaScript the page shows four short capability blocks instead.
 
-The first sections share one picture that follows the scroll, drawn on a canvas by `story.js`. `data-frames` on each section says which frames it runs through, evenly spaced. Frame 0 is the same view as `server-room.webp`, so the start is sharp before the frames arrive. Only decoded frames are drawn, and the last one stays until the next is ready, so the picture never goes dark. Without JavaScript the sections look like the rest of the site. They do so with reduced motion (an iPhone setting: Accessibility, Motion) or data saving too, but there the English page shows a button, `data-play`, that starts the moving version. On a phone held sideways the film starts when it is turned upright.
+The two languages have two versions of the film. Without JavaScript both pages look like the rest of the site. They do so with reduced motion (an iPhone setting: Accessibility, Motion) or data saving too, but there the English page shows a button, `data-play`, that starts the moving version. On a phone held sideways the film starts when it is turned upright.
 
-The Bulgarian page runs through the 117 frames of the first version. Its five steps have one stop each, so the lights turn green on the approval.
+**Bulgarian page** (`story.js`): the first version. One picture follows the scroll, drawn on a canvas from the 117 frames in `assets/story`. `data-frames` on each section says which frames it runs through, evenly spaced. Only decoded frames are drawn, and the last one stays until the next is ready. Its five steps have one stop each, so the lights turn green on the approval.
 
-The English page opens with the product (`#product`), then the use case: the problem, the data, from finding to fixed, the simulation (`#demo`) and the form. Nothing else: the picture is the point of the page. `data-shots` lists its 193 frames in order, so a shot can be put between others without renaming files:
+**English page** (`film.js`): one scroll is one step. A swipe, a turn of the wheel or a key starts the next piece of one film, `assets/film/film.mp4` (`film-phone.mp4` is a narrower cut for phones; 30 pictures a second, our own 3D render, no sound). The old text leaves, the new one comes, and the film stops by itself. The order: the product (`#product`), then the use case: the problem, the data, six steps from finding to fixed, the simulation (`#demo`) and the form. Nothing else: the picture is the point of the page.
 
-- `0`: the first frame, a calm room.
-- `alarm/1-24`: a warm light runs along the racks and the findings light up behind it.
-- `25-84`: the machine comes together and goes into its shelf (shared with the Bulgarian page).
-- `work/1-28`: lines join the findings, a sheet of light checks the racks and most findings go out.
-- `call/1-40`: the room goes darker, light runs along the lines, and the camera goes close to the server that waits and around it.
-- `work/33-72`: the server comes out and its marked part is replaced, a green light runs through the room, the machine rests in its shelf.
-
-In the last part (`#fixed`) there are windows over the picture (`.film` in the HTML): a terminal, a call, the question for approval and a label on the server. `data-in` and `data-out` say when each line or window shows, from 0 to 1 of that part; `frame@place` in `data-frames` and `data-from` on the captions use the same scale. `data-lamp` and `data-server` say where the machine and the server are in the frames; if a shot is rendered again, these change too.
-
-The film has its own playhead (`follow` in `story.js`). It follows the scroll but never runs faster than `pace`, and it waits at `HOLD` until the visitor presses Approve or scrolls on with a new movement. So a quick swipe cannot jump over the call. The scroll itself is never blocked. The server moves only after the approval. Answer plays the call, Approve plays the rest, Reject says that nothing changes. The captions beside the picture say the same as the windows, so nothing is lost without them.
+- `data-stops` on `#story` says where the film stands at each step, in seconds. `data-steps` says how many steps a section has. `data-stop` marks the parts below the film that are a step too. After the last one the page scrolls as usual.
+- A gesture while a piece is playing finishes it sooner. It never skips a step, so the call and the approval are always seen. Steps back show the still of that step (`step-1.webp` and so on). The stills also stand in when the video is slow or not allowed, for example on an iPhone with low power mode.
+- The windows over the picture (`.film` in the HTML) are a terminal, a call, the question for approval and a label on the server. `data-in="6 1.8"` means 1.8 seconds after step 6 began. `data-lamp`, `data-server` and `data-cut` say where things are in the film; if it is rendered again, these change too. The server moves only after the approval. Approve goes on to the repair, Reject says that nothing changes. The captions say the same as the windows, so nothing is lost without them.
+- The server must answer range requests for the video (GitHub Pages does; `python3 -m http.server` does not, so jumps between steps are rough there).
 
 - **Simulation** (`#demo`, `security.js`): one invented finding from report to record. Every line is text in the HTML; the script only shows it step by step. It stops at the approval and cannot be moved past it without an answer. Each step says who does it: the platform, the AI or you. Keep what is confirmed apart from what is only possible, and do not call a finding fixed without a check.
 
